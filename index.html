@@ -32,6 +32,9 @@ nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 .item{border:2px dashed #000;border-radius:10px;padding:12px;margin:10px 0;font-family:monospace;font-size:13.5px;word-break:break-all;background:#fffdf0;line-height:1.6}
 .item small{font-family:Poppins,sans-serif;color:#666;font-size:12px}
 .item button{margin-top:8px;padding:6px 16px;border:2.5px solid #000;border-radius:8px;background:#ff8fab;font-family:Bangers;font-size:16px;letter-spacing:1px;box-shadow:2.5px 2.5px #000;cursor:pointer}
+.item input[type=checkbox]{width:22px;height:22px;margin:0 8px 0 0;vertical-align:middle;accent-color:#e63946}
+.pilih{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0}
+.pilih input{width:22px;height:22px;margin:0;accent-color:#e63946}
 #statusAdd{font-weight:700;font-size:14px;margin:2px 0 8px}
 p small{color:#666;line-height:1.6}
 </style></head><body>
@@ -48,9 +51,12 @@ p small{color:#666;line-height:1.6}
 <div class="row"><span>Hak Akses</span><b>Khusus Add IDCH</b></div>
 <div class="stats"><div><b id="total">0</b>TOTAL DATA</div><div style="background:#a9d6f5"><b id="kuota">15</b>BATAS KUOTA</div><div style="background:#b7e4c7"><b id="sisa">15</b>SISA SLOT</div></div></div>
 <div class="card"><div class="tag blue">TAMBAH DATA</div><p id="statusAdd"></p>
-<textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter"></textarea>
+<textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter&#10;Satu ID per baris, bisa banyak sekaligus"></textarea>
 <button class="btn" onclick="add()">TAMBAHKAN</button></div>
-<div class="card"><div class="tag pink">DAFTAR DATA SAYA</div><div id="list"></div></div></div>
+<div class="card"><div class="tag pink">DAFTAR DATA SAYA</div>
+<label class="pilih"><input type="checkbox" onchange="document.querySelectorAll('#list .chk').forEach(c=>c.checked=this.checked)">Pilih Semua</label>
+<div id="list"></div>
+<button class="btn red" onclick="delMany()">HAPUS TERPILIH</button></div></div>
 <div id="search" class="page"><div class="card"><div class="tag">CARI DATABASE</div>
 <input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
 <div id="manage" class="page"><div class="card"><div class="tag">KELOLA DATABASE</div><div id="mlist"></div></div></div>
@@ -98,17 +104,38 @@ async function load(){
  sisa.innerText=user.kuota-myData.length;
  pKuota.innerText=(user.kuota-myData.length)+' / '+user.kuota;
  statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
- let h=myData.length?myData.map(x=>`<div class="item">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'Belum ada data.';
- list.innerHTML=h;mlist.innerHTML=h;
+ let h=myData.length?myData.map(x=>`<div class="item"><input type="checkbox" class="chk" value="${esc(x.newsletter)}">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'Belum ada data.';
+ list.innerHTML=h;
+ mlist.innerHTML=myData.length?myData.map(x=>`<div class="item">${esc(x.newsletter)}</div>`).join(''):'Belum ada data.';
 }
 async function add(){
- let d=await api('/api/data',{action:'add',username:user.username,newsletter:inp.value});
- if(d.error)return alert(d.error);inp.value='';alert('Sukses menambah ID');load();
+ let ids=inp.value.split(/[\s,]+/).map(x=>x.trim()).filter(Boolean);
+ if(!ids.length)return alert('Isi ID dulu');
+ let sukses=0,gagal=[];
+ for(let id of ids){
+  let d=await api('/api/data',{action:'add',username:user.username,newsletter:id});
+  if(d.error)gagal.push(id+' ('+d.error+')');else sukses++;
+ }
+ inp.value='';
+ alert('Sukses menambah '+sukses+' ID'+(gagal.length?'\n\nGagal '+gagal.length+':\n'+gagal.join('\n'):''));
+ load();
 }
 async function del(n){
  if(!confirm('Hapus '+n+' ?'))return;
  let d=await api('/api/data',{action:'delete',username:user.username,newsletter:n});
- if(d.error)return alert(d.error);alert('Sukses menghapus ID');load();
+ if(d.error)return alert(d.error);alert('Sukses menghapus 1 ID');load();
+}
+async function delMany(){
+ let ids=[...document.querySelectorAll('#list .chk:checked')].map(c=>c.value);
+ if(!ids.length)return alert('Centang ID yang mau dihapus dulu');
+ if(!confirm('Hapus '+ids.length+' ID terpilih?'))return;
+ let sukses=0,gagal=[];
+ for(let id of ids){
+  let d=await api('/api/data',{action:'delete',username:user.username,newsletter:id});
+  if(d.error)gagal.push(id+' ('+d.error+')');else sukses++;
+ }
+ alert('Sukses menghapus '+sukses+' ID'+(gagal.length?'\n\nGagal '+gagal.length+':\n'+gagal.join('\n'):''));
+ load();
 }
 async function cari(){
  if(!q.value)return slist.innerHTML='Ketik buat cari.';
