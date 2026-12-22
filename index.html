@@ -86,9 +86,25 @@ async function api(url,body){
  }catch(e){return{error:'Koneksi gagal, coba lagi'}}
 }
 async function auth(action){
- let d=await api('/api/auth',{action,username:un.value,password:pw.value});
+ let pass=pw.value;
+ let d=await api('/api/auth',{action,username:un.value,password:pass});
  if(d.error)return alert(d.error);
- user=d.user;token=d.token||'';localStorage.setItem('user',JSON.stringify(user));localStorage.setItem('token',token);masuk();
+ user=d.user;token=d.token||'';localStorage.setItem('user',JSON.stringify(user));localStorage.setItem('token',token);
+ if(action==='register'){
+  let teks=`✅ Akun Marga-Xavryth Berhasil Dibuat.
+
+            MARGA-XAVRYTH ACCESS
+━━━━━━━━━━━━━━━━━━━━
+UID       : ${user.uid}
+Username  : ${user.username}
+Password  : ${pass}
+Role      : ${user.role}
+━━━━━━━━━━━━━━━━━━━━
+Login     : https://marga-xavryth.vercel.app/`;
+  try{await navigator.clipboard.writeText(teks)}catch(e){}
+  alert(teks+'\n\n(Udah otomatis ke-copy, tinggal paste)');
+ }
+ masuk();
 }
 function masuk(){
  if(!user)return;
