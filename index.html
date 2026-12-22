@@ -11,11 +11,9 @@ body{margin:0;font-family:'Patrick Hand',cursive;background:#fffdf2;background-i
 .topbar b{font-size:19px;letter-spacing:.5px}
 .topbar .sp{flex:1}
 .pill{background:#ffe873;border:2px solid #222;border-radius:999px;padding:2px 12px;font-size:15px}
-.dark{width:44px;height:44px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
 .livebar{background:#fff;border:2.5px solid #222;border-radius:16px;box-shadow:4px 4px #222;padding:9px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:18px;font-size:16px}
 .dot{color:#37c978}.live{color:#1d9e57;font-weight:700}
 .card{background:#fffef8;border:2.5px solid #222;border-radius:24px;box-shadow:5px 5px #222;margin:0 0 22px;padding:20px 18px;position:relative}
-h1{font-family:Caveat,cursive;font-size:40px;margin:0;line-height:1.05}
 h2{font-family:Caveat,cursive;font-size:34px;margin:0 0 6px;line-height:1.1;border-left:5px solid #222;padding-left:12px}
 .sub{color:#555;font-size:15.5px;margin:4px 0 14px}
 .btn{width:100%;padding:13px;border:2.5px solid #222;border-radius:16px;background:#ffe873;font-family:'Patrick Hand',cursive;font-size:19px;box-shadow:3.5px 3.5px #222;cursor:pointer;margin-top:10px}
@@ -58,7 +56,7 @@ nav button.on{background:#ffe873;border:2.5px solid #222;box-shadow:3px 3px #222
 .bigstreak{font-family:Caveat,cursive;font-size:44px;line-height:1}
 .kosong{text-align:center;color:#777;padding:18px 6px}
 </style></head><body>
-<div class="topbar"><div class="avatar">👑</div><b>MARGA XAVRYTH</b><div class="sp"></div><span class="pill">🔥 Absen</span><div class="dark">≡</div></div>
+<div class="topbar"><div class="avatar">👑</div><b>MARGA XAVRYTH</b><div class="sp"></div><span class="pill">🔥 Absen</span></div>
 <div class="livebar"><span><span class="dot">●</span> <b id="clock">--:--:--</b> WIB &nbsp;|&nbsp; <span id="salam">Halo</span></span><span><span class="live">LIVE</span> Sync <span id="sync">--:--:--</span></span></div>
 
 <div id="auth"><div class="card"><h2>Login / Daftar</h2>
@@ -162,6 +160,11 @@ nav button.on{background:#ffe873;border:2.5px solid #222;box-shadow:3px 3px #222
 <div class="row"><span>Role</span><b id="pRole"></b></div>
 <div class="row"><span>Titel</span><b id="pTitel"></b></div>
 <div class="row"><span>Sisa Kuota</span><b id="pKuota"></b></div>
+<h2 style="font-size:28px;margin-top:20px;border:0;padding:0">Ganti Password</h2>
+<input id="pwLama" type="password" placeholder="Password lama">
+<input id="pwBaru" type="password" placeholder="Password baru">
+<input id="pwBaru2" type="password" placeholder="Ulangi password baru">
+<button class="btn" onclick="gantiPw()">Simpan Password Baru</button>
 <button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">Keluar Dari Akun</button></div></div>
 
 <nav>
@@ -176,7 +179,7 @@ let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[], token=loca
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const owner=()=>user&&(user.username.toLowerCase()==='xavryth'||/owner|admin/i.test(user.role||''));
 function tick(){
- let n=new Date(),j=new Date(n.toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+ let j=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
  clock.innerText=j.toTimeString().slice(0,8);
  let h=j.getHours();
  salam.innerText=(h<11?'🌅 Selamat pagi':h<15?'☀️ Selamat siang':h<19?'🌇 Selamat sore':'🌙 Selamat malam');
@@ -211,6 +214,16 @@ async function buatAkun(){
  try{await navigator.clipboard.writeText(teks)}catch(e){}
  alert(teks+'\n\n(Udah otomatis ke-copy)');
  newUn.value='';newPw.value='';
+}
+async function gantiPw(){
+ if(!pwLama.value||!pwBaru.value)return alert('Isi password lama & baru dulu');
+ if(pwBaru.value.length<4)return alert('Password baru minimal 4 karakter');
+ if(pwBaru.value!==pwBaru2.value)return alert('Password baru gak sama, cek lagi');
+ if(pwBaru.value===pwLama.value)return alert('Password baru sama kayak yang lama');
+ let d=await api('/api/password',{username:user.username,lama:pwLama.value,baru:pwBaru.value});
+ if(d.error)return alert(d.error);
+ pwLama.value='';pwBaru.value='';pwBaru2.value='';
+ alert('✅ Password berhasil diganti. Login berikutnya pake password baru ya.');
 }
 function masuk(){
  if(!user)return;
