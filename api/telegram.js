@@ -14,7 +14,28 @@ async function tg(method,body){
 }
 const hash=p=>crypto.createHash('sha256').update(KEY+':'+p).digest('hex');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const HELP='Perintah Owner:\n/buat username password member 50\n/buat username password admin 500\n/users\n/hapus username\n/kuota username 500\n/role username admin\n\n/absen_on - nyalain absen\n/absen_off - matiin absen\n/add_on - nyalain add ID\n/add_off - matiin add ID\n/status - cek status absen & add ID';
+const HELP=`👑 <b>MARGA XAVRYTH</b>
+━━━━━━━━━━━━━━━━━━━━
+Selamat datang, <b>Owner</b> 👑
+Panel kendali akun, absen & database IDCH.
+
+👥 <b>KELOLA AKUN</b>
+/buat username password member 50
+/buat username password admin 500
+/users — daftar semua akun
+/hapus username
+/kuota username 500
+/role username admin
+
+⚙️ <b>SAKLAR SISTEM</b>
+/absen_on — 🟢 nyalain absen
+/absen_off — 🔴 matiin absen
+/add_on — 🟢 nyalain add ID
+/add_off — 🔴 matiin add ID
+/status — 📊 cek status sistem
+
+━━━━━━━━━━━━━━━━━━━━
+🌐 https://marga-xavryth.vercel.app/`;
 export default async function handler(req,res){
   try{
     let u=req.body||{};
@@ -39,7 +60,7 @@ export default async function handler(req,res){
     let p=msg.text.trim().split(/\s+/);
     let cmd=p[0].toLowerCase().split('@')[0];
     if(cmd==='/start'||cmd==='/help'){
-      await tg('sendMessage',{chat_id:chat,text:HELP});
+      await tg('sendMessage',{chat_id:chat,text:HELP,parse_mode:'HTML',disable_web_page_preview:true});
     }else if(['/absen_on','/absen_off','/add_on','/add_off'].includes(cmd)){
       let kolom=cmd.startsWith('/absen')?'absen_open':'add_open';
       let nilai=cmd.endsWith('_on');
@@ -83,7 +104,7 @@ export default async function handler(req,res){
       let rows=await db('users?username=eq.'+encodeURIComponent(username),{method:'PATCH',body:JSON.stringify({role:Role,titel:Role})});
       await tg('sendMessage',{chat_id:chat,text:rows.length?`✅ Role ${username} jadi ${Role}`:'Username tidak ditemukan'});
     }else{
-      await tg('sendMessage',{chat_id:chat,text:'Perintah tidak dikenal.\n\n'+HELP});
+      await tg('sendMessage',{chat_id:chat,text:'❌ Perintah tidak dikenal.\n\n'+HELP,parse_mode:'HTML',disable_web_page_preview:true});
     }
     return res.json({ok:true});
   }catch(e){
