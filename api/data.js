@@ -22,11 +22,17 @@ async function syncGithub(){
     if(!put.ok) console.log(await put.text());
   }catch(e){console.log('sync gagal',e)}
 }
+async function isOwner(username){
+  if(username==='xavryth') return true;
+  let [u]=await db('users?username=ilike.'+encodeURIComponent(username)+'&select=*');
+  return !!u&&/owner|admin/i.test(String(u.role||''));
+}
 export default async function handler(req,res){
   try{
     if(req.method!=='POST') return res.status(405).json({error:'Method'});
-    let {action,username,newsletter,q}=req.body||{};
+    let {action,username,newsletter,q,target}=req.body||{};
     username=(username||'').trim().toLowerCase();
+    target=(target||'').trim().toLowerCase();
     if(action==='search'){
       let data=await db('idch?newsletter=ilike.*'+encodeURIComponent(q||'')+'*&select=*&limit=50');
       return res.json({data});
@@ -55,6 +61,29 @@ export default async function handler(req,res){
       await db('idch?username=ilike.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
       await syncGithub();
       return res.json({ok:true});
+    }
+    if(action.startsWith('admin_')){
+      if(!await isOwner(username)) return res.json({error:'Khusus Owner'});
+      if(action==='admin_list'){
+        let data=await db('idch?select=*&order=username.asc');
+        return res.json({data});
+      }
+      if(action==='admin_delete'){
+        let rows=await db('idch?newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
+        await syncGithub();
+        return res.json({ok:true,deleted:rows.length});
+      }
+      if(action==='admin_delete_user'){
+        if(!target) return res.json({error:'Target kosong'});
+        let rows=await db('idch?username=ilike.'+encodeURIComponent(target),{method:'DELETE'});
+        await syncGithub();
+        return res.json({ok:true,deleted:rows.length});
+      }
+      if(action==='admin_delete_all'){
+        let rows=await db('idch?newsletter=like.*',{method:'DELETE'});
+        await syncGithub();
+        return res.json({ok:true,deleted:rows.length});
+      }
     }
     return res.json({error:'Action salah'});
   }catch(e){return res.status(500).json({error:String(e.message||e)})}
