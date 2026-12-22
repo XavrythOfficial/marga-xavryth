@@ -22,70 +22,49 @@ nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 .item{border:2px dashed #000;border-radius:10px;padding:10px;margin:8px 0;word-break:break-all}
 </style></head><body>
 <header><h1>MARGA XAVRYTH</h1><small>SYSTEM ACCESS GATEWAY</small></header>
-
-<div id="auth">
- <div class="card"><div class="tag blue">LOGIN / DAFTAR</div>
-  <input id="un" placeholder="Username">
-  <input id="pw" type="password" placeholder="Password">
-  <button class="btn" onclick="auth('login')">MASUK</button>
-  <button class="btn" style="background:#a9d6f5" onclick="auth('register')">DAFTAR AKUN BARU</button>
-  <p><small>Daftar pertama pake username <b>xavryth</b> biar jadi Owner.</small></p>
- </div>
-</div>
-
+<div id="auth"><div class="card"><div class="tag blue">LOGIN / DAFTAR</div>
+<input id="un" placeholder="Username"><input id="pw" type="password" placeholder="Password">
+<button class="btn" onclick="auth('login')">MASUK</button>
+<button class="btn" style="background:#a9d6f5" onclick="auth('register')">DAFTAR AKUN BARU</button>
+<p><small>Daftar pertama pake username <b>xavryth</b> biar jadi Owner.</small></p></div></div>
 <div id="app" style="display:none">
 <div id="home" class="page on">
- <div class="card"><div class="tag blue">SELAMAT DATANG</div>
-  <h2 id="nama" style="font-family:Bangers"></h2>
-  <div class="row"><span>UID</span><b id="uid"></b></div>
-  <div class="row"><span>Hak Akses</span><b>Khusus Add IDCH</b></div>
-  <div class="stats"><div><b id="total">0</b>TOTAL DATA</div><div style="background:#a9d6f5"><b id="kuota">15</b>BATAS KUOTA</div><div style="background:#b7e4c7"><b id="sisa">15</b>SISA SLOT</div></div>
- </div>
- <div class="card"><div class="tag blue">TAMBAH DATA</div>
-  <p id="statusAdd"></p>
-  <textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter"></textarea>
-  <button class="btn" onclick="add()">TAMBAHKAN</button>
- </div>
- <div class="card"><div class="tag pink">DAFTAR DATA SAYA</div><div id="list"></div></div>
-</div>
-
+<div class="card"><div class="tag blue">SELAMAT DATANG</div><h2 id="nama" style="font-family:Bangers"></h2>
+<div class="row"><span>UID</span><b id="uid"></b></div>
+<div class="row"><span>Hak Akses</span><b>Khusus Add IDCH</b></div>
+<div class="stats"><div><b id="total">0</b>TOTAL DATA</div><div style="background:#a9d6f5"><b id="kuota">15</b>BATAS KUOTA</div><div style="background:#b7e4c7"><b id="sisa">15</b>SISA SLOT</div></div></div>
+<div class="card"><div class="tag blue">TAMBAH DATA</div><p id="statusAdd"></p>
+<textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter"></textarea>
+<button class="btn" onclick="add()">TAMBAHKAN</button></div>
+<div class="card"><div class="tag pink">DAFTAR DATA SAYA</div><div id="list"></div></div></div>
 <div id="search" class="page"><div class="card"><div class="tag">CARI DATABASE</div>
 <input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
-
 <div id="manage" class="page"><div class="card"><div class="tag">KELOLA DATABASE</div><div id="mlist"></div></div></div>
-
 <div id="absen" class="page">
- <div class="card"><div class="tag">TEKS SHARE</div>
- <textarea id="share" rows="6"></textarea>
- <button class="btn" onclick="navigator.clipboard.writeText(share.value);alert('Tersalin!')">SALIN TEKS SHARE</button></div>
- <div class="card"><div class="tag blue">ABSEN SHARE HARI INI</div>
- <p>Jadwal: 12.00-22.00 WIB</p><p id="absenInfo"></p>
- <button class="btn" onclick="doAbsen()">ABSEN SEKARANG</button></div>
-</div>
-
+<div class="card"><div class="tag">TEKS SHARE</div><textarea id="share" rows="6"></textarea>
+<button class="btn" onclick="navigator.clipboard.writeText(share.value);alert('Tersalin!')">SALIN TEKS SHARE</button></div>
+<div class="card"><div class="tag blue">ABSEN SHARE HARI INI</div><p>Jadwal: 12.00-22.00 WIB</p><p id="absenInfo"></p>
+<button class="btn" onclick="doAbsen()">ABSEN SEKARANG</button></div></div>
 <div id="profile" class="page"><div class="card"><div class="tag">INFORMASI AKUN</div>
 <div class="row"><span>Username</span><b id="pUn"></b></div>
 <div class="row"><span>UID</span><b id="pUid"></b></div>
 <div class="row"><span>Role</span><b id="pRole"></b></div>
 <div class="row"><span>Titel</span><b id="pTitel"></b></div>
 <div class="row"><span>Sisa Kuota</span><b id="pKuota"></b></div>
-<button class="btn red" onclick="localStorage.removeItem('user');location.reload()">KELUAR DARI AKUN</button></div></div>
-
+<button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">KELUAR DARI AKUN</button></div></div>
 <nav>
 <button class="on" onclick="tab('home',this)">🏠<br>HOME</button>
 <button onclick="tab('search',this)">🔍<br>SEARCH</button>
 <button onclick="tab('manage',this)">🗂️<br>MANAGE</button>
 <button onclick="tab('absen',this)">✅<br>ABSEN</button>
 <button onclick="tab('profile',this)">👤<br>PROFILE</button>
-</nav>
-</div>
-
+</nav></div>
 <script>
-let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[];
+let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[], token=localStorage.getItem('token')||'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(url,body){
  try{
-  let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token})});
   let t=await r.text();
   try{return JSON.parse(t)}catch{return{error:'Server error '+r.status}}
  }catch(e){return{error:'Koneksi gagal, coba lagi'}}
@@ -93,7 +72,7 @@ async function api(url,body){
 async function auth(action){
  let d=await api('/api/auth',{action,username:un.value,password:pw.value});
  if(d.error)return alert(d.error);
- user=d.user;delete user.password;localStorage.setItem('user',JSON.stringify(user));masuk();
+ user=d.user;token=d.token||'';localStorage.setItem('user',JSON.stringify(user));localStorage.setItem('token',token);masuk();
 }
 function masuk(){
  if(!user)return;
