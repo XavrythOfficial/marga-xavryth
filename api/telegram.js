@@ -13,6 +13,7 @@ async function tg(method,body){
   await fetch(`https://api.telegram.org/bot${BOT}/${method}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 }
 const hash=p=>crypto.createHash('sha256').update(KEY+':'+p).digest('hex');
+const HELP='Perintah Owner:\n/buat username password member 50\n/buat username password admin 500\n/users\n/hapus username\n/kuota username 500\n/role username admin';
 export default async function handler(req,res){
   try{
     let u=req.body||{};
@@ -35,25 +36,42 @@ export default async function handler(req,res){
       return res.json({ok:true});
     }
     let p=msg.text.trim().split(/\s+/);
-    if(p[0]==='/start'||p[0]==='/help'){
-      await tg('sendMessage',{chat_id:chat,text:'Perintah:\n/buat username password member\n/buat username password admin\n/users'});
-    }else if(p[0]==='/buat'){
+    let cmd=p[0].toLowerCase();
+    if(cmd==='/start'||cmd==='/help'){
+      await tg('sendMessage',{chat_id:chat,text:HELP});
+    }else if(cmd==='/buat'){
       let username=(p[1]||'').toLowerCase(), password=p[2]||'', role=(p[3]||'member').toLowerCase();
-      if(!username||password.length<4||!['member','admin','owner'].includes(role)){
-        await tg('sendMessage',{chat_id:chat,text:'Format: /buat username password member|admin'});
+      if(!/^[a-z0-9_.]{3,20}$/.test(username)||password.length<4||!['member','admin','owner'].includes(role)){
+        await tg('sendMessage',{chat_id:chat,text:'Format: /buat username password member|admin kuota'});
         return res.json({ok:true});
       }
       let cek=await db('users?username=eq.'+encodeURIComponent(username)+'&select=id');
       if(cek.length){await tg('sendMessage',{chat_id:chat,text:'Username sudah dipakai'});return res.json({ok:true});}
       let Role=role[0].toUpperCase()+role.slice(1);
-      let kuota=role==='owner'?9999:role==='admin'?100:10;
+      let kuota=parseInt(p[4])||(role==='owner'?9999:role==='admin'?100:10);
       let [user]=await db('users',{method:'POST',body:JSON.stringify({uid:'XV-'+Math.random().toString(36).slice(2,8).toUpperCase(),username,password:hash(password),role:Role,titel:Role,kuota})});
-      await tg('sendMessage',{chat_id:chat,text:`✅ Akun dibuat\nUsername: ${user.username}\nRole: ${user.role}\nUID: ${user.uid}\nKuota: ${user.kuota}`});
-    }else if(p[0]==='/users'){
-      let users=await db('users?select=username,role,kuota&order=id.asc');
-      await tg('sendMessage',{chat_id:chat,text:users.map(x=>`${x.username} - ${x.role} - kuota ${x.kuota}`).join('\n')||'Kosong'});
+      await tg('sendMessage',{chat_id:chat,text:`✅ Akun dibuat\nUsername: ${user.username}\nPassword: ${password}\nRole: ${user.role}\nUID: ${user.uid}\nKuota: ${user.kuota}`});
+    }else if(cmd==='/users'){
+      let users=await db('users?select=username,uid,role,kuota&order=id.asc');
+      await tg('sendMessage',{chat_id:chat,text:'👥 DAFTAR AKUN ('+users.length+')\n\n'+(users.map((x,i)=>`${i+1}. ${x.username}\n   ${x.role} | ${x.uid} | kuota ${x.kuota}`).join('\n')||'Kosong')});
+    }else if(cmd==='/hapus'){
+      let username=(p[1]||'').toLowerCase();
+      if(!username||username==='xavryth'){await tg('sendMessage',{chat_id:chat,text:'Format: /hapus username (akun xavryth tidak bisa dihapus)'});return res.json({ok:true});}
+      let rows=await db('users?username=eq.'+encodeURIComponent(username),{method:'DELETE'});
+      await tg('sendMessage',{chat_id:chat,text:rows.length?`🗑 Akun ${username} dihapus`:'Username tidak ditemukan'});
+    }else if(cmd==='/kuota'){
+      let username=(p[1]||'').toLowerCase(), kuota=parseInt(p[2]);
+      if(!username||isNaN(kuota)||kuota<0){await tg('sendMessage',{chat_id:chat,text:'Format: /kuota username 500'});return res.json({ok:true});}
+      let rows=await db('users?username=eq.'+encodeURIComponent(username),{method:'PATCH',body:JSON.stringify({kuota})});
+      await tg('sendMessage',{chat_id:chat,text:rows.length?`✅ Kuota ${username} jadi ${kuota}`:'Username tidak ditemukan'});
+    }else if(cmd==='/role'){
+      let username=(p[1]||'').toLowerCase(), role=(p[2]||'').toLowerCase();
+      if(!username||!['member','admin','owner'].includes(role)){await tg('sendMessage',{chat_id:chat,text:'Format: /role username member|admin|owner'});return res.json({ok:true});}
+      let Role=role[0].toUpperCase()+role.slice(1);
+      let rows=await db('users?username=eq.'+encodeURIComponent(username),{method:'PATCH',body:JSON.stringify({role:Role,titel:Role})});
+      await tg('sendMessage',{chat_id:chat,text:rows.length?`✅ Role ${username} jadi ${Role}`:'Username tidak ditemukan'});
     }else{
-      await tg('sendMessage',{chat_id:chat,text:'Perintah tidak dikenal. Ketik /help'});
+      await tg('sendMessage',{chat_id:chat,text:'Perintah tidak dikenal.\n\n'+HELP});
     }
     return res.json({ok:true});
   }catch(e){
