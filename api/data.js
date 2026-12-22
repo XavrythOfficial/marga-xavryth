@@ -10,7 +10,7 @@ async function syncGithub(){
   try{
     const token=process.env.GITHUB_TOKEN, repo=process.env.GITHUB_REPO;
     if(!token||!repo) return;
-    const rows=await db('data?select=newsletter');
+    const rows=await db('idch?select=newsletter');
     const isi=JSON.stringify(rows.map(x=>x.newsletter),null,2);
     const api=`https://api.github.com/repos/${repo}/contents/Channel.json`;
     const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'marga-xavryth'};
@@ -28,11 +28,11 @@ export default async function handler(req,res){
     let {action,username,newsletter,q}=req.body||{};
     username=(username||'').trim().toLowerCase();
     if(action==='search'){
-      let data=await db('data?newsletter=ilike.*'+encodeURIComponent(q||'')+'*&select=*&limit=50');
+      let data=await db('idch?newsletter=ilike.*'+encodeURIComponent(q||'')+'*&select=*&limit=50');
       return res.json({data});
     }
     if(action==='list'){
-      let data=await db('data?username=ilike.'+encodeURIComponent(username)+'&select=*');
+      let data=await db('idch?username=ilike.'+encodeURIComponent(username)+'&select=*');
       let settings={add_open:true};
       try{let s=await db('settings?select=*&limit=1'); if(s[0]) settings=s[0];}catch(e){}
       return res.json({data,settings});
@@ -43,16 +43,16 @@ export default async function handler(req,res){
       try{let s=await db('settings?select=*&limit=1'); if(s[0]&&s[0].add_open===false) return res.json({error:'Add ID lagi ditutup admin'});}catch(e){}
       let [user]=await db('users?username=ilike.'+encodeURIComponent(username)+'&select=kuota');
       if(!user) return res.json({error:'User tidak ditemukan: '+username});
-      let mine=await db('data?username=ilike.'+encodeURIComponent(username)+'&select=id');
+      let mine=await db('idch?username=ilike.'+encodeURIComponent(username)+'&select=id');
       if(mine.length>=user.kuota) return res.json({error:'Kuota habis'});
-      let dup=await db('data?newsletter=eq.'+encodeURIComponent(id)+'&select=id');
+      let dup=await db('idch?newsletter=eq.'+encodeURIComponent(id)+'&select=id');
       if(dup.length) return res.json({error:'ID sudah ada di database'});
-      await db('data',{method:'POST',body:JSON.stringify({username,newsletter:id})});
+      await db('idch',{method:'POST',body:JSON.stringify({username,newsletter:id})});
       await syncGithub();
       return res.json({ok:true});
     }
     if(action==='delete'){
-      await db('data?username=ilike.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
+      await db('idch?username=ilike.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
       await syncGithub();
       return res.json({ok:true});
     }
