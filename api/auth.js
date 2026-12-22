@@ -1,4 +1,4 @@
-const URL=process.env.SUPABASE_URL, KEY=process.env.SUPABASE_SECRET;
+const URL=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/\/$/,''), KEY=process.env.SUPABASE_SECRET;
 async function db(path,opt={}){
   let r=await fetch(URL+'/rest/v1/'+path,{...opt,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
   let t=await r.text();
