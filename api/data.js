@@ -1,88 +1,61 @@
-const SB = process.env.SUPABASE_URL;
-const KEY = process.env.SUPABASE_KEY;
-const H = { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' };
-
-async function sb(path, opt = {}) {
-  const r = await fetch(`${SB}/rest/v1/${path}`, { ...opt, headers: { ...H, ...(opt.headers || {}) } });
-  const t = await r.text();
-  try { return JSON.parse(t); } catch { return t; }
+const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
+const KEY=process.env.SUPABASE_SECRET;
+async function db(path,opt={}){
+  let r=await fetch(URL_+'/rest/v1/'+path,{...opt,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
+  let t=await r.text();
+  if(!r.ok) throw new Error(r.status+' '+t);
+  return t?JSON.parse(t):[];
 }
-
-module.exports = async (req, res) => {
-  try {
-    const { action, username, newsletter, q } = req.body || {};
-
-    if (action === 'list') {
-      const data = await sb(`data?username=eq.${encodeURIComponent(username)}&select=*`);
-      const s = await sb(`settings?select=*&limit=1`);
-      const settings = Array.isArray(s) && s[0] ? s[0] : { add_open: true };
-      return res.json({ data: Array.isArray(data) ? data : [], settings });
-    }
-
-    if (action === 'add') {
-      const id = String(newsletter || '').trim();
-      if (!/^\d+@newsletter$/.test(id)) return res.json({ error: 'Format ID salah, contoh 120363xxx@newsletter' });
-      const s = await sb(`settings?select=*&limit=1`);
-      if (Array.isArray(s) && s[0] && s[0].add_open === false) return res.json({ error: 'Add ID lagi ditutup admin' });
-      const users = await sb(`users?username=eq.${encodeURIComponent(username)}&select=*`);
-      if (!Array.isArray(users) || !users[0]) return res.json({ error: 'User tidak ditemukan' });
-      const mine = await sb(`data?username=eq.${encodeURIComponent(username)}&select=newsletter`);
-      if (Array.isArray(mine) && mine.length >= users[0].kuota) return res.json({ error: 'Kuota habis' });
-      const dup = await sb(`data?newsletter=eq.${encodeURIComponent(id)}&select=newsletter`);
-      if (Array.isArray(dup) && dup.length) return res.json({ error: 'ID sudah ada di database' });
-      await sb('data', { method: 'POST', body: JSON.stringify({ username, newsletter: id }) });
-      await syncGithub();
-      return res.json({ ok: true });
-    }
-
-    if (action === 'delete') {
-      await sb(`data?username=eq.${encodeURIComponent(username)}&newsletter=eq.${encodeURIComponent(newsletter)}`, { method: 'DELETE' });
-      await syncGithub();
-      return res.json({ ok: true });
-    }
-
-    if (action === 'search') {
-      const data = await sb(`data?newsletter=ilike.*${encodeURIComponent(q)}*&select=*&limit=50`);
-      return res.json({ data: Array.isArray(data) ? data : [] });
-    }
-
-    return res.json({ error: 'Action tidak dikenal' });
-  } catch (e) {
-    console.log(e);
-    return res.status(500).json({ error: 'Server error' });
-  }
-};
-
-async function syncGithub() {
-  try {
-    const token = process.env.GITHUB_TOKEN;
-    const repo = process.env.GITHUB_REPO;
-    if (!token || !repo) return;
-    const rows = await sb('data?select=newsletter');
-    if (!Array.isArray(rows)) return;
-    const isi = JSON.stringify(rows.map(x => x.newsletter), null, 2);
-    const api = `https://api.github.com/repos/${repo}/contents/Channel.json`;
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json',
-      'User-Agent': 'marga-xavryth'
-    };
+async function syncGithub(){
+  try{
+    const token=process.env.GITHUB_TOKEN, repo=process.env.GITHUB_REPO;
+    if(!token||!repo) return;
+    const rows=await db('data?select=newsletter');
+    const isi=JSON.stringify(rows.map(x=>x.newsletter),null,2);
+    const api=`https://api.github.com/repos/${repo}/contents/Channel.json`;
+    const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'marga-xavryth'};
     let sha;
-    const cek = await fetch(api, { headers });
-    if (cek.ok) sha = (await cek.json()).sha;
-    const put = await fetch(api, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify({
-        message: 'sync Channel.json',
-        content: Buffer.from(isi).toString('base64'),
-        ...(sha ? { sha } : {})
-      })
-    });
-    console.log('sync github status:', put.status);
-    if (!put.ok) console.log(await put.text());
-  } catch (e) {
-    console.log('sync gagal', e);
-  }
+    const cek=await fetch(api,{headers});
+    if(cek.ok) sha=(await cek.json()).sha;
+    const put=await fetch(api,{method:'PUT',headers,body:JSON.stringify({message:'sync Channel.json',content:Buffer.from(isi).toString('base64'),...(sha?{sha}:{})})});
+    console.log('sync github status:',put.status);
+    if(!put.ok) console.log(await put.text());
+  }catch(e){console.log('sync gagal',e)}
+}
+export default async function handler(req,res){
+  try{
+    if(req.method!=='POST') return res.status(405).json({error:'Method'});
+    let {action,username,newsletter,q}=req.body||{};
+    username=(username||'').trim().toLowerCase();
+    if(action==='search'){
+      let data=await db('data?newsletter=ilike.*'+encodeURIComponent(q||'')+'*&select=*&limit=50');
+      return res.json({data});
+    }
+    if(action==='list'){
+      let data=await db('data?username=ilike.'+encodeURIComponent(username)+'&select=*');
+      let settings={add_open:true};
+      try{let s=await db('settings?select=*&limit=1'); if(s[0]) settings=s[0];}catch(e){}
+      return res.json({data,settings});
+    }
+    if(action==='add'){
+      let id=String(newsletter||'').trim();
+      if(!/^\d+@newsletter$/.test(id)) return res.json({error:'Format ID salah'});
+      try{let s=await db('settings?select=*&limit=1'); if(s[0]&&s[0].add_open===false) return res.json({error:'Add ID lagi ditutup admin'});}catch(e){}
+      let [user]=await db('users?username=ilike.'+encodeURIComponent(username)+'&select=kuota');
+      if(!user) return res.json({error:'User tidak ditemukan: '+username});
+      let mine=await db('data?username=ilike.'+encodeURIComponent(username)+'&select=id');
+      if(mine.length>=user.kuota) return res.json({error:'Kuota habis'});
+      let dup=await db('data?newsletter=eq.'+encodeURIComponent(id)+'&select=id');
+      if(dup.length) return res.json({error:'ID sudah ada di database'});
+      await db('data',{method:'POST',body:JSON.stringify({username,newsletter:id})});
+      await syncGithub();
+      return res.json({ok:true});
+    }
+    if(action==='delete'){
+      await db('data?username=ilike.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
+      await syncGithub();
+      return res.json({ok:true});
+    }
+    return res.json({error:'Action salah'});
+  }catch(e){return res.status(500).json({error:String(e.message||e)})}
 }
