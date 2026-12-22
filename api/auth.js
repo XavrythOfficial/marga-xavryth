@@ -1,4 +1,3 @@
-import crypto from 'crypto';
 const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
 const KEY=process.env.SUPABASE_SECRET;
 async function db(path,opt={}){
@@ -7,7 +6,6 @@ async function db(path,opt={}){
   if(!r.ok) throw new Error(r.status+' '+t);
   return t?JSON.parse(t):[];
 }
-const cekToken=(u,t)=>t===u+'.'+crypto.createHmac('sha256',KEY).update(u).digest('hex');
 
 async function syncGithub(){
   try{
@@ -29,7 +27,7 @@ async function syncGithub(){
 export default async function handler(req,res){
   try{
     if(req.method!=='POST') return res.status(405).json({error:'Method'});
-    let {action,username,newsletter,q,token}=req.body||{};
+    let {action,username,newsletter,q}=req.body||{};
     username=(username||'').trim().toLowerCase();
 
     if(action==='search'){
@@ -37,10 +35,8 @@ export default async function handler(req,res){
       return res.json({data});
     }
 
-    if(!cekToken(username,token)) return res.json({error:'Sesi habis, login ulang'});
-
     if(action==='list'){
-      let data=await db('data?username=eq.'+encodeURIComponent(username)+'&select=*');
+      let data=await db('data?username=ilike.'+encodeURIComponent(username)+'&select=*');
       let settings={add_open:true};
       try{let s=await db('settings?select=*&limit=1'); if(s[0]) settings=s[0];}catch(e){}
       return res.json({data,settings});
@@ -50,9 +46,9 @@ export default async function handler(req,res){
       let id=String(newsletter||'').trim();
       if(!/^\d+@newsletter$/.test(id)) return res.json({error:'Format ID salah'});
       try{let s=await db('settings?select=*&limit=1'); if(s[0]&&s[0].add_open===false) return res.json({error:'Add ID lagi ditutup admin'});}catch(e){}
-      let [user]=await db('users?username=eq.'+encodeURIComponent(username)+'&select=kuota');
-      if(!user) return res.json({error:'User tidak ditemukan'});
-      let mine=await db('data?username=eq.'+encodeURIComponent(username)+'&select=id');
+      let [user]=await db('users?username=ilike.'+encodeURIComponent(username)+'&select=kuota');
+      if(!user) return res.json({error:'User tidak ditemukan: '+username});
+      let mine=await db('data?username=ilike.'+encodeURIComponent(username)+'&select=id');
       if(mine.length>=user.kuota) return res.json({error:'Kuota habis'});
       let dup=await db('data?newsletter=eq.'+encodeURIComponent(id)+'&select=id');
       if(dup.length) return res.json({error:'ID sudah ada di database'});
@@ -62,7 +58,7 @@ export default async function handler(req,res){
     }
 
     if(action==='delete'){
-      await db('data?username=eq.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
+      await db('data?username=ilike.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
       await syncGithub();
       return res.json({ok:true});
     }
