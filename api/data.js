@@ -7,6 +7,7 @@ async function syncGithub() {
       return;
     }
 
+    // Ambil semua ID dari Supabase
     const r = await fetch(
       `${process.env.SUPABASE_URL}/rest/v1/data?select=newsletter`,
       { headers: {
@@ -19,9 +20,9 @@ async function syncGithub() {
       console.log('sync gagal ambil data:', rows);
       return;
     }
-    const isi = rows.map(x => x.newsletter).join('\n') + (rows.length ? '\n' : '');
+    const isi = JSON.stringify(rows.map(x => x.newsletter), null, 2);
 
-    const api = `https://api.github.com/repos/${repo}/contents/id.txt`;
+    const api = `https://api.github.com/repos/${repo}/contents/Channel.json`;
     const headers = {
       Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.github+json',
@@ -29,6 +30,7 @@ async function syncGithub() {
       'User-Agent': 'marga-xavryth'
     };
 
+    // Cek file Channel.json udah ada belum (buat ambil sha)
     let sha;
     const cek = await fetch(api, { headers });
     if (cek.ok) sha = (await cek.json()).sha;
@@ -37,7 +39,7 @@ async function syncGithub() {
       method: 'PUT',
       headers,
       body: JSON.stringify({
-        message: 'sync id.txt',
+        message: 'sync Channel.json',
         content: Buffer.from(isi).toString('base64'),
         ...(sha ? { sha } : {})
       })
