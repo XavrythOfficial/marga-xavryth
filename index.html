@@ -26,7 +26,7 @@ textarea{font-family:monospace;font-size:14px;min-height:64px}
 .stats div{flex:1;text-align:center;border:3px solid #000;border-radius:12px;padding:12px 4px;background:#ffe5a0;font-size:11px;font-weight:700;letter-spacing:1px}
 .stats b{font-family:Bangers;font-size:34px;display:block;line-height:1.1;letter-spacing:1px}
 nav{position:fixed;bottom:12px;left:10px;right:10px;background:#fff;border:3px solid #000;border-radius:18px;box-shadow:5px 5px #000;display:flex;padding:8px;z-index:10}
-nav button{flex:1;border:0;background:none;font-family:Bangers;font-size:16px;letter-spacing:1px;padding:8px 2px;border-radius:12px;cursor:pointer;line-height:1.3}
+nav button{flex:1;border:0;background:none;font-family:Bangers;font-size:14px;letter-spacing:1px;padding:8px 2px;border-radius:12px;cursor:pointer;line-height:1.3}
 nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 .page{display:none}.page.on{display:block}
 .item{border:2px dashed #000;border-radius:10px;padding:12px;margin:10px 0;font-family:monospace;font-size:13.5px;word-break:break-all;background:#fffdf0;line-height:1.6}
@@ -36,6 +36,9 @@ nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 .pilih{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0}
 .pilih input{width:22px;height:22px;margin:0;accent-color:#e63946}
 .grup{font-family:Bangers;font-size:22px;letter-spacing:1px;margin:20px 0 4px}
+.nama{padding:8px 2px;border-bottom:2px dashed #e5e0c8;font-size:15px}
+.nama:last-child{border-bottom:0}
+#preview{width:100%;border:3px solid #000;border-radius:12px;margin-top:8px;display:none}
 #statusAdd{font-weight:700;font-size:14px;margin:2px 0 8px}
 p small{color:#666;line-height:1.6}
 </style></head><body>
@@ -58,6 +61,23 @@ p small{color:#666;line-height:1.6}
 <label class="pilih"><input type="checkbox" onchange="document.querySelectorAll('#list .chk').forEach(c=>c.checked=this.checked)">Pilih Semua</label>
 <div id="list"></div>
 <button class="btn red" onclick="delMany()">HAPUS TERPILIH</button></div></div>
+<div id="absen" class="page">
+<div class="card"><div class="tag pink">ABSEN SHARE</div>
+<div class="stats" style="margin-top:4px">
+<div><b id="streak">0</b>🔥 STREAK</div>
+<div style="background:#a9d6f5"><b id="poin">0</b>POIN</div>
+<div style="background:#b7e4c7"><b id="hariIni">0/5</b>HARI INI</div></div>
+<p><small>Absen dibuka <b>08.00–20.00 WIB</b>, bisa 2x atau lebih sehari (maks 5x). Salin teks share, share ke grup/channel, screenshot buktinya, upload di bawah. Poin +1 tiap absen di-ACC Owner.</small></p>
+<textarea id="teksShare" readonly style="min-height:110px">TEKS SHARE MARGA XAVRYTH
+(nanti diganti Owner)</textarea>
+<button class="btn" style="background:#a9d6f5" onclick="salinTeks()">📋 SALIN TEKS SHARE</button>
+<input type="file" id="fileBukti" accept="image/*" onchange="pilihBukti(this)">
+<img id="preview">
+<p id="statusAbsen" style="font-weight:700"></p>
+<button class="btn red" onclick="kirimAbsen()">✅ ABSEN SEKARANG</button></div>
+<div class="card"><div class="tag blue">SUDAH SHARE HARI INI</div><div id="listSudah">Memuat...</div></div>
+<div class="card"><div class="tag">BELUM SHARE</div><div id="listBelum">Memuat...</div></div>
+</div>
 <div id="search" class="page"><div class="card"><div class="tag">CARI DATABASE</div>
 <input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
 <div id="manage" class="page"><div class="card"><div class="tag">KELOLA DATABASE</div><div id="mlist">Memuat...</div></div></div>
@@ -70,12 +90,13 @@ p small{color:#666;line-height:1.6}
 <button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">KELUAR DARI AKUN</button></div></div>
 <nav>
 <button class="on" onclick="tab('home',this)">🏠<br>HOME</button>
+<button onclick="tab('absen',this)">📋<br>ABSEN</button>
 <button onclick="tab('search',this)">🔍<br>SEARCH</button>
 <button onclick="tab('manage',this)">🗂️<br>MANAGE</button>
 <button onclick="tab('profile',this)">👤<br>PROFILE</button>
 </nav></div>
 <script>
-let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[], token=localStorage.getItem('token')||'';
+let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[], token=localStorage.getItem('token')||'', buktiData='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const owner=()=>user&&(user.username.toLowerCase()==='xavryth'||/owner|admin/i.test(user.role||''));
 async function api(url,body){
@@ -124,6 +145,39 @@ async function load(){
  statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
  list.innerHTML=myData.length?myData.map(x=>`<div class="item"><input type="checkbox" class="chk" value="${esc(x.newsletter)}">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'Belum ada data.';
  loadManage();
+}
+async function loadAbsen(){
+ let d=await api('/api/absen',{action:'cek',username:user.username});
+ if(d.error)return statusAbsen.innerText=d.error;
+ streak.innerText=d.streak;poin.innerText=d.poin;
+ hariIni.innerText=d.jumlahHariIni+'/'+d.maks;
+ let st=d.hariIni.map((x,i)=>'Absen ke-'+(i+1)+': '+(x.status==='disetujui'?'✅ disetujui':x.status==='pending'?'⏳ nunggu ACC':'❌ ditolak')).join('<br>');
+ statusAbsen.innerHTML=(d.jam>=8&&d.jam<20?'🟢 Absen lagi dibuka':'🔴 Absen tutup, buka 08.00–20.00 WIB')+(st?'<br>'+st:'');
+ listSudah.innerHTML=d.sudah.length?d.sudah.map(x=>`<div class="nama">✅ <b>${esc(x.username)}</b> (${x.jumlah}x)</div>`).join(''):'Belum ada yang share hari ini.';
+ listBelum.innerHTML=d.belum.length?d.belum.map(x=>`<div class="nama">⏳ ${esc(x)}</div>`).join(''):'Semua udah share 🎉';
+}
+function salinTeks(){
+ navigator.clipboard.writeText(teksShare.value).then(()=>alert('Teks share ke-copy, tinggal paste')).catch(()=>{teksShare.select();document.execCommand('copy');alert('Teks share ke-copy')});
+}
+function pilihBukti(input){
+ let file=input.files[0];if(!file)return;
+ let img=new Image();
+ img.onload=()=>{
+  let skala=Math.min(1,800/img.width);
+  let c=document.createElement('canvas');
+  c.width=img.width*skala;c.height=img.height*skala;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  buktiData=c.toDataURL('image/jpeg',0.7);
+  preview.src=buktiData;preview.style.display='block';
+ };
+ img.src=URL.createObjectURL(file);
+}
+async function kirimAbsen(){
+ if(!buktiData)return alert('Upload bukti screenshot dulu');
+ let d=await api('/api/absen',{action:'absen',username:user.username,bukti:buktiData});
+ if(d.error)return alert(d.error);
+ alert(d.pesan);buktiData='';fileBukti.value='';preview.style.display='none';
+ loadAbsen();
 }
 async function loadManage(){
  if(!owner())return mlist.innerHTML='Khusus Owner.';
@@ -196,6 +250,7 @@ async function cari(){
 }
 function tab(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  document.getElementById(id).classList.add('on');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+ if(id==='absen')loadAbsen();}
 masuk();
 </script></body></html>
