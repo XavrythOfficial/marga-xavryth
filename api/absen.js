@@ -61,6 +61,12 @@ export default async function handler(req,res){
       const [me]=await db(`users?username=eq.${u}&select=role`);
       return me&&/owner|admin/i.test(me.role||'');
     };
+    const absenNyala=async()=>{
+      try{
+        const [set]=await db('settings?id=eq.1&select=absen_open');
+        return !(set&&set.absen_open===false);
+      }catch{return true}
+    };
     async function hapusIdUser(nama){
       for(const tabel of ['newsletters','data','database','idch','data_idch','channels']){
         try{
@@ -73,6 +79,7 @@ export default async function handler(req,res){
       throw new Error('Tabel ID tidak ditemukan');
     }
     async function autoHapus(){
+      if(!await absenNyala()) return {tanggal,kena:[],mati:true};
       const target=new Date(tanggal+'T00:00:00Z');
       if(jam<TUTUP) target.setUTCDate(target.getUTCDate()-1);
       const tgl=target.toISOString().slice(0,10);
@@ -120,6 +127,7 @@ export default async function handler(req,res){
       const mine=r.hari.filter(x=>x.username===username);
       const [set]=await db('settings?id=eq.1&select=*');
       return res.json({ok:true,jam,tanggal,maks:MAKS,buka:BUKA,tutup:TUTUP,auto,
+        absenOpen:!(set&&set.absen_open===false),
         teks:(set&&set.teks_share)||'TEKS SHARE MARGA XAVRYTH\n(nanti diganti Owner)',
         hariIni:mine.map(x=>({id:x.id,status:x.status,jam:jamDari(x.created_at)})),
         jumlahHariIni:mine.filter(x=>x.status!=='ditolak').length,
@@ -127,6 +135,7 @@ export default async function handler(req,res){
         streak:r.streak[username]||0,sudah:r.sudah,belum:r.belum.map(x=>x.username)});
     }
     if(action==='absen'){
+      if(!await absenNyala()) return res.json({error:'Absen lagi dimatiin Owner'});
       if(jam<BUKA||jam>=TUTUP) return res.json({error:'Absen dibuka jam 07.00-22.00 WIB'});
       if(!bukti||!String(bukti).startsWith('data:')) return res.json({error:'Upload bukti screenshot dulu'});
       if(String(bukti).length>900000) return res.json({error:'Bukti kegedean, coba screenshot ulang'});
