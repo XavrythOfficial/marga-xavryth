@@ -13,6 +13,7 @@ async function tg(method,body){
   await fetch(`https://api.telegram.org/bot${BOT}/${method}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 }
 const hash=p=>crypto.createHash('sha256').update(KEY+':'+p).digest('hex');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const HELP='Perintah Owner:\n/buat username password member 50\n/buat username password admin 500\n/users\n/hapus username\n/kuota username 500\n/role username admin';
 export default async function handler(req,res){
   try{
@@ -50,7 +51,7 @@ export default async function handler(req,res){
       let Role=role[0].toUpperCase()+role.slice(1);
       let kuota=parseInt(p[4])||(role==='owner'?9999:role==='admin'?100:10);
       let [user]=await db('users',{method:'POST',body:JSON.stringify({uid:'XV-'+Math.random().toString(36).slice(2,8).toUpperCase(),username,password:hash(password),role:Role,titel:Role,kuota})});
-      await tg('sendMessage',{chat_id:chat,text:`✅ Akun Marga-Xavryth Berhasil Dibuat.\n\n            MARGA-XAVRYTH ACCESS\n━━━━━━━━━━━━━━━━━━━━\nUID       : ${user.uid}\nUsername  : ${user.username}\nPassword  : ${password}\nRole      : ${user.role}\n━━━━━━━━━━━━━━━━━━━━\nLogin     : https://marga-xavryth.vercel.app/`});
+      await tg('sendMessage',{chat_id:chat,parse_mode:'HTML',text:`✅ Akun Marga-Xavryth Berhasil Dibuat.\n\n<pre>    MARGA-XAVRYTH ACCESS\n━━━━━━━━━━━━━━━━━━━━\nUID       : ${esc(user.uid)}\nUsername  : ${esc(user.username)}\nPassword  : ${esc(password)}\nRole      : ${esc(user.role)}\n━━━━━━━━━━━━━━━━━━━━</pre>\nLogin     : https://marga-xavryth.vercel.app/`});
     }else if(cmd==='/users'){
       let users=await db('users?select=username,uid,role,kuota&order=id.asc');
       await tg('sendMessage',{chat_id:chat,text:'👥 DAFTAR AKUN ('+users.length+')\n\n'+(users.map((x,i)=>`${i+1}. ${x.username}\n   ${x.role} | ${x.uid} | kuota ${x.kuota}`).join('\n')||'Kosong')});
