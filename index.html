@@ -1,132 +1,188 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MARGA XAVRYTH</title>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Poppins,sans-serif;background:#fff8dc;background-image:radial-gradient(#ccc 1.5px,transparent 1.5px);background-size:18px 18px;padding-bottom:110px;color:#1a1a1a;line-height:1.5}
-header{background:#e63946;color:#fff;text-align:center;padding:22px 16px;border-bottom:5px solid #000}
-header h1{font-family:Bangers;margin:0;color:#ffd60a;text-shadow:3px 3px #000;letter-spacing:3px;font-size:42px;line-height:1.1}
-header small{letter-spacing:4px;font-size:11px;font-weight:700;opacity:.95}
-.card{background:#fff;border:3px solid #000;border-radius:18px;box-shadow:6px 6px #000;margin:30px 14px;padding:26px 18px 20px;position:relative}
-.tag{position:absolute;top:-18px;left:12px;background:#ffd60a;border:3px solid #000;border-radius:8px;padding:5px 16px;font-family:Bangers;font-size:18px;letter-spacing:1.5px;transform:rotate(-2deg);box-shadow:3px 3px #000}
-.blue{background:#a9d6f5}.pink{background:#ff8fab}.green{background:#b7e4c7}
-h2{margin:4px 0 14px;letter-spacing:1px}
-.btn{width:100%;padding:15px;border:3px solid #000;border-radius:12px;background:#ffd60a;font-family:Bangers;font-size:23px;letter-spacing:2px;box-shadow:4px 4px #000;cursor:pointer;margin-top:10px}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px #000}
-.red{background:#e63946;color:#fff}
-textarea,input{width:100%;padding:14px;border:3px solid #000;border-radius:12px;margin:8px 0;font-family:Poppins,sans-serif;font-size:15px}
-textarea{font-family:monospace;font-size:14px;min-height:64px}
+body{margin:0;font-family:'Patrick Hand',cursive;background:#fffdf2;background-image:linear-gradient(90deg,transparent 34px,#f3b8c6 34px,#f3b8c6 36px,transparent 36px),repeating-linear-gradient(#fffdf2 0 30px,#dbe7f3 30px 31px);padding:14px 14px 120px 46px;color:#222;line-height:1.45;font-size:17px}
+.topbar{background:#fffdf2;border:2.5px solid #222;border-radius:999px;box-shadow:4px 4px #222;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;margin-bottom:14px}
+.avatar{width:44px;height:44px;border:2.5px solid #222;border-radius:50%;background:#ffe873;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
+.avatar:after{content:'';position:absolute;right:0;bottom:2px;width:11px;height:11px;background:#37c978;border:2px solid #222;border-radius:50%}
+.topbar b{font-size:19px;letter-spacing:.5px}
+.topbar .sp{flex:1}
+.pill{background:#ffe873;border:2px solid #222;border-radius:999px;padding:2px 12px;font-size:15px}
+.dark{width:44px;height:44px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.livebar{background:#fff;border:2.5px solid #222;border-radius:16px;box-shadow:4px 4px #222;padding:9px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:18px;font-size:16px}
+.dot{color:#37c978}.live{color:#1d9e57;font-weight:700}
+.card{background:#fffef8;border:2.5px solid #222;border-radius:24px;box-shadow:5px 5px #222;margin:0 0 22px;padding:20px 18px;position:relative}
+h1{font-family:Caveat,cursive;font-size:40px;margin:0;line-height:1.05}
+h2{font-family:Caveat,cursive;font-size:34px;margin:0 0 6px;line-height:1.1;border-left:5px solid #222;padding-left:12px}
+.sub{color:#555;font-size:15.5px;margin:4px 0 14px}
+.btn{width:100%;padding:13px;border:2.5px solid #222;border-radius:16px;background:#ffe873;font-family:'Patrick Hand',cursive;font-size:19px;box-shadow:3.5px 3.5px #222;cursor:pointer;margin-top:10px}
+.btn:active{transform:translate(2px,2px);box-shadow:1.5px 1.5px #222}
+.btn.white{background:#fff}.btn.red{background:#ffc2d1}
+textarea,input{width:100%;padding:13px;border:2.5px solid #222;border-radius:16px;margin:8px 0;font-family:'Patrick Hand',cursive;font-size:16.5px;background:#fff}
+textarea{font-family:monospace;font-size:13.5px;min-height:64px;background:#fffdf2}
 ::placeholder{color:#999}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:2px dashed #e5e0c8;font-size:15px}
-.row:last-of-type{border-bottom:0}
-.row span{color:#666;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.row b{font-size:16px;text-align:right;word-break:break-all}
-.stats{display:flex;gap:10px;margin-top:16px}
-.stats div{flex:1;text-align:center;border:3px solid #000;border-radius:12px;padding:12px 4px;background:#ffe5a0;font-size:11px;font-weight:700;letter-spacing:1px}
-.stats b{font-family:Bangers;font-size:34px;display:block;line-height:1.1;letter-spacing:1px}
-nav{position:fixed;bottom:12px;left:10px;right:10px;background:#fff;border:3px solid #000;border-radius:18px;box-shadow:5px 5px #000;display:flex;padding:8px;z-index:10}
-nav button{flex:1;border:0;background:none;font-family:Bangers;font-size:14px;letter-spacing:1px;padding:8px 2px;border-radius:12px;cursor:pointer;line-height:1.3}
-nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
+.tabs{display:flex;background:#f7efdb;border:2.5px solid #222;border-radius:18px;padding:5px;gap:5px;margin:12px 0}
+.tabs button{flex:1;border:0;background:none;font-family:'Patrick Hand',cursive;font-size:17px;padding:10px 2px;border-radius:13px;cursor:pointer;color:#555}
+.tabs button.on{background:#ffe873;border:2.5px solid #222;box-shadow:3px 3px #222;color:#222}
+.info{background:#f7efdb;border:2px solid #222;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:15.5px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:2px dashed #e8ddc0}
+.row span{color:#777}.row b{text-align:right;word-break:break-all}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stats div{flex:1;text-align:center;border:2.5px solid #222;border-radius:18px;padding:14px 4px;background:#f7efdb;box-shadow:3.5px 3.5px #222;font-size:15px}
+.stats div:first-child{background:#ffd6e7}
+.stats b{font-family:Caveat,cursive;font-size:40px;display:block;line-height:1}
+nav{position:fixed;bottom:14px;left:12px;right:12px;background:#fffef8;border:2.5px solid #222;border-radius:999px;box-shadow:5px 5px #222;display:flex;padding:7px;z-index:10}
+nav button{flex:1;border:0;background:none;font-family:'Patrick Hand',cursive;font-size:14.5px;padding:7px 1px;border-radius:999px;cursor:pointer;line-height:1.25}
+nav button.on{background:#ffe873;border:2.5px solid #222;box-shadow:3px 3px #222}
 .page{display:none}.page.on{display:block}
-.item{border:2px dashed #000;border-radius:10px;padding:12px;margin:10px 0;font-family:monospace;font-size:13.5px;word-break:break-all;background:#fffdf0;line-height:1.6}
-.item small{font-family:Poppins,sans-serif;color:#666;font-size:12px}
-.item button{margin-top:8px;padding:6px 16px;border:2.5px solid #000;border-radius:8px;background:#ff8fab;font-family:Bangers;font-size:16px;letter-spacing:1px;box-shadow:2.5px 2.5px #000;cursor:pointer}
-.item input[type=checkbox]{width:22px;height:22px;margin:0 8px 0 0;vertical-align:middle;accent-color:#e63946}
-.pilih{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0}
-.pilih input{width:22px;height:22px;margin:0;accent-color:#e63946}
-.grup{font-family:Bangers;font-size:22px;letter-spacing:1px;margin:20px 0 4px}
-.nama{padding:9px 2px;border-bottom:2px dashed #e5e0c8;font-size:15px}
-.nama:last-child{border-bottom:0}
-.nama small{color:#666}
-.badge{display:inline-block;background:#ffd60a;border:2px solid #000;border-radius:20px;padding:0 10px;font-size:11px;font-weight:700;vertical-align:middle}
-.slots{display:flex;gap:6px;margin:10px 0}
-.slots div{flex:1;text-align:center;border:3px solid #000;border-radius:10px;padding:8px 0;font-family:Bangers;font-size:20px;background:#eee;color:#999}
-.slots div.acc{background:#b7e4c7;color:#000}
-.slots div.wait{background:#ffe5a0;color:#000}
-.slots div.no{background:#ffb3b3;color:#000}
-#preview,.buktiImg{width:100%;border:3px solid #000;border-radius:12px;margin-top:8px}
+.item{border:2.5px solid #222;border-radius:18px;padding:13px 15px;margin:11px 0;background:#fff;box-shadow:3.5px 3.5px #222;font-size:16px;word-break:break-all}
+.item small{color:#666;font-size:14px}
+.item button{margin-top:8px;padding:5px 16px;border:2px solid #222;border-radius:999px;background:#ffc2d1;font-family:'Patrick Hand',cursive;font-size:16px;box-shadow:2.5px 2.5px #222;cursor:pointer}
+.item input[type=checkbox]{width:21px;height:21px;margin:0 8px 0 0;vertical-align:middle;accent-color:#e63946}
+.pilih{display:flex;align-items:center;gap:8px;margin:4px 0}
+.pilih input{width:21px;height:21px;margin:0;accent-color:#e63946}
+.grup{font-family:Caveat,cursive;font-size:28px;margin:18px 0 2px}
+.badge{display:inline-block;border:2px solid #222;border-radius:999px;padding:0 11px;font-size:13.5px;margin:2px 3px 2px 0;background:#cdeffd}
+.badge.api{background:#ffe0b8}.badge.no{background:#ffc2d1}.badge.sp{background:#fff3a6}.badge.ok{background:#c9f2d4}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.slots div{text-align:center;border:2.5px solid #222;border-radius:13px;padding:9px 0;background:#fff;color:#999;font-size:18px}
+.slots div.acc{background:#c9f2d4;color:#1d7a43}
+.slots div.wait{background:#fff3a6;color:#222}
+.slots div.no{background:#ffc2d1;color:#222}
+#preview,.buktiImg{width:100%;border:2.5px solid #222;border-radius:16px;margin-top:8px}
 #preview{display:none}
-#statusAdd{font-weight:700;font-size:14px;margin:2px 0 8px}
-p small{color:#666;line-height:1.6}
 .duo{display:flex;gap:10px}.duo .btn{flex:1}
+.bigstreak{font-family:Caveat,cursive;font-size:44px;line-height:1}
+.kosong{text-align:center;color:#777;padding:18px 6px}
 </style></head><body>
-<header><h1>MARGA XAVRYTH</h1><small>SYSTEM ACCESS GATEWAY</small></header>
-<div id="auth"><div class="card"><div class="tag blue">LOGIN / DAFTAR</div>
+<div class="topbar"><div class="avatar">👑</div><b>MARGA XAVRYTH</b><div class="sp"></div><span class="pill">🔥 Absen</span><div class="dark">≡</div></div>
+<div class="livebar"><span><span class="dot">●</span> <b id="clock">--:--:--</b> WIB &nbsp;|&nbsp; <span id="salam">Halo</span></span><span><span class="live">LIVE</span> Sync <span id="sync">--:--:--</span></span></div>
+
+<div id="auth"><div class="card"><h2>Login / Daftar</h2>
+<p class="sub">Masuk buat akses database IDCH & absen share.</p>
 <input id="un" placeholder="Username"><input id="pw" type="password" placeholder="Password">
-<button class="btn" onclick="auth('login')">MASUK</button>
-<button class="btn" style="background:#a9d6f5" onclick="auth('register')">DAFTAR AKUN BARU</button>
-<p><small>Daftar pertama pake username <b>xavryth</b> biar jadi Owner.</small></p></div></div>
+<button class="btn" onclick="auth('login')">Masuk</button>
+<button class="btn white" onclick="auth('register')">Daftar Akun Baru</button>
+<p class="sub">Daftar pertama pake username <b>xavryth</b> biar jadi Owner.</p></div></div>
+
 <div id="app" style="display:none">
 <div id="home" class="page on">
-<div class="card"><div class="tag blue">SELAMAT DATANG</div><h2 id="nama" style="font-family:Bangers"></h2>
+<div class="card"><h2 id="nama">Selamat Datang</h2>
+<p class="sub">System Access Gateway — khusus Add IDCH.</p>
 <div class="row"><span>UID</span><b id="uid"></b></div>
 <div class="row"><span>Hak Akses</span><b>Khusus Add IDCH</b></div>
-<div class="stats"><div><b id="total">0</b>TOTAL DATA</div><div style="background:#a9d6f5"><b id="kuota">15</b>BATAS KUOTA</div><div style="background:#b7e4c7"><b id="sisa">15</b>SISA SLOT</div></div></div>
-<div class="card"><div class="tag blue">TAMBAH DATA</div><p id="statusAdd"></p>
+<div class="stats"><div><b id="total">0</b>Total Data</div><div><b id="kuota">15</b>Batas Kuota</div><div><b id="sisa">15</b>Sisa Slot</div></div></div>
+<div class="card"><h2>Tambah Data</h2><p class="sub" id="statusAdd"></p>
 <textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter&#10;Satu ID per baris, bisa banyak sekaligus"></textarea>
-<button class="btn" onclick="add()">TAMBAHKAN</button></div>
-<div class="card"><div class="tag pink">DAFTAR DATA SAYA</div>
+<button class="btn" onclick="add()">Tambahkan</button></div>
+<div class="card"><h2>Daftar Data Saya</h2>
 <label class="pilih"><input type="checkbox" onchange="document.querySelectorAll('#list .chk').forEach(c=>c.checked=this.checked)">Pilih Semua</label>
 <div id="list"></div>
-<button class="btn red" onclick="delMany()">HAPUS TERPILIH</button></div></div>
+<button class="btn red" onclick="delMany()">Hapus Terpilih</button></div></div>
+
 <div id="absen" class="page">
-<div class="card"><div class="tag pink">TEKS SHARE</div>
-<textarea id="teksShare" readonly style="min-height:120px">Memuat...</textarea>
-<div class="duo"><button class="btn" style="background:#a9d6f5" onclick="salin(teksShare.value,'Teks share ke-copy, tinggal paste')">📋 SALIN</button>
-<button class="btn" id="btnEditTeks" style="display:none" onclick="editTeks()">✏️ EDIT TEKS</button></div></div>
-<div class="card"><div class="tag">ABSEN SHARE</div>
-<div class="stats" style="margin-top:4px">
-<div><b id="streak">0</b><span id="api">🔥</span> STREAK</div>
-<div style="background:#a9d6f5"><b id="poin">0</b>POIN</div>
-<div style="background:#b7e4c7"><b id="hariIni">0/7</b>HARI INI</div></div>
-<p><small>Kuota share hari ini, absen dibuka <b>07.00–22.00 WIB</b>. Tingkat warna api naik sesuai streak. Poin +1 tiap absen di-ACC Owner.</small></p>
+<div class="card"><h2>Teks Share SC</h2>
+<p class="sub">Salin teks promosi SC di bawah ini, lalu kirim bukti screenshot setelah share.</p>
+<textarea id="teksShare" readonly style="min-height:170px">Memuat...</textarea>
+<button class="btn" onclick="salin(teksShare.value,'Teks share ke-copy, tinggal paste')">Salin Teks Share</button>
+<button class="btn white" id="btnEditTeks" style="display:none" onclick="editTeks()">Edit Teks</button></div>
+
+<div class="card">
+<div style="display:flex;gap:14px;align-items:center">
+<div style="font-size:44px" id="api">🔥</div>
+<div><span class="bigstreak"><span id="streak">0</span> Hari</span> <span class="badge api" id="apiLabel">Api Orange</span>
+<div class="sub" style="margin:0">Api streak hari ini sudah menyala! Pertahankan besok agar warna api makin naik.<br>Rekor streak: <span id="poin">0</span> poin</div></div></div>
+<div class="info"><span>Kuota Share Hari Ini: <b id="hariIni">0/7</b></span><span class="badge ok" id="slotLabel">Slot Terbuka</span></div>
 <div class="slots" id="slots"></div>
+<p class="sub">Setiap ACC = +1 Poin langsung masuk · Delay upload: 30 Menit · Level Tahan: Lv.2 (anti hangus)</p>
+<p class="sub"><b>Tingkatan Warna Api Streak:</b><br>
+<span class="badge api">🔥 3–6 Orange</span><span class="badge no">🔥 7–13 Jingga Merah</span><span class="badge">🔥 14–30 Merah</span><br>
+<span class="badge">💙 31–100 Biru</span><span class="badge" style="background:#e3d0ff">💜 101–364 Ungu</span><span class="badge sp">👑 365+ Emas</span></p></div>
+
+<div class="card"><h2>Absen Share Hari Ini</h2>
+<p class="sub" id="tglAbsen">Tanggal hari ini WIB (otomatis reset jam 00.00 WIB & gambar terhapus tiap pergantian hari).</p>
+<div class="info"><span>Buka: 07:00 – 22:00 WIB</span><span>Sedang Buka · Auto-BL Aktif</span></div>
 <p id="statusAbsen" style="font-weight:700"></p>
+<label>Upload Bukti Screenshot Share (JPG/PNG)</label>
 <input type="file" id="fileBukti" accept="image/*" onchange="pilihBukti(this)">
 <img id="preview">
-<input id="catatan" placeholder="Catatan (opsional)">
-<button class="btn red" id="btnAbsen" onclick="kirimAbsen()">✅ ABSEN SEKARANG</button></div>
-<div class="card"><div class="tag blue">SUDAH SHARE HARI INI</div>
-<p><small id="tglList"></small></p><div id="listSudah">Memuat...</div>
-<button class="btn" style="background:#a9d6f5" onclick="salinList()">📋 SALIN LIST</button></div>
-<div class="card"><div class="tag">BELUM SHARE</div><div id="listBelum">Memuat...</div></div>
+<label>Catatan (Opsional)</label>
+<input id="catatan" placeholder="Contoh: sudah share ke 3 grup WA">
+<button class="btn" id="btnAbsen" onclick="kirimAbsen()">Upload Bukti (+1 Poin)</button></div>
+
+<div class="card"><h2>List User Sudah Share</h2>
+<p class="sub" id="tglList">Daftar user yang buktinya diterima hari ini.</p>
+<div class="duo"><input type="date" id="tglListInput" style="flex:1"><button class="btn white" style="flex:0 0 130px" onclick="salinList()">Salin List</button></div>
+<div id="listSudah">Memuat...</div></div>
+<div class="card"><h2>Belum Share</h2><div id="listBelum">Memuat...</div></div>
 </div>
-<div id="search" class="page"><div class="card"><div class="tag">CARI DATABASE</div>
+
+<div id="search" class="page"><div class="card"><h2>Cari Database</h2>
 <input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
+
 <div id="manage" class="page">
 <div id="panelAdmin" style="display:none">
-<div class="card"><div class="tag pink">PANEL ADMIN</div>
-<p><small>Jadwal absen owner: <b>07.00–22.00 WIB</b> (7x/hari)</small></p>
-<input type="date" id="tglAdmin">
-<div class="duo"><button class="btn" style="background:#a9d6f5" onclick="salinRekap()">📋 SALIN REKAP</button>
-<button class="btn" onclick="loadPanel()">🔄 REFRESH</button></div>
-<div class="stats">
-<div style="background:#b7e4c7"><b id="pSudah">0</b>SUDAH</div>
-<div style="background:#ffb3b3"><b id="pBelum">0</b>BELUM</div>
-<div><b id="pSlot">0</b>SLOT TERKUNCI</div></div></div>
-<div class="card"><div class="tag blue">BUKTI MASUK</div><div id="listPending">Memuat...</div></div>
-<div class="card"><div class="tag">BELUM ABSEN</div><div id="listBelumAdmin">Memuat...</div></div>
+<div class="card"><h2>Panel Admin</h2>
+<p class="sub">Kelola akun Member, pantau daftar user & Streak Api, serta verifikasi bukti absen (tidak bisa buat/ubah sesama Admin / kuota sendiri).</p>
+<div class="tabs">
+<button id="tabDb" onclick="panelTab('db')">DB Akun</button>
+<button id="tabBuat" onclick="panelTab('buat')">Buat Akun</button>
+<button id="tabBukti" class="on" onclick="panelTab('bukti')">Bukti & Kunci</button>
 </div>
-<div class="card"><div class="tag">KELOLA DATABASE</div><div id="mlist">Memuat...</div></div></div>
-<div id="profile" class="page"><div class="card"><div class="tag">INFORMASI AKUN</div>
+<div id="secBukti">
+<div class="info"><span>Jadwal Owner: 07:00 – 22:00 WIB</span><span>Auto-BL Aktif</span></div>
+<div class="duo"><input type="date" id="tglAdmin" style="flex:1">
+<button class="btn" style="flex:0 0 130px" onclick="salinRekap()">Salin Rekap</button>
+<button class="btn white" style="flex:0 0 110px" onclick="loadPanel()">Refresh</button></div>
+<div class="stats">
+<div><b id="pSudah">0</b>Sudah Share</div>
+<div><b id="pBelum">0</b>Belum Share</div>
+<div><b id="pSlot">0</b>Slot Terkunci</div></div>
+<h2 style="font-size:28px;margin-top:20px;border:0;padding:0">Bukti Masuk (Menunggu ACC)</h2>
+<div id="listPending">Memuat...</div>
+<h2 style="font-size:28px;margin-top:20px;border:0;padding:0" id="judulBelum">Terdeteksi Belum Absen</h2>
+<div id="listBelumAdmin">Memuat...</div>
+</div>
+<div id="secBuat" style="display:none">
+<input id="newUn" placeholder="Username baru"><input id="newPw" placeholder="Password baru">
+<button class="btn" onclick="buatAkun()">Buat Akun Member</button>
+<p class="sub">Hasilnya otomatis ke-copy, tinggal kirim ke membernya.</p>
+</div>
+<div id="secDb" style="display:none"><div id="mlist">Memuat...</div></div>
+</div></div>
+<div class="card" id="cardDbBiasa"><h2>Kelola Database</h2><div id="mlist2">Khusus Owner.</div></div>
+</div>
+
+<div id="profile" class="page"><div class="card"><h2>Informasi Akun</h2>
 <div class="row"><span>Username</span><b id="pUn"></b></div>
 <div class="row"><span>UID</span><b id="pUid"></b></div>
 <div class="row"><span>Role</span><b id="pRole"></b></div>
 <div class="row"><span>Titel</span><b id="pTitel"></b></div>
 <div class="row"><span>Sisa Kuota</span><b id="pKuota"></b></div>
-<button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">KELUAR DARI AKUN</button></div></div>
+<button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">Keluar Dari Akun</button></div></div>
+
 <nav>
-<button class="on" onclick="tab('home',this)">🏠<br>HOME</button>
-<button onclick="tab('absen',this)">📋<br>ABSEN</button>
-<button onclick="tab('search',this)">🔍<br>SEARCH</button>
-<button onclick="tab('manage',this)">🗂️<br>MANAGE</button>
-<button onclick="tab('profile',this)">👤<br>PROFILE</button>
+<button class="on" onclick="tab('home',this)">🏠<br>Home</button>
+<button onclick="tab('absen',this)">📋<br>Absen</button>
+<button onclick="tab('search',this)">🔍<br>Search</button>
+<button onclick="tab('manage',this)">🗂️<br>Manage</button>
+<button onclick="tab('profile',this)">👤<br>Profile</button>
 </nav></div>
 <script>
 let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[], token=localStorage.getItem('token')||'', buktiData='', dataAbsen=null, dataPanel=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const owner=()=>user&&(user.username.toLowerCase()==='xavryth'||/owner|admin/i.test(user.role||''));
+function tick(){
+ let n=new Date(),j=new Date(n.toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+ clock.innerText=j.toTimeString().slice(0,8);
+ let h=j.getHours();
+ salam.innerText=(h<11?'🌅 Selamat pagi':h<15?'☀️ Selamat siang':h<19?'🌇 Selamat sore':'🌙 Selamat malam');
+}
+setInterval(tick,1000);tick();
+const synced=()=>sync.innerText=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'})).toTimeString().slice(0,8);
 async function api(url,body){
  try{
   let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token})});
@@ -134,39 +190,38 @@ async function api(url,body){
   try{return JSON.parse(t)}catch{return{error:'Server error '+r.status}}
  }catch(e){return{error:'Koneksi gagal, coba lagi'}}
 }
-function salin(teks,pesan){
- navigator.clipboard.writeText(teks).then(()=>alert(pesan)).catch(()=>alert(teks));
-}
+function salin(teks,pesan){navigator.clipboard.writeText(teks).then(()=>alert(pesan)).catch(()=>alert(teks))}
 async function auth(action){
  let pass=pw.value;
  let d=await api('/api/auth',{action,username:un.value,password:pass});
  if(d.error)return alert(d.error);
  user=d.user;token=d.token||'';localStorage.setItem('user',JSON.stringify(user));localStorage.setItem('token',token);
  if(action==='register'){
-  let teks=`✅ Akun Marga-Xavryth Berhasil Dibuat.
-
-            MARGA-XAVRYTH ACCESS
-━━━━━━━━━━━━━━━━━━━━
-UID       : ${user.uid}
-Username  : ${user.username}
-Password  : ${pass}
-Role      : ${user.role}
-━━━━━━━━━━━━━━━━━━━━
-Login     : https://marga-xavryth.vercel.app/`;
+  let teks=`✅ Akun Marga-Xavryth Berhasil Dibuat.\n\n            MARGA-XAVRYTH ACCESS\n━━━━━━━━━━━━━━━━━━━━\nUID       : ${user.uid}\nUsername  : ${user.username}\nPassword  : ${pass}\nRole      : ${user.role}\n━━━━━━━━━━━━━━━━━━━━\nLogin     : https://marga-xavryth.vercel.app/`;
   try{await navigator.clipboard.writeText(teks)}catch(e){}
   alert(teks+'\n\n(Udah otomatis ke-copy, tinggal paste)');
  }
  masuk();
 }
+async function buatAkun(){
+ let pass=newPw.value;
+ let d=await api('/api/auth',{action:'register',username:newUn.value,password:pass});
+ if(d.error)return alert(d.error);
+ let teks=`✅ Akun Marga-Xavryth Berhasil Dibuat.\n\n            MARGA-XAVRYTH ACCESS\n━━━━━━━━━━━━━━━━━━━━\nUID       : ${d.user.uid}\nUsername  : ${d.user.username}\nPassword  : ${pass}\nRole      : ${d.user.role}\n━━━━━━━━━━━━━━━━━━━━\nLogin     : https://marga-xavryth.vercel.app/`;
+ try{await navigator.clipboard.writeText(teks)}catch(e){}
+ alert(teks+'\n\n(Udah otomatis ke-copy)');
+ newUn.value='';newPw.value='';
+}
 function masuk(){
  if(!user)return;
  document.getElementById('auth').style.display='none';
  document.getElementById('app').style.display='block';
- nama.innerText=user.username.toUpperCase();uid.innerText=user.uid;
+ nama.innerText='Halo, '+user.username;uid.innerText=user.uid;
  kuota.innerText=user.kuota;pUn.innerText=user.username;pUid.innerText=user.uid;
  pRole.innerText=user.role;pTitel.innerText=user.titel;pKuota.innerText=user.kuota;
- if(owner()){btnEditTeks.style.display='block';panelAdmin.style.display='block';
-  tglAdmin.value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});}
+ if(owner()){btnEditTeks.style.display='block';panelAdmin.style.display='block';cardDbBiasa.style.display='none';
+  let hariIniWib=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
+  tglAdmin.value=hariIniWib;tglListInput.value=hariIniWib;}
  load();
 }
 async function load(){
@@ -176,45 +231,42 @@ async function load(){
  sisa.innerText=user.kuota-myData.length;
  pKuota.innerText=(user.kuota-myData.length)+' / '+user.kuota;
  statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
- list.innerHTML=myData.length?myData.map(x=>`<div class="item"><input type="checkbox" class="chk" value="${esc(x.newsletter)}">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'Belum ada data.';
- loadManage();
+ list.innerHTML=myData.length?myData.map(x=>`<div class="item"><input type="checkbox" class="chk" value="${esc(x.newsletter)}">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'<div class="kosong">Belum ada data.</div>';
+ synced();loadManage();
 }
 async function loadAbsen(){
  let d=await api('/api/absen',{action:'cek',username:user.username});
  if(d.error)return statusAbsen.innerText=d.error;
- dataAbsen=d;
+ dataAbsen=d;synced();
  if(teksShare.readOnly)teksShare.value=d.teks;
  streak.innerText=d.streak;poin.innerText=d.poin;
- api.innerText=d.streak>=30?'💙🔥':d.streak>=14?'💜🔥':d.streak>=7?'🟠🔥':'🔥';
+ api.innerText=d.streak>=365?'👑':d.streak>=101?'💜':d.streak>=31?'💙':'🔥';
+ apiLabel.innerText=d.streak>=365?'Api Emas':d.streak>=101?'Api Ungu':d.streak>=31?'Api Biru':d.streak>=14?'Api Merah':d.streak>=7?'Api Jingga Merah':'Api Orange';
  hariIni.innerText=d.jumlahHariIni+'/'+d.maks;
+ slotLabel.innerText=d.jumlahHariIni>=d.maks?'Slot Terkunci':'Slot Terbuka';
  slots.innerHTML=Array.from({length:d.maks},(_,i)=>{
   let x=d.hariIni[i];
   let cls=!x?'':x.status==='disetujui'?'acc':x.status==='pending'?'wait':'no';
-  let ikon=!x?(i+1):x.status==='disetujui'?'✅':x.status==='pending'?'⏳':'❌';
+  let ikon=!x?(i+1):x.status==='disetujui'?'✓':x.status==='pending'?'⏳':'✕';
   return `<div class="${cls}">${ikon}</div>`;
  }).join('');
- let st=d.hariIni.map((x,i)=>'Absen ke-'+(i+1)+(x.jam?' ('+x.jam+')':'')+': '+(x.status==='disetujui'?'✅ disetujui':x.status==='pending'?'⏳ nunggu ACC':'❌ ditolak')).join('<br>');
- statusAbsen.innerHTML=(d.jam>=d.buka&&d.jam<d.tutup?'🟢 Absen lagi dibuka':'🔴 Absen tutup, buka 07.00–22.00 WIB')+(st?'<br>'+st:'');
- btnAbsen.innerText=d.jumlahHariIni>=d.maks?'KUOTA HARI INI HABIS':'✅ UPLOAD BUKTI KE-'+(d.jumlahHariIni+1)+'/'+d.maks+' (+1 POIN)';
- tglList.innerText='Tanggal: '+d.tanggal;
- listSudah.innerHTML=d.sudah.length?d.sudah.map(x=>`<div class="nama">✅ <b>${esc(x.username)}</b> <span class="badge">${esc(x.role)}</span><br><small>🔥 streak ${x.streak} hari · ${x.jumlah}x share · terakhir ${esc(x.jam||'-')}</small></div>`).join(''):'Belum ada yang share hari ini.';
- listBelum.innerHTML=d.belum.length?d.belum.map(x=>`<div class="nama">⏳ ${esc(x)}</div>`).join(''):'Semua udah share 🎉';
+ let st=d.hariIni.map((x,i)=>'Absen ke-'+(i+1)+(x.jam?' ('+x.jam+' WIB)':'')+': '+(x.status==='disetujui'?'✅ disetujui':x.status==='pending'?'⏳ nunggu ACC':'❌ ditolak')).join('<br>');
+ statusAbsen.innerHTML=(d.jam>=d.buka&&d.jam<d.tutup?'🟢 Anda bisa absen hari ini ('+d.tanggal+') — '+d.jumlahHariIni+'/'+d.maks+'x ACC.':'🔴 Absen tutup, buka 07.00–22.00 WIB')+(st?'<br>'+st:'');
+ btnAbsen.innerText=d.jumlahHariIni>=d.maks?'Kuota Hari Ini Habis':'Upload Bukti ke-'+(d.jumlahHariIni+1)+'/'+d.maks+' (+1 Poin)';
+ tglAbsen.innerText='Tanggal hari ini: '+d.tanggal+' WIB (otomatis reset jam 00.00 WIB & gambar terhapus tiap pergantian hari).';
+ tglList.innerText='Daftar user yang buktinya diterima pada '+d.tanggal+' ('+d.sudah.length+' user).';
+ listSudah.innerHTML=d.sudah.length?d.sudah.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span><br><span class="badge ok">Terdaftar</span><small>${esc(x.jam||'-')} WIB · ${d.tanggal} · ${x.jumlah}x share · ${esc(x.role)}</small></div>`).join(''):'<div class="kosong">Belum ada yang share hari ini.</div>';
+ listBelum.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x)}</b><br><span class="badge no">Belum kirim</span></div>`).join(''):'<div class="kosong">Semua udah share 🎉</div>';
 }
 function salinList(){
  if(!dataAbsen)return;
- let teks='✅ SUDAH SHARE — '+dataAbsen.tanggal+'\n'+dataAbsen.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+', '+x.jam+')').join('\n');
- salin(teks,'List ke-copy, tinggal paste');
+ salin('✅ SUDAH SHARE — '+dataAbsen.tanggal+'\n'+dataAbsen.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+', '+x.jam+')').join('\n'),'List ke-copy, tinggal paste');
 }
 async function editTeks(){
- if(teksShare.readOnly){
-  teksShare.readOnly=false;teksShare.focus();
-  btnEditTeks.innerText='💾 SIMPAN TEKS';
-  return alert('Edit teksnya di kotak, terus pencet SIMPAN TEKS');
- }
+ if(teksShare.readOnly){teksShare.readOnly=false;teksShare.focus();return alert('Edit teksnya di kotak, terus pencet Edit Teks lagi buat simpan');}
  let d=await api('/api/absen',{action:'set_teks',username:user.username,teks:teksShare.value});
  if(d.error)return alert(d.error);
- teksShare.readOnly=true;btnEditTeks.innerText='✏️ EDIT TEKS';
- alert(d.pesan);
+ teksShare.readOnly=true;alert(d.pesan);
 }
 function pilihBukti(input){
  let file=input.files[0];if(!file)return;
@@ -236,14 +288,24 @@ async function kirimAbsen(){
  alert(d.pesan);buktiData='';fileBukti.value='';catatan.value='';preview.style.display='none';
  loadAbsen();
 }
+function panelTab(s){
+ secBukti.style.display=s==='bukti'?'block':'none';
+ secBuat.style.display=s==='buat'?'block':'none';
+ secDb.style.display=s==='db'?'block':'none';
+ tabBukti.classList.toggle('on',s==='bukti');
+ tabBuat.classList.toggle('on',s==='buat');
+ tabDb.classList.toggle('on',s==='db');
+ if(s==='db')loadManage();
+}
 async function loadPanel(){
  if(!owner())return;
  let d=await api('/api/absen',{action:'admin_cek',username:user.username,tanggal:tglAdmin.value});
  if(d.error)return listPending.innerHTML=esc(d.error);
- dataPanel=d;
+ dataPanel=d;synced();
  pSudah.innerText=d.sudah.length;pBelum.innerText=d.belum.length;pSlot.innerText=d.slotTerkunci;
- listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> · 🔥 ${x.streak} · ${esc(x.jam||'')}${x.catatan?'<br>Catatan: '+esc(x.catatan):''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:#b7e4c7" onclick="verif(${x.id},'disetujui')">✅ Setujui</button> <button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'Tidak ada bukti menunggu ACC.';
- listBelumAdmin.innerHTML=d.belum.length?d.belum.map(x=>`<div class="nama">⏳ <b>${esc(x.username)}</b> <span class="badge">${esc(x.role)}</span><br><small>🔥 streak ${x.streak} hari · SP ${x.sp}</small> <button onclick="setSP('${esc(x.username)}',${x.sp})" style="border:2px solid #000;border-radius:8px;background:#ffd60a;font-family:Bangers;padding:2px 10px;cursor:pointer">UBAH SP</button></div>`).join(''):'Semua udah absen 🎉';
+ judulBelum.innerText='Terdeteksi Belum Absen ('+d.tanggal+')';
+ listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span> <small>${esc(x.jam||'')} WIB</small>${x.catatan?'<br><small>Catatan: '+esc(x.catatan)+'</small>':''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:#c9f2d4" onclick="verif(${x.id},'disetujui')">✅ Setujui</button> <button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'<div class="kosong">Tidak ada bukti absen menunggu verifikasi pada '+d.tanggal+'.</div>';
+ listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span>${x.sp?' <span class="badge sp">⚠️ SP '+x.sp+'/3</span>':''}<br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span> <button style="background:#fff3a6" onclick="setSP('${esc(x.username)}',${x.sp})">Ubah SP</button></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
 }
 async function verif(id,status){
  let d=await api('/api/absen',{action:'verif',username:user.username,id,status});
@@ -251,36 +313,32 @@ async function verif(id,status){
  loadPanel();
 }
 async function setSP(target,spLama){
- let sp=prompt('SP buat '+target+':',spLama);
+ let sp=prompt('SP buat '+target+' (0-3):',spLama);
  if(sp===null)return;
  let d=await api('/api/absen',{action:'set_sp',username:user.username,target,sp:Number(sp)});
  if(d.error)return alert(d.error);
  loadPanel();
 }
 function salinRekap(){
- if(!dataPanel)return alert('Pencet REFRESH dulu');
+ if(!dataPanel)return alert('Pencet Refresh dulu');
  let d=dataPanel;
- let teks='📋 REKAP ABSEN — '+d.tanggal+'\n\n✅ SUDAH ('+d.sudah.length+')\n'+
-  (d.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+')').join('\n')||'-')+
-  '\n\n⏳ BELUM ('+d.belum.length+')\n'+
-  (d.belum.map((x,i)=>(i+1)+'. '+x.username+' (streak '+x.streak+', SP '+x.sp+')').join('\n')||'-');
- salin(teks,'Rekap ke-copy, tinggal paste');
+ salin('📋 REKAP ABSEN — '+d.tanggal+'\n\n✅ SUDAH ('+d.sudah.length+')\n'+(d.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+')').join('\n')||'-')+'\n\n⏳ BELUM ('+d.belum.length+')\n'+(d.belum.map((x,i)=>(i+1)+'. '+x.username+' (streak '+x.streak+', SP '+x.sp+')').join('\n')||'-'),'Rekap ke-copy, tinggal paste');
 }
 async function loadManage(){
- if(!owner())return mlist.innerHTML='Khusus Owner.';
+ if(!owner())return;
  let d=await api('/api/data',{action:'admin_list',username:user.username});
  if(d.error)return mlist.innerHTML=esc(d.error);
  let data=d.data||[];
- if(!data.length)return mlist.innerHTML='Database kosong.';
+ if(!data.length)return mlist.innerHTML='<div class="kosong">Database kosong.</div>';
  let grup={};
  data.forEach(x=>{(grup[x.username]=grup[x.username]||[]).push(x)});
  let h='<p><b>Total '+data.length+' ID dari '+Object.keys(grup).length+' user</b></p>';
  for(let u in grup){
   h+=`<div class="grup">${esc(u)} (${grup[u].length} ID)</div>`;
   h+=grup[u].map(x=>`<div class="item">${esc(x.newsletter)}<br><button onclick="delAdmin('${esc(x.newsletter)}')">Hapus ID Ini</button></div>`).join('');
-  h+=`<button class="btn red" onclick="delUser('${esc(u)}',${grup[u].length})">HAPUS SEMUA ID ${esc(u).toUpperCase()}</button>`;
+  h+=`<button class="btn red" onclick="delUser('${esc(u)}',${grup[u].length})">Hapus Semua ID ${esc(u)}</button>`;
  }
- h+='<button class="btn red" style="background:#000" onclick="delAll('+data.length+')">⚠️ HAPUS SEMUA DATABASE</button>';
+ h+='<button class="btn" style="background:#222;color:#fff" onclick="delAll('+data.length+')">⚠️ Hapus Semua Database</button>';
  mlist.innerHTML=h;
 }
 async function add(){
@@ -333,7 +391,7 @@ async function cari(){
  let d=await api('/api/data',{action:'search',q:q.value});
  if(d.error)return slist.innerHTML=esc(d.error);
  let data=d.data||[];
- slist.innerHTML=data.length?data.map(x=>`<div class="item">${esc(x.newsletter)}<br><small>oleh ${esc(x.username)}</small></div>`).join(''):'Tidak ditemukan.';
+ slist.innerHTML=data.length?data.map(x=>`<div class="item">${esc(x.newsletter)}<br><small>oleh ${esc(x.username)}</small></div>`).join(''):'<div class="kosong">Tidak ditemukan.</div>';
 }
 function tab(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  document.getElementById(id).classList.add('on');
