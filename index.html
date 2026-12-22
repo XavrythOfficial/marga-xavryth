@@ -40,11 +40,6 @@ nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 <div id="search" class="page"><div class="card"><div class="tag">CARI DATABASE</div>
 <input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
 <div id="manage" class="page"><div class="card"><div class="tag">KELOLA DATABASE</div><div id="mlist"></div></div></div>
-<div id="absen" class="page">
-<div class="card"><div class="tag">TEKS SHARE</div><textarea id="share" rows="6"></textarea>
-<button class="btn" onclick="navigator.clipboard.writeText(share.value);alert('Tersalin!')">SALIN TEKS SHARE</button></div>
-<div class="card"><div class="tag blue">ABSEN SHARE HARI INI</div><p>Jadwal: 12.00-22.00 WIB</p><p id="absenInfo"></p>
-<button class="btn" onclick="doAbsen()">ABSEN SEKARANG</button></div></div>
 <div id="profile" class="page"><div class="card"><div class="tag">INFORMASI AKUN</div>
 <div class="row"><span>Username</span><b id="pUn"></b></div>
 <div class="row"><span>UID</span><b id="pUid"></b></div>
@@ -56,7 +51,6 @@ nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 <button class="on" onclick="tab('home',this)">🏠<br>HOME</button>
 <button onclick="tab('search',this)">🔍<br>SEARCH</button>
 <button onclick="tab('manage',this)">🗂️<br>MANAGE</button>
-<button onclick="tab('absen',this)">✅<br>ABSEN</button>
 <button onclick="tab('profile',this)">👤<br>PROFILE</button>
 </nav></div>
 <script>
@@ -81,7 +75,7 @@ function masuk(){
  nama.innerText=user.username.toUpperCase();uid.innerText=user.uid;
  kuota.innerText=user.kuota;pUn.innerText=user.username;pUid.innerText=user.uid;
  pRole.innerText=user.role;pTitel.innerText=user.titel;pKuota.innerText=user.kuota;
- load();cekAbsen();
+ load();
 }
 async function load(){
  let d=await api('/api/data',{action:'list',username:user.username});
@@ -90,7 +84,6 @@ async function load(){
  sisa.innerText=user.kuota-myData.length;
  pKuota.innerText=(user.kuota-myData.length)+' / '+user.kuota;
  statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
- share.value=(d.settings&&d.settings.share_text)||'';
  let h=myData.length?myData.map(x=>`<div class="item">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'Belum ada data.';
  list.innerHTML=h;mlist.innerHTML=h;
 }
@@ -109,16 +102,6 @@ async function cari(){
  if(d.error)return slist.innerHTML=esc(d.error);
  let data=d.data||[];
  slist.innerHTML=data.length?data.map(x=>`<div class="item">${esc(x.newsletter)}<br><small>oleh ${esc(x.username)}</small></div>`).join(''):'Tidak ditemukan.';
-}
-async function cekAbsen(){
- let d=await api('/api/absen',{action:'cek',username:user.username});
- if(d.error){absenInfo.innerText=d.error;return}
- absenInfo.innerText=d.sudah?'✅ Lu udah absen hari ini':'Belum absen hari ini';
- if(d.settings&&d.settings.share_text)share.value=d.settings.share_text;
-}
-async function doAbsen(){
- let d=await api('/api/absen',{action:'absen',username:user.username});
- if(d.error)return alert(d.error);alert('Absen berhasil!');cekAbsen();
 }
 function tab(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  document.getElementById(id).classList.add('on');
