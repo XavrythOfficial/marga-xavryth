@@ -59,12 +59,11 @@ nav button.on{background:#ffe873;border:2.5px solid #222;box-shadow:3px 3px #222
 <div class="topbar"><div class="avatar">👑</div><b>MARGA XAVRYTH</b><div class="sp"></div><span class="pill">🔥 Absen</span></div>
 <div class="livebar"><span><span class="dot">●</span> <b id="clock">--:--:--</b> WIB &nbsp;|&nbsp; <span id="salam">Halo</span></span><span><span class="live">LIVE</span> Sync <span id="sync">--:--:--</span></span></div>
 
-<div id="auth"><div class="card"><h2>Login / Daftar</h2>
+<div id="auth"><div class="card"><h2>Login</h2>
 <p class="sub">Masuk buat akses database IDCH & absen share.</p>
 <input id="un" placeholder="Username"><input id="pw" type="password" placeholder="Password">
 <button class="btn" onclick="auth('login')">Masuk</button>
-<button class="btn white" onclick="auth('register')">Daftar Akun Baru</button>
-<p class="sub">Daftar pertama pake username <b>xavryth</b> biar jadi Owner.</p></div></div>
+<p class="sub">Belum punya akun? Minta dibuatkan Owner.</p></div></div>
 
 <div id="app" style="display:none">
 <div id="home" class="page on">
@@ -199,11 +198,6 @@ async function auth(action){
  let d=await api('/api/auth',{action,username:un.value,password:pass});
  if(d.error)return alert(d.error);
  user=d.user;token=d.token||'';localStorage.setItem('user',JSON.stringify(user));localStorage.setItem('token',token);
- if(action==='register'){
-  let teks=`✅ Akun Marga-Xavryth Berhasil Dibuat.\n\n            MARGA-XAVRYTH ACCESS\n━━━━━━━━━━━━━━━━━━━━\nUID       : ${user.uid}\nUsername  : ${user.username}\nPassword  : ${pass}\nRole      : ${user.role}\n━━━━━━━━━━━━━━━━━━━━\nLogin     : https://marga-xavryth.vercel.app/`;
-  try{await navigator.clipboard.writeText(teks)}catch(e){}
-  alert(teks+'\n\n(Udah otomatis ke-copy, tinggal paste)');
- }
  masuk();
 }
 async function buatAkun(){
