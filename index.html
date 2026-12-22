@@ -68,7 +68,7 @@ nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 <div class="row"><span>UID</span><b id="pUid"></b></div>
 <div class="row"><span>Role</span><b id="pRole"></b></div>
 <div class="row"><span>Titel</span><b id="pTitel"></b></div>
-<div class="row"><span>Kuota Slot</span><b id="pKuota"></b></div>
+<div class="row"><span>Sisa Kuota</span><b id="pKuota"></b></div>
 <button class="btn red" onclick="localStorage.removeItem('user');location.reload()">KELUAR DARI AKUN</button></div></div>
 
 <nav>
@@ -82,15 +82,22 @@ nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
 
 <script>
 let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[];
-async function api(url,body){let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json()}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(url,body){
+ try{
+  let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let t=await r.text();
+  try{return JSON.parse(t)}catch{return{error:'Server error '+r.status}}
+ }catch(e){return{error:'Koneksi gagal, coba lagi'}}
+}
 async function auth(action){
  let d=await api('/api/auth',{action,username:un.value,password:pw.value});
  if(d.error)return alert(d.error);
- user=d.user;localStorage.setItem('user',JSON.stringify(user));masuk();
+ user=d.user;delete user.password;localStorage.setItem('user',JSON.stringify(user));masuk();
 }
 function masuk(){
  if(!user)return;
- authEl=document.getElementById('auth');authEl.style.display='none';
+ document.getElementById('auth').style.display='none';
  document.getElementById('app').style.display='block';
  nama.innerText=user.username.toUpperCase();uid.innerText=user.uid;
  kuota.innerText=user.kuota;pUn.innerText=user.username;pUid.innerText=user.uid;
@@ -99,10 +106,13 @@ function masuk(){
 }
 async function load(){
  let d=await api('/api/data',{action:'list',username:user.username});
- myData=d.data||[];total.innerText=myData.length;sisa.innerText=user.kuota-myData.length;
+ if(d.error)return alert(d.error);
+ myData=d.data||[];total.innerText=myData.length;
+ sisa.innerText=user.kuota-myData.length;
+ pKuota.innerText=(user.kuota-myData.length)+' / '+user.kuota;
  statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
- share.value=d.settings?d.settings.share_text:'';
- let h=myData.length?myData.map(x=>`<div class="item">${x.newsletter}<br><button onclick="del('${x.newsletter}')">Hapus</button></div>`).join(''):'Belum ada data.';
+ share.value=(d.settings&&d.settings.share_text)||'';
+ let h=myData.length?myData.map(x=>`<div class="item">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'Belum ada data.';
  list.innerHTML=h;mlist.innerHTML=h;
 }
 async function add(){
@@ -110,17 +120,22 @@ async function add(){
  if(d.error)return alert(d.error);inp.value='';alert('Berhasil ditambah!');load();
 }
 async function del(n){
- await api('/api/data',{action:'delete',username:user.username,newsletter:n});load();
+ if(!confirm('Hapus '+n+' ?'))return;
+ let d=await api('/api/data',{action:'delete',username:user.username,newsletter:n});
+ if(d.error)return alert(d.error);load();
 }
 async function cari(){
  if(!q.value)return slist.innerHTML='Ketik buat cari.';
  let d=await api('/api/data',{action:'search',q:q.value});
- slist.innerHTML=d.data.length?d.data.map(x=>`<div class="item">${x.newsletter}<br><small>oleh ${x.username}</small></div>`).join(''):'Tidak ditemukan.';
+ if(d.error)return slist.innerHTML=esc(d.error);
+ let data=d.data||[];
+ slist.innerHTML=data.length?data.map(x=>`<div class="item">${esc(x.newsletter)}<br><small>oleh ${esc(x.username)}</small></div>`).join(''):'Tidak ditemukan.';
 }
 async function cekAbsen(){
  let d=await api('/api/absen',{action:'cek',username:user.username});
+ if(d.error){absenInfo.innerText=d.error;return}
  absenInfo.innerText=d.sudah?'✅ Lu udah absen hari ini':'Belum absen hari ini';
- if(d.settings)share.value=d.settings.share_text;
+ if(d.settings&&d.settings.share_text)share.value=d.settings.share_text;
 }
 async function doAbsen(){
  let d=await api('/api/absen',{action:'absen',username:user.username});
