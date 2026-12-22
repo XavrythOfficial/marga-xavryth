@@ -71,7 +71,7 @@ export default async function handler(req,res){
     }
     if(action==='absen'){
       if(jam<8||jam>=20) return res.json({error:'Absen dibuka jam 08.00-20.00 WIB'});
-      if(!bukti||!String(bukti).startsWith('data:[STRIPPED] return res.json({error:'Upload bukti screenshot dulu'});
+      if(!bukti||!String(bukti).startsWith('data:')) return res.json({error:'Upload bukti screenshot dulu'});
       if(String(bukti).length>900000) return res.json({error:'Bukti kegedean, coba screenshot ulang'});
       const cek=await db(`absen?username=eq.${u}&tanggal=eq.${tanggal}&status=neq.ditolak&select=id`);
       if(cek.length>=MAKS) return res.json({error:'Udah '+MAKS+'x absen hari ini, besok lagi ya'});
