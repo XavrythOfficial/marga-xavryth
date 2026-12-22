@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
 const KEY=process.env.SUPABASE_SECRET;
 async function db(path,opt={}){
@@ -6,10 +7,11 @@ async function db(path,opt={}){
   if(!r.ok) throw new Error(r.status+' '+t);
   return t?JSON.parse(t):[];
 }
+const valid=(u,t)=>t===u+'.'+crypto.createHmac('sha256',KEY).update(u).digest('hex');
 export default async function handler(req,res){
   try{
-    const {action,username}=req.body||{};
-    if(!username) return res.json({error:'Username kosong'});
+    const {action,username,token}=req.body||{};
+    if(!username||!valid(username,token)) return res.json({error:'Sesi habis, keluar lalu login lagi'});
     const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
     const tanggal=now.toISOString().slice(0,10);
     const jam=now.getHours();
