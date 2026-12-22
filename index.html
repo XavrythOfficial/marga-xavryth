@@ -1,3 +1,7 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARGA XAVRYTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Patrick Hand',cursive;color:#f5ead2;padding:14px 14px 120px;font-size:17px;line-height:1.45;background:radial-gradient(600px 300px at 50% -50px,#5a430f55,transparent),radial-gradient(500px 260px at 100% 40%,#3b2a6b44,transparent),linear-gradient(180deg,#12100c,#0b0a08 60%,#12100c);min-height:100vh}
@@ -7,14 +11,14 @@ body{margin:0;font-family:'Patrick Hand',cursive;color:#f5ead2;padding:14px 14px
 .topbar b{font-size:19px;letter-spacing:2px;color:#f3d67b}
 .topbar .sp{flex:1}
 .pill{background:linear-gradient(180deg,#f3d67b,#c9a227);color:#241b04;border-radius:999px;padding:3px 13px;font-size:15px;font-weight:700;box-shadow:0 4px 14px #c9a22755}
-.livebar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:10px 16px;margin-bottom:18px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1f;backdrop-filter:blur(8px);font-size:16px;color:#e8dcc0}
+.livebar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:10px 16px;margin-bottom:18px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1f;font-size:16px;color:#e8dcc0}
 .dot{color:#37c978}.live{color:#4ade80;font-weight:700;letter-spacing:1px}
 .card{background:linear-gradient(180deg,#1e1a13,#15120d);border:1px solid #c9a22744;border-radius:24px;box-shadow:0 14px 34px #000a,inset 0 1px #ffffff14;margin:0 0 20px;padding:20px 18px;position:relative;overflow:hidden}
 .card:before{content:'';position:absolute;top:0;left:24px;right:24px;height:2px;background:linear-gradient(90deg,transparent,#f3d67b,transparent)}
 h2{font-family:Caveat,cursive;font-size:36px;margin:0 0 6px;line-height:1.1;color:#f3d67b}
 .sub{color:#b8ab8d;font-size:15.5px;margin:4px 0 14px}
 .btn{width:100%;padding:13px;border:0;border-radius:16px;background:linear-gradient(180deg,#f6dd8a,#c9a227);color:#241b04;font-family:'Patrick Hand',cursive;font-size:19px;font-weight:700;box-shadow:0 8px 20px #c9a22744;cursor:pointer;margin-top:10px}
-.btn:active{transform:translateY(2px);box-shadow:0 3px 10px #c9a22744}
+.btn:active{transform:translateY(2px)}
 .btn.white{background:#ffffff14;color:#f5ead2;border:1px solid #ffffff2e;box-shadow:none}
 .btn.red{background:linear-gradient(180deg,#ff8fa3,#d63a52);color:#fff;box-shadow:0 8px 20px #d63a5244}
 textarea,input{width:100%;padding:13px;border:1px solid #ffffff26;border-radius:16px;margin:8px 0;font-family:'Patrick Hand',cursive;font-size:16.5px;background:#0d0b08;color:#f5ead2;outline:none}
@@ -31,7 +35,7 @@ textarea:focus,input:focus{border-color:#c9a227;box-shadow:0 0 0 3px #c9a22733}
 .stats div{flex:1;text-align:center;border:1px solid #ffffff1f;border-radius:18px;padding:14px 4px;background:#ffffff0a;font-size:15px;color:#b8ab8d}
 .stats div:first-child{background:linear-gradient(180deg,#3a2c10,#241b04);border-color:#c9a22766}
 .stats b{font-family:Caveat,cursive;font-size:42px;display:block;line-height:1;color:#f3d67b}
-nav{position:fixed;bottom:14px;left:12px;right:12px;display:flex;padding:7px;z-index:10;border-radius:999px;background:#171410ee;border:1px solid #c9a22755;box-shadow:0 14px 34px #000c;backdrop-filter:blur(10px)}
+nav{position:fixed;bottom:14px;left:12px;right:12px;display:flex;padding:7px;z-index:10;border-radius:999px;background:#171410ee;border:1px solid #c9a22755;box-shadow:0 14px 34px #000c}
 nav button{flex:1;border:0;background:none;font-family:'Patrick Hand',cursive;font-size:14.5px;padding:7px 1px;border-radius:999px;cursor:pointer;line-height:1.25;color:#b8ab8d}
 nav button.on{background:linear-gradient(180deg,#f6dd8a,#c9a227);color:#241b04;font-weight:700}
 .page{display:none}.page.on{display:block}
@@ -57,4 +61,354 @@ nav button.on{background:linear-gradient(180deg,#f6dd8a,#c9a227);color:#241b04;f
 .duo{display:flex;gap:10px}.duo .btn{flex:1}
 .bigstreak{font-family:Caveat,cursive;font-size:46px;line-height:1;color:#f3d67b}
 .kosong{text-align:center;color:#9a8d6d;padding:18px 6px}
-         </style>
+</style></head><body>
+<div class="topbar"><div class="avatar">👑</div><b>MARGA XAVRYTH</b><div class="sp"></div><span class="pill">🔥 Absen</span></div>
+<div class="livebar"><span><span class="dot">●</span> <b id="clock">--:--:--</b> WIB &nbsp;|&nbsp; <span id="salam">Halo</span></span><span><span class="live">LIVE</span> Sync <span id="sync">--:--:--</span></span></div>
+
+<div id="auth"><div class="card"><h2>Login</h2>
+<p class="sub">Masuk buat akses database IDCH & absen share.</p>
+<input id="un" placeholder="Username"><input id="pw" type="password" placeholder="Password">
+<button class="btn" onclick="auth('login')">Masuk</button>
+<p class="sub">Belum punya akun? Minta dibuatkan Owner.</p></div></div>
+
+<div id="app" style="display:none">
+<div id="home" class="page on">
+<div class="card"><h2 id="nama">Selamat Datang</h2>
+<p class="sub">System Access Gateway — khusus Add IDCH.</p>
+<div class="row"><span>UID</span><b id="uid"></b></div>
+<div class="row"><span>Hak Akses</span><b>Khusus Add IDCH</b></div>
+<div class="stats"><div><b id="total">0</b>Total Data</div><div><b id="kuota">15</b>Batas Kuota</div><div><b id="sisa">15</b>Sisa Slot</div></div></div>
+<div class="card"><h2>Tambah Data</h2><p class="sub" id="statusAdd"></p>
+<textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter&#10;Satu ID per baris, bisa banyak sekaligus"></textarea>
+<button class="btn" onclick="add()">Tambahkan</button></div>
+<div class="card"><h2>Daftar Data Saya</h2>
+<label class="pilih"><input type="checkbox" onchange="document.querySelectorAll('#list .chk').forEach(c=>c.checked=this.checked)">Pilih Semua</label>
+<div id="list"></div>
+<button class="btn red" onclick="delMany()">Hapus Terpilih</button></div></div>
+
+<div id="absen" class="page">
+<div class="card"><h2>Teks Share SC</h2>
+<p class="sub">Salin teks promosi SC di bawah ini, lalu kirim bukti screenshot setelah share.</p>
+<textarea id="teksShare" readonly style="min-height:170px">Memuat...</textarea>
+<button class="btn" onclick="salin(teksShare.value,'Teks share ke-copy, tinggal paste')">Salin Teks Share</button>
+<button class="btn white" id="btnEditTeks" style="display:none" onclick="editTeks()">Edit Teks</button></div>
+
+<div class="card">
+<div style="display:flex;gap:14px;align-items:center">
+<div style="font-size:44px" id="api">🔥</div>
+<div><span class="bigstreak"><span id="streak">0</span> Hari</span> <span class="badge api" id="apiLabel">Api Orange</span>
+<div class="sub" style="margin:0">Api streak hari ini sudah menyala! Pertahankan besok agar warna api makin naik.<br>Rekor streak: <span id="poin">0</span> poin</div></div></div>
+<div class="info"><span>Kuota Share Hari Ini: <b id="hariIni">0/7</b></span><span class="badge ok" id="slotLabel">Slot Terbuka</span></div>
+<div class="slots" id="slots"></div>
+<p class="sub">Setiap ACC = +1 Poin langsung masuk · Delay upload: 30 Menit · Level Tahan: Lv.2 (anti hangus)</p>
+<p class="sub"><b>Tingkatan Warna Api Streak:</b><br>
+<span class="badge api">🔥 3–6 Orange</span><span class="badge no">🔥 7–13 Jingga Merah</span><span class="badge">🔥 14–30 Merah</span><br>
+<span class="badge">💙 31–100 Biru</span><span class="badge" style="background:#a855f722;color:#d8b4fe">💜 101–364 Ungu</span><span class="badge sp">👑 365+ Emas</span></p></div>
+
+<div class="card"><h2>Absen Share Hari Ini</h2>
+<p class="sub" id="tglAbsen">Tanggal hari ini WIB (otomatis reset jam 00.00 WIB & gambar terhapus tiap pergantian hari).</p>
+<div class="info"><span>Buka: 07:00 – 22:00 WIB</span><span>Sedang Buka · Auto-BL Aktif</span></div>
+<p id="statusAbsen" style="font-weight:700"></p>
+<label>Upload Bukti Screenshot Share (JPG/PNG)</label>
+<input type="file" id="fileBukti" accept="image/*" onchange="pilihBukti(this)">
+<img id="preview">
+<label>Catatan (Opsional)</label>
+<input id="catatan" placeholder="Contoh: sudah share ke 3 grup WA">
+<button class="btn" id="btnAbsen" onclick="kirimAbsen()">Upload Bukti (+1 Poin)</button></div>
+
+<div class="card"><h2>List User Sudah Share</h2>
+<p class="sub" id="tglList">Daftar user yang buktinya diterima hari ini.</p>
+<div class="duo"><input type="date" id="tglListInput" style="flex:1"><button class="btn white" style="flex:0 0 130px" onclick="salinList()">Salin List</button></div>
+<div id="listSudah">Memuat...</div></div>
+<div class="card"><h2>Belum Share</h2><div id="listBelum">Memuat...</div></div>
+</div>
+
+<div id="search" class="page"><div class="card"><h2>Cari Database</h2>
+<input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
+
+<div id="manage" class="page">
+<div id="panelAdmin" style="display:none">
+<div class="card"><h2>Panel Admin</h2>
+<p class="sub">Kelola akun Member, pantau daftar user & Streak Api, serta verifikasi bukti absen (tidak bisa buat/ubah sesama Admin / kuota sendiri).</p>
+<div class="tabs">
+<button id="tabDb" onclick="panelTab('db')">DB Akun</button>
+<button id="tabBuat" onclick="panelTab('buat')">Buat Akun</button>
+<button id="tabBukti" class="on" onclick="panelTab('bukti')">Bukti & Kunci</button>
+</div>
+<div id="secBukti">
+<div class="info"><span>Jadwal Owner: 07:00 – 22:00 WIB</span><span>Auto-BL Aktif</span></div>
+<div class="duo"><input type="date" id="tglAdmin" style="flex:1">
+<button class="btn" style="flex:0 0 130px" onclick="salinRekap()">Salin Rekap</button>
+<button class="btn white" style="flex:0 0 110px" onclick="loadPanel()">Refresh</button></div>
+<div class="stats">
+<div><b id="pSudah">0</b>Sudah Share</div>
+<div><b id="pBelum">0</b>Belum Share</div>
+<div><b id="pSlot">0</b>Slot Terkunci</div></div>
+<h2 style="font-size:28px;margin-top:20px">Bukti Masuk (Menunggu ACC)</h2>
+<div id="listPending">Memuat...</div>
+<h2 style="font-size:28px;margin-top:20px" id="judulBelum">Terdeteksi Belum Absen</h2>
+<div id="listBelumAdmin">Memuat...</div>
+</div>
+<div id="secBuat" style="display:none">
+<input id="newUn" placeholder="Username baru"><input id="newPw" placeholder="Password baru">
+<button class="btn" onclick="buatAkun()">Buat Akun Member</button>
+<p class="sub">Hasilnya otomatis ke-copy, tinggal kirim ke membernya.</p>
+</div>
+<div id="secDb" style="display:none"><div id="mlist">Memuat...</div></div>
+</div></div>
+<div class="card" id="cardDbBiasa"><h2>Kelola Database</h2><div id="mlist2">Khusus Owner.</div></div>
+</div>
+
+<div id="profile" class="page"><div class="card"><h2>Informasi Akun</h2>
+<div class="row"><span>Username</span><b id="pUn"></b></div>
+<div class="row"><span>UID</span><b id="pUid"></b></div>
+<div class="row"><span>Role</span><b id="pRole"></b></div>
+<div class="row"><span>Titel</span><b id="pTitel"></b></div>
+<div class="row"><span>Sisa Kuota</span><b id="pKuota"></b></div>
+<h2 style="font-size:28px;margin-top:20px">Ganti Password</h2>
+<input id="pwLama" type="password" placeholder="Password lama">
+<input id="pwBaru" type="password" placeholder="Password baru">
+<input id="pwBaru2" type="password" placeholder="Ulangi password baru">
+<button class="btn" onclick="gantiPw()">Simpan Password Baru</button>
+<button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">Keluar Dari Akun</button></div></div>
+
+<nav>
+<button class="on" onclick="tab('home',this)">🏠<br>Home</button>
+<button onclick="tab('absen',this)">📋<br>Absen</button>
+<button onclick="tab('search',this)">🔍<br>Search</button>
+<button onclick="tab('manage',this)">🗂️<br>Manage</button>
+<button onclick="tab('profile',this)">👤<br>Profile</button>
+</nav></div>
+<script>
+let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[], token=localStorage.getItem('token')||'', buktiData='', dataAbsen=null, dataPanel=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const owner=()=>user&&(user.username.toLowerCase()==='xavryth'||/owner|admin/i.test(user.role||''));
+function tick(){
+ let j=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+ clock.innerText=j.toTimeString().slice(0,8);
+ let h=j.getHours();
+ salam.innerText=(h<11?'🌅 Selamat pagi':h<15?'☀️ Selamat siang':h<19?'🌇 Selamat sore':'🌙 Selamat malam');
+}
+setInterval(tick,1000);tick();
+const synced=()=>sync.innerText=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'})).toTimeString().slice(0,8);
+async function api(url,body){
+ try{
+  let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token})});
+  let t=await r.text();
+  try{return JSON.parse(t)}catch{return{error:'Server error '+r.status}}
+ }catch(e){return{error:'Koneksi gagal, coba lagi'}}
+}
+function salin(teks,pesan){navigator.clipboard.writeText(teks).then(()=>alert(pesan)).catch(()=>alert(teks))}
+async function auth(action){
+ let d=await api('/api/auth',{action,username:un.value,password:pw.value});
+ if(d.error)return alert(d.error);
+ user=d.user;token=d.token||'';localStorage.setItem('user',JSON.stringify(user));localStorage.setItem('token',token);
+ masuk();
+}
+async function buatAkun(){
+ let pass=newPw.value;
+ let d=await api('/api/auth',{action:'register',username:newUn.value,password:pass});
+ if(d.error)return alert(d.error);
+ let teks=`✅ Akun Marga-Xavryth Berhasil Dibuat.\n\n            MARGA-XAVRYTH ACCESS\n━━━━━━━━━━━━━━━━━━━━\nUID       : ${d.user.uid}\nUsername  : ${d.user.username}\nPassword  : ${pass}\nRole      : ${d.user.role}\n━━━━━━━━━━━━━━━━━━━━\nLogin     : https://marga-xavryth.vercel.app/`;
+ try{await navigator.clipboard.writeText(teks)}catch(e){}
+ alert(teks+'\n\n(Udah otomatis ke-copy)');
+ newUn.value='';newPw.value='';
+}
+async function gantiPw(){
+ if(!pwLama.value||!pwBaru.value)return alert('Isi password lama & baru dulu');
+ if(pwBaru.value.length<4)return alert('Password baru minimal 4 karakter');
+ if(pwBaru.value!==pwBaru2.value)return alert('Password baru gak sama, cek lagi');
+ if(pwBaru.value===pwLama.value)return alert('Password baru sama kayak yang lama');
+ let d=await api('/api/password',{username:user.username,lama:pwLama.value,baru:pwBaru.value});
+ if(d.error)return alert(d.error);
+ pwLama.value='';pwBaru.value='';pwBaru2.value='';
+ alert('✅ Password berhasil diganti. Login berikutnya pake password baru ya.');
+}
+function masuk(){
+ if(!user)return;
+ document.getElementById('auth').style.display='none';
+ document.getElementById('app').style.display='block';
+ nama.innerText='Halo, '+user.username;uid.innerText=user.uid;
+ kuota.innerText=user.kuota;pUn.innerText=user.username;pUid.innerText=user.uid;
+ pRole.innerText=user.role;pTitel.innerText=user.titel;pKuota.innerText=user.kuota;
+ if(owner()){btnEditTeks.style.display='block';panelAdmin.style.display='block';cardDbBiasa.style.display='none';
+  let hariIniWib=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
+  tglAdmin.value=hariIniWib;tglListInput.value=hariIniWib;}
+ load();
+}
+async function load(){
+ let d=await api('/api/data',{action:'list',username:user.username});
+ if(d.error)return alert(d.error);
+ myData=d.data||[];total.innerText=myData.length;
+ sisa.innerText=user.kuota-myData.length;
+ pKuota.innerText=(user.kuota-myData.length)+' / '+user.kuota;
+ statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
+ list.innerHTML=myData.length?myData.map(x=>`<div class="item"><input type="checkbox" class="chk" value="${esc(x.newsletter)}">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'<div class="kosong">Belum ada data.</div>';
+ synced();loadManage();
+}
+async function loadAbsen(){
+ let d=await api('/api/absen',{action:'cek',username:user.username});
+ if(d.error)return statusAbsen.innerText=d.error;
+ dataAbsen=d;synced();
+ if(teksShare.readOnly)teksShare.value=d.teks;
+ streak.innerText=d.streak;poin.innerText=d.poin;
+ api.innerText=d.streak>=365?'👑':d.streak>=101?'💜':d.streak>=31?'💙':'🔥';
+ apiLabel.innerText=d.streak>=365?'Api Emas':d.streak>=101?'Api Ungu':d.streak>=31?'Api Biru':d.streak>=14?'Api Merah':d.streak>=7?'Api Jingga Merah':'Api Orange';
+ hariIni.innerText=d.jumlahHariIni+'/'+d.maks;
+ slotLabel.innerText=d.jumlahHariIni>=d.maks?'Slot Terkunci':'Slot Terbuka';
+ slots.innerHTML=Array.from({length:d.maks},(_,i)=>{
+  let x=d.hariIni[i];
+  let cls=!x?'':x.status==='disetujui'?'acc':x.status==='pending'?'wait':'no';
+  let ikon=!x?(i+1):x.status==='disetujui'?'✓':x.status==='pending'?'⏳':'✕';
+  return `<div class="${cls}">${ikon}</div>`;
+ }).join('');
+ let st=d.hariIni.map((x,i)=>'Absen ke-'+(i+1)+(x.jam?' ('+x.jam+' WIB)':'')+': '+(x.status==='disetujui'?'✅ disetujui':x.status==='pending'?'⏳ nunggu ACC':'❌ ditolak')).join('<br>');
+ statusAbsen.innerHTML=(d.jam>=d.buka&&d.jam<d.tutup?'🟢 Anda bisa absen hari ini ('+d.tanggal+') — '+d.jumlahHariIni+'/'+d.maks+'x ACC.':'🔴 Absen tutup, buka 07.00–22.00 WIB')+(st?'<br>'+st:'');
+ btnAbsen.innerText=d.jumlahHariIni>=d.maks?'Kuota Hari Ini Habis':'Upload Bukti ke-'+(d.jumlahHariIni+1)+'/'+d.maks+' (+1 Poin)';
+ tglAbsen.innerText='Tanggal hari ini: '+d.tanggal+' WIB (otomatis reset jam 00.00 WIB & gambar terhapus tiap pergantian hari).';
+ tglList.innerText='Daftar user yang buktinya diterima pada '+d.tanggal+' ('+d.sudah.length+' user).';
+ listSudah.innerHTML=d.sudah.length?d.sudah.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span><br><span class="badge ok">Terdaftar</span><small>${esc(x.jam||'-')} WIB · ${d.tanggal} · ${x.jumlah}x share · ${esc(x.role)}</small></div>`).join(''):'<div class="kosong">Belum ada yang share hari ini.</div>';
+ listBelum.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x)}</b><br><span class="badge no">Belum kirim</span></div>`).join(''):'<div class="kosong">Semua udah share 🎉</div>';
+}
+function salinList(){
+ if(!dataAbsen)return;
+ salin('✅ SUDAH SHARE — '+dataAbsen.tanggal+'\n'+dataAbsen.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+', '+x.jam+')').join('\n'),'List ke-copy, tinggal paste');
+}
+async function editTeks(){
+ if(teksShare.readOnly){teksShare.readOnly=false;teksShare.focus();return alert('Edit teksnya di kotak, terus pencet Edit Teks lagi buat simpan');}
+ let d=await api('/api/absen',{action:'set_teks',username:user.username,teks:teksShare.value});
+ if(d.error)return alert(d.error);
+ teksShare.readOnly=true;alert(d.pesan);
+}
+function pilihBukti(input){
+ let file=input.files[0];if(!file)return;
+ let img=new Image();
+ img.onload=()=>{
+  let skala=Math.min(1,800/img.width);
+  let c=document.createElement('canvas');
+  c.width=img.width*skala;c.height=img.height*skala;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  buktiData=c.toDataURL('image/jpeg',0.7);
+  preview.src=buktiData;preview.style.display='block';
+ };
+ img.src=URL.createObjectURL(file);
+}
+async function kirimAbsen(){
+ if(!buktiData)return alert('Upload bukti screenshot dulu');
+ let d=await api('/api/absen',{action:'absen',username:user.username,bukti:buktiData,catatan:catatan.value});
+ if(d.error)return alert(d.error);
+ alert(d.pesan);buktiData='';fileBukti.value='';catatan.value='';preview.style.display='none';
+ loadAbsen();
+}
+function panelTab(s){
+ secBukti.style.display=s==='bukti'?'block':'none';
+ secBuat.style.display=s==='buat'?'block':'none';
+ secDb.style.display=s==='db'?'block':'none';
+ tabBukti.classList.toggle('on',s==='bukti');
+ tabBuat.classList.toggle('on',s==='buat');
+ tabDb.classList.toggle('on',s==='db');
+ if(s==='db')loadManage();
+}
+async function loadPanel(){
+ if(!owner())return;
+ let d=await api('/api/absen',{action:'admin_cek',username:user.username,tanggal:tglAdmin.value});
+ if(d.error)return listPending.innerHTML=esc(d.error);
+ dataPanel=d;synced();
+ pSudah.innerText=d.sudah.length;pBelum.innerText=d.belum.length;pSlot.innerText=d.slotTerkunci;
+ judulBelum.innerText='Terdeteksi Belum Absen ('+d.tanggal+')';
+ listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span> <small>${esc(x.jam||'')} WIB</small>${x.catatan?'<br><small>Catatan: '+esc(x.catatan)+'</small>':''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:linear-gradient(180deg,#4ade80,#16a34a)" onclick="verif(${x.id},'disetujui')">✅ Setujui</button> <button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'<div class="kosong">Tidak ada bukti absen menunggu verifikasi pada '+d.tanggal+'.</div>';
+ listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span>${x.sp?' <span class="badge sp">⚠️ SP '+x.sp+'/3</span>':''}<br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span> <button style="background:linear-gradient(180deg,#f6dd8a,#c9a227);color:#241b04" onclick="setSP('${esc(x.username)}',${x.sp})">Ubah SP</button></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
+}
+async function verif(id,status){
+ let d=await api('/api/absen',{action:'verif',username:user.username,id,status});
+ if(d.error)return alert(d.error);
+ loadPanel();
+}
+async function setSP(target,spLama){
+ let sp=prompt('SP buat '+target+' (0-3):',spLama);
+ if(sp===null)return;
+ let d=await api('/api/absen',{action:'set_sp',username:user.username,target,sp:Number(sp)});
+ if(d.error)return alert(d.error);
+ loadPanel();
+}
+function salinRekap(){
+ if(!dataPanel)return alert('Pencet Refresh dulu');
+ let d=dataPanel;
+ salin('📋 REKAP ABSEN — '+d.tanggal+'\n\n✅ SUDAH ('+d.sudah.length+')\n'+(d.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+')').join('\n')||'-')+'\n\n⏳ BELUM ('+d.belum.length+')\n'+(d.belum.map((x,i)=>(i+1)+'. '+x.username+' (streak '+x.streak+', SP '+x.sp+')').join('\n')||'-'),'Rekap ke-copy, tinggal paste');
+}
+async function loadManage(){
+ if(!owner())return;
+ let d=await api('/api/data',{action:'admin_list',username:user.username});
+ if(d.error)return mlist.innerHTML=esc(d.error);
+ let data=d.data||[];
+ if(!data.length)return mlist.innerHTML='<div class="kosong">Database kosong.</div>';
+ let grup={};
+ data.forEach(x=>{(grup[x.username]=grup[x.username]||[]).push(x)});
+ let h='<p><b>Total '+data.length+' ID dari '+Object.keys(grup).length+' user</b></p>';
+ for(let u in grup){
+  h+=`<div class="grup">${esc(u)} (${grup[u].length} ID)</div>`;
+  h+=grup[u].map(x=>`<div class="item">${esc(x.newsletter)}<br><button onclick="delAdmin('${esc(x.newsletter)}')">Hapus ID Ini</button></div>`).join('');
+  h+=`<button class="btn red" onclick="delUser('${esc(u)}',${grup[u].length})">Hapus Semua ID ${esc(u)}</button>`;
+ }
+ h+='<button class="btn" style="background:#000;color:#f3d67b;border:1px solid #c9a227" onclick="delAll('+data.length+')">⚠️ Hapus Semua Database</button>';
+ mlist.innerHTML=h;
+}
+async function add(){
+ let ids=inp.value.match(/\d+@newsletter/g)||[];
+ if(!ids.length)return alert('Isi ID dulu, formatnya 120363xxxx@newsletter');
+ let sukses=0,gagal=[];
+ for(let id of ids){
+  let d=await api('/api/data',{action:'add',username:user.username,newsletter:id});
+  if(d.error)gagal.push(id+' ('+d.error+')');else sukses++;
+ }
+ inp.value='';
+ alert('Sukses menambah '+sukses+' ID'+(gagal.length?'\n\nGagal '+gagal.length+':\n'+gagal.join('\n'):''));
+ load();
+}
+async function del(n){
+ if(!confirm('Hapus '+n+' ?'))return;
+ let d=await api('/api/data',{action:'delete',username:user.username,newsletter:n});
+ if(d.error)return alert(d.error);alert('Sukses menghapus 1 ID');load();
+}
+async function delMany(){
+ let ids=[...document.querySelectorAll('#list .chk:checked')].map(c=>c.value);
+ if(!ids.length)return alert('Centang ID yang mau dihapus dulu');
+ if(!confirm('Hapus '+ids.length+' ID terpilih?'))return;
+ let sukses=0,gagal=[];
+ for(let id of ids){
+  let d=await api('/api/data',{action:'delete',username:user.username,newsletter:id});
+  if(d.error)gagal.push(id+' ('+d.error+')');else sukses++;
+ }
+ alert('Sukses menghapus '+sukses+' ID'+(gagal.length?'\n\nGagal '+gagal.length+':\n'+gagal.join('\n'):''));
+ load();
+}
+async function delAdmin(n){
+ if(!confirm('Hapus '+n+' punya user ini?'))return;
+ let d=await api('/api/data',{action:'admin_delete',username:user.username,newsletter:n});
+ if(d.error)return alert(d.error);alert('Sukses menghapus '+d.deleted+' ID');load();
+}
+async function delUser(u,n){
+ if(!confirm('Hapus semua '+n+' ID punya '+u+'?'))return;
+ let d=await api('/api/data',{action:'admin_delete_user',username:user.username,target:u});
+ if(d.error)return alert(d.error);alert('Sukses menghapus '+d.deleted+' ID punya '+u);load();
+}
+async function delAll(n){
+ if(!confirm('Hapus SEMUA '+n+' ID dari semua user?'))return;
+ if(!confirm('Yakin bos? Ini gak bisa dibalikin.'))return;
+ let d=await api('/api/data',{action:'admin_delete_all',username:user.username});
+ if(d.error)return alert(d.error);alert('Sukses menghapus '+d.deleted+' ID, database kosong');load();
+}
+async function cari(){
+ if(!q.value)return slist.innerHTML='Ketik buat cari.';
+ let d=await api('/api/data',{action:'search',q:q.value});
+ if(d.error)return slist.innerHTML=esc(d.error);
+ let data=d.data||[];
+ slist.innerHTML=data.length?data.map(x=>`<div class="item">${esc(x.newsletter)}<br><small>oleh ${esc(x.username)}</small></div>`).join(''):'<div class="kosong">Tidak ditemukan.</div>';
+}
+function tab(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+ document.getElementById(id).classList.add('on');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+ if(id==='absen')loadAbsen();
+ if(id==='manage')loadPanel();}
+masuk();
+</script></body></html>
