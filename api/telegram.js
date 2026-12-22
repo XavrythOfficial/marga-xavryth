@@ -50,7 +50,7 @@ export default async function handler(req,res){
       let Role=role[0].toUpperCase()+role.slice(1);
       let kuota=parseInt(p[4])||(role==='owner'?9999:role==='admin'?100:10);
       let [user]=await db('users',{method:'POST',body:JSON.stringify({uid:'XV-'+Math.random().toString(36).slice(2,8).toUpperCase(),username,password:hash(password),role:Role,titel:Role,kuota})});
-      await tg('sendMessage',{chat_id:chat,text:`✅ Akun dibuat\nUsername: ${user.username}\nPassword: ${password}\nRole: ${user.role}\nUID: ${user.uid}\nKuota: ${user.kuota}`});
+      await tg('sendMessage',{chat_id:chat,text:`✅ Akun Marga-Xavryth Berhasil Dibuat.\n\n            MARGA-XAVRYTH ACCESS\n━━━━━━━━━━━━━━━━━━━━\nUID       : ${user.uid}\nUsername  : ${user.username}\nPassword  : ${password}\nRole      : ${user.role}\n━━━━━━━━━━━━━━━━━━━━\nLogin     : https://marga-xavryth.vercel.app/`});
     }else if(cmd==='/users'){
       let users=await db('users?select=username,uid,role,kuota&order=id.asc');
       await tg('sendMessage',{chat_id:chat,text:'👥 DAFTAR AKUN ('+users.length+')\n\n'+(users.map((x,i)=>`${i+1}. ${x.username}\n   ${x.role} | ${x.uid} | kuota ${x.kuota}`).join('\n')||'Kosong')});
