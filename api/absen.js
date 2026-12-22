@@ -3,7 +3,7 @@ const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/
 const KEY=process.env.SUPABASE_SECRET;
 const BOT=process.env.TELEGRAM_BOT_TOKEN;
 const OWNER=process.env.OWNER_CHAT_ID;
-const MAKS=7, BUKA=7, TUTUP=22;
+const MAKS=7, BUKA=7, TUTUP=22, MINIMAL=2;
 async function db(path,opt={}){
   const r=await fetch(`${URL_}/rest/v1/${path}`,{...opt,headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
   const t=await r.text();
@@ -33,6 +33,11 @@ async function kirimTele(row,ke,bukti,catatan){
     })});
   }catch{}
 }
+async function teleTeks(teks){
+  try{
+    await fetch(`https://api.telegram.org/bot${BOT}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:OWNER,text:teks})});
+  }catch{}
+}
 const valid=(u,t)=>t===u+'.'+crypto.createHmac('sha256',KEY).update(u).digest('hex');
 function streakDari(tanggals,hariIni){
   const set=new Set(tanggals);
@@ -56,6 +61,41 @@ export default async function handler(req,res){
       const [me]=await db(`users?username=eq.${u}&select=role`);
       return me&&/owner|admin/i.test(me.role||'');
     };
+    async function hapusIdUser(nama){
+      for(const tabel of ['newsletters','data','database','idch','data_idch','channels']){
+        try{
+          const hasil=await db(`${tabel}?username=eq.${encodeURIComponent(nama)}`,{method:'DELETE'});
+          return {tabel,jumlah:Array.isArray(hasil)?hasil.length:0};
+        }catch(e){
+          if(!/404|42P01|does not exist|Could not find/i.test(String(e.message))) throw e;
+        }
+      }
+      throw new Error('Tabel ID tidak ditemukan');
+    }
+    async function autoHapus(){
+      const target=new Date(tanggal+'T00:00:00Z');
+      if(jam<TUTUP) target.setUTCDate(target.getUTCDate()-1);
+      const tgl=target.toISOString().slice(0,10);
+      const users=await db('users?select=username,role,sp');
+      const hari=await db(`absen?tanggal=eq.${tgl}&status=neq.ditolak&select=username`);
+      const hitung={};
+      hari.forEach(x=>hitung[x.username]=(hitung[x.username]||0)+1);
+      const kena=[];
+      for(const x of users){
+        if(x.username.toLowerCase()==='xavryth'||/owner|admin/i.test(x.role||'')) continue;
+        if((hitung[x.username]||0)>=MINIMAL) continue;
+        const hasil=await hapusIdUser(x.username);
+        if(hasil.jumlah>0||(x.sp||0)<3){
+          await db(`users?username=eq.${encodeURIComponent(x.username)}`,{method:'PATCH',body:JSON.stringify({sp:3})});
+        }
+        if(hasil.jumlah>0) kena.push({username:x.username,absen:hitung[x.username]||0,terhapus:hasil.jumlah});
+      }
+      if(kena.length){
+        await teleTeks(`🚫 AUTO-BL ${tgl}\nAbsen kurang dari ${MINIMAL}x, ID dihapus:\n`+
+          kena.map((x,i)=>`${i+1}. ${x.username} (absen ${x.absen}x, ${x.terhapus} ID terhapus)`).join('\n'));
+      }
+      return {tanggal:tgl,kena};
+    }
     async function ringkasan(tgl){
       const users=await db('users?select=username,role,sp&order=username.asc');
       const hari=await db(`absen?tanggal=eq.${tgl}&select=*&order=id.asc`);
@@ -75,10 +115,11 @@ export default async function handler(req,res){
         slotTerkunci:sudah.filter(x=>x.jumlah>=MAKS).length};
     }
     if(action==='cek'){
+      let auto=null; try{auto=await autoHapus()}catch(e){auto={error:String(e.message||e)}}
       const r=await ringkasan(tanggal);
       const mine=r.hari.filter(x=>x.username===username);
       const [set]=await db('settings?id=eq.1&select=*');
-      return res.json({ok:true,jam,tanggal,maks:MAKS,buka:BUKA,tutup:TUTUP,
+      return res.json({ok:true,jam,tanggal,maks:MAKS,buka:BUKA,tutup:TUTUP,auto,
         teks:(set&&set.teks_share)||'TEKS SHARE MARGA XAVRYTH\n(nanti diganti Owner)',
         hariIni:mine.map(x=>({id:x.id,status:x.status,jam:jamDari(x.created_at)})),
         jumlahHariIni:mine.filter(x=>x.status!=='ditolak').length,
@@ -97,9 +138,10 @@ export default async function handler(req,res){
     }
     if(action==='admin_cek'){
       if(!await isOwner()) return res.json({error:'Khusus Owner/Admin'});
+      let auto=null; try{auto=await autoHapus()}catch(e){auto={error:String(e.message||e)}}
       const tgl=/^\d{4}-\d{2}-\d{2}$/.test(tg||'')?tg:tanggal;
       const r=await ringkasan(tgl);
-      return res.json({ok:true,tanggal:tgl,maks:MAKS,
+      return res.json({ok:true,tanggal:tgl,maks:MAKS,auto,
         sudah:r.sudah,belum:r.belum,slotTerkunci:r.slotTerkunci,
         pending:r.pending.map(x=>({id:x.id,username:x.username,bukti:x.bukti,catatan:x.catatan||'',jam:jamDari(x.created_at),streak:r.streak[x.username]||0}))});
     }
