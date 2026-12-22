@@ -14,7 +14,7 @@ async function tg(method,body){
 }
 const hash=p=>crypto.createHash('sha256').update(KEY+':'+p).digest('hex');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const HELP='Perintah Owner:\n/buat username password member 50\n/buat username password admin 500\n/users\n/hapus username\n/kuota username 500\n/role username admin';
+const HELP='Perintah Owner:\n/buat username password member 50\n/buat username password admin 500\n/users\n/hapus username\n/kuota username 500\n/role username admin\n\n/absen_on - nyalain absen\n/absen_off - matiin absen\n/add_on - nyalain add ID\n/add_off - matiin add ID\n/status - cek status absen & add ID';
 export default async function handler(req,res){
   try{
     let u=req.body||{};
@@ -37,9 +37,20 @@ export default async function handler(req,res){
       return res.json({ok:true});
     }
     let p=msg.text.trim().split(/\s+/);
-    let cmd=p[0].toLowerCase();
+    let cmd=p[0].toLowerCase().split('@')[0];
     if(cmd==='/start'||cmd==='/help'){
       await tg('sendMessage',{chat_id:chat,text:HELP});
+    }else if(['/absen_on','/absen_off','/add_on','/add_off'].includes(cmd)){
+      let kolom=cmd.startsWith('/absen')?'absen_open':'add_open';
+      let nilai=cmd.endsWith('_on');
+      await db('settings?id=eq.1',{method:'PATCH',body:JSON.stringify({[kolom]:nilai})});
+      let nama=kolom==='absen_open'?'Absen':'Add ID';
+      await tg('sendMessage',{chat_id:chat,text:(nilai?'🟢 ':'🔴 ')+nama+(nilai?' DINYALAIN, member bisa '+(kolom==='absen_open'?'upload bukti lagi.':'add ID lagi.'):' DIMATIIN, member gak bisa '+(kolom==='absen_open'?'upload bukti. Auto-hapus ID juga ikut berhenti.':'add ID.'))});
+    }else if(cmd==='/status'){
+      let [set]=await db('settings?id=eq.1&select=add_open,absen_open');
+      await tg('sendMessage',{chat_id:chat,text:'📊 STATUS MARGA XAVRYTH\n\n'+
+        ((set&&set.absen_open===false)?'🔴 Absen: MATI':'🟢 Absen: NYALA')+'\n'+
+        ((set&&set.add_open)?'🟢 Add ID: NYALA':'🔴 Add ID: MATI')});
     }else if(cmd==='/buat'){
       let username=(p[1]||'').toLowerCase(), password=p[2]||'', role=(p[3]||'member').toLowerCase();
       if(!/^[a-z0-9_.]{3,20}$/.test(username)||password.length<4||!['member','admin','owner'].includes(role)){
