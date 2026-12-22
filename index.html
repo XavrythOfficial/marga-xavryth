@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARGA XAVRYTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins;background:#fff8dc;background-image:radial-gradient(#ccc 1.5px,transparent 1.5px);background-size:18px 18px;padding-bottom:110px}
+header{background:#e63946;color:#fff;text-align:center;padding:18px;border-bottom:5px solid #000}
+header h1{font-family:Bangers;margin:0;color:#ffd60a;text-shadow:3px 3px #000;letter-spacing:2px;font-size:38px}
+.card{background:#fff;border:3px solid #000;border-radius:18px;box-shadow:6px 6px #000;margin:28px 14px;padding:22px 16px;position:relative}
+.tag{position:absolute;top:-18px;left:12px;background:#ffd60a;border:3px solid #000;border-radius:8px;padding:4px 14px;font-family:Bangers;transform:rotate(-2deg);box-shadow:3px 3px #000}
+.blue{background:#a9d6f5}.pink{background:#ff8fab}
+.btn{width:100%;padding:15px;border:3px solid #000;border-radius:12px;background:#ffd60a;font-family:Bangers;font-size:22px;box-shadow:4px 4px #000;cursor:pointer;margin-top:8px}
+.red{background:#e63946;color:#fff}
+textarea,input{width:100%;padding:14px;border:3px solid #000;border-radius:12px;margin:10px 0;font-family:Poppins}
+.row{display:flex;justify-content:space-between;padding:8px 0}
+.stats{display:flex;gap:10px}.stats div{flex:1;text-align:center;border:3px solid #000;border-radius:12px;padding:10px;background:#ffe5a0}
+.stats b{font-family:Bangers;font-size:30px;display:block}
+nav{position:fixed;bottom:12px;left:10px;right:10px;background:#fff;border:3px solid #000;border-radius:18px;box-shadow:5px 5px #000;display:flex;padding:8px}
+nav button{flex:1;border:0;background:none;font-family:Bangers;padding:10px 2px;border-radius:12px;cursor:pointer}
+nav button.on{background:#ffd60a;border:3px solid #000;box-shadow:3px 3px #000}
+.page{display:none}.page.on{display:block}
+.item{border:2px dashed #000;border-radius:10px;padding:10px;margin:8px 0;word-break:break-all}
+</style></head><body>
+<header><h1>MARGA XAVRYTH</h1><small>SYSTEM ACCESS GATEWAY</small></header>
+
+<div id="auth">
+ <div class="card"><div class="tag blue">LOGIN / DAFTAR</div>
+  <input id="un" placeholder="Username">
+  <input id="pw" type="password" placeholder="Password">
+  <button class="btn" onclick="auth('login')">MASUK</button>
+  <button class="btn" style="background:#a9d6f5" onclick="auth('register')">DAFTAR AKUN BARU</button>
+  <p><small>Daftar pertama pake username <b>xavryth</b> biar jadi Owner.</small></p>
+ </div>
+</div>
+
+<div id="app" style="display:none">
+<div id="home" class="page on">
+ <div class="card"><div class="tag blue">SELAMAT DATANG</div>
+  <h2 id="nama" style="font-family:Bangers"></h2>
+  <div class="row"><span>UID</span><b id="uid"></b></div>
+  <div class="row"><span>Hak Akses</span><b>Khusus Add IDCH</b></div>
+  <div class="stats"><div><b id="total">0</b>TOTAL DATA</div><div style="background:#a9d6f5"><b id="kuota">15</b>BATAS KUOTA</div><div style="background:#b7e4c7"><b id="sisa">15</b>SISA SLOT</div></div>
+ </div>
+ <div class="card"><div class="tag blue">TAMBAH DATA</div>
+  <p id="statusAdd"></p>
+  <textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter"></textarea>
+  <button class="btn" onclick="add()">TAMBAHKAN</button>
+ </div>
+ <div class="card"><div class="tag pink">DAFTAR DATA SAYA</div><div id="list"></div></div>
+</div>
+
+<div id="search" class="page"><div class="card"><div class="tag">CARI DATABASE</div>
+<input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
+
+<div id="manage" class="page"><div class="card"><div class="tag">KELOLA DATABASE</div><div id="mlist"></div></div></div>
+
+<div id="absen" class="page">
+ <div class="card"><div class="tag">TEKS SHARE</div>
+ <textarea id="share" rows="6"></textarea>
+ <button class="btn" onclick="navigator.clipboard.writeText(share.value);alert('Tersalin!')">SALIN TEKS SHARE</button></div>
+ <div class="card"><div class="tag blue">ABSEN SHARE HARI INI</div>
+ <p>Jadwal: 12.00-22.00 WIB</p><p id="absenInfo"></p>
+ <button class="btn" onclick="doAbsen()">ABSEN SEKARANG</button></div>
+</div>
+
+<div id="profile" class="page"><div class="card"><div class="tag">INFORMASI AKUN</div>
+<div class="row"><span>Username</span><b id="pUn"></b></div>
+<div class="row"><span>UID</span><b id="pUid"></b></div>
+<div class="row"><span>Role</span><b id="pRole"></b></div>
+<div class="row"><span>Titel</span><b id="pTitel"></b></div>
+<div class="row"><span>Kuota Slot</span><b id="pKuota"></b></div>
+<button class="btn red" onclick="localStorage.removeItem('user');location.reload()">KELUAR DARI AKUN</button></div></div>
+
+<nav>
+<button class="on" onclick="tab('home',this)">🏠<br>HOME</button>
+<button onclick="tab('search',this)">🔍<br>SEARCH</button>
+<button onclick="tab('manage',this)">🗂️<br>MANAGE</button>
+<button onclick="tab('absen',this)">✅<br>ABSEN</button>
+<button onclick="tab('profile',this)">👤<br>PROFILE</button>
+</nav>
+</div>
+
+<script>
+let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[];
+async function api(url,body){let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json()}
+async function auth(action){
+ let d=await api('/api/auth',{action,username:un.value,password:pw.value});
+ if(d.error)return alert(d.error);
+ user=d.user;localStorage.setItem('user',JSON.stringify(user));masuk();
+}
+function masuk(){
+ if(!user)return;
+ authEl=document.getElementById('auth');authEl.style.display='none';
+ document.getElementById('app').style.display='block';
+ nama.innerText=user.username.toUpperCase();uid.innerText=user.uid;
+ kuota.innerText=user.kuota;pUn.innerText=user.username;pUid.innerText=user.uid;
+ pRole.innerText=user.role;pTitel.innerText=user.titel;pKuota.innerText=user.kuota;
+ load();cekAbsen();
+}
+async function load(){
+ let d=await api('/api/data',{action:'list',username:user.username});
+ myData=d.data||[];total.innerText=myData.length;sisa.innerText=user.kuota-myData.length;
+ statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
+ share.value=d.settings?d.settings.share_text:'';
+ let h=myData.length?myData.map(x=>`<div class="item">${x.newsletter}<br><button onclick="del('${x.newsletter}')">Hapus</button></div>`).join(''):'Belum ada data.';
+ list.innerHTML=h;mlist.innerHTML=h;
+}
+async function add(){
+ let d=await api('/api/data',{action:'add',username:user.username,newsletter:inp.value});
+ if(d.error)return alert(d.error);inp.value='';alert('Berhasil ditambah!');load();
+}
+async function del(n){
+ await api('/api/data',{action:'delete',username:user.username,newsletter:n});load();
+}
+async function cari(){
+ if(!q.value)return slist.innerHTML='Ketik buat cari.';
+ let d=await api('/api/data',{action:'search',q:q.value});
+ slist.innerHTML=d.data.length?d.data.map(x=>`<div class="item">${x.newsletter}<br><small>oleh ${x.username}</small></div>`).join(''):'Tidak ditemukan.';
+}
+async function cekAbsen(){
+ let d=await api('/api/absen',{action:'cek',username:user.username});
+ absenInfo.innerText=d.sudah?'✅ Lu udah absen hari ini':'Belum absen hari ini';
+ if(d.settings)share.value=d.settings.share_text;
+}
+async function doAbsen(){
+ let d=await api('/api/absen',{action:'absen',username:user.username});
+ if(d.error)return alert(d.error);alert('Absen berhasil!');cekAbsen();
+}
+function tab(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+ document.getElementById(id).classList.add('on');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+masuk();
+</script></body></html>
