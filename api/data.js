@@ -1,4 +1,4 @@
-const URL_ = process.env.SUPABASE_URL;
+const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
 const KEY = process.env.SUPABASE_SECRET;
 async function db(path, opt={}) {
   const r = await fetch(`${URL_}/rest/v1/${path}`, {
