@@ -1,49 +1,50 @@
-import crypto from 'crypto';
-const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
-const KEY=process.env.SUPABASE_SECRET;
-async function db(path,opt={}){
-  let r=await fetch(URL_+'/rest/v1/'+path,{...opt,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
-  let t=await r.text();
-  if(!r.ok) throw new Error(r.status+' '+t);
-  return t?JSON.parse(t):[];
-}
-const valid=(u,t)=>t===u+'.'+crypto.createHmac('sha256',KEY).update(u).digest('hex');
-export default async function handler(req,res){
-  try{
-    let {action,username,newsletter,q,token}=req.body||{};
-    username=(username||'').trim().toLowerCase();
-    if(action==='search'){
-      let user=(token||'').split('.')[0];
-      if(!user||!valid(user,token)) return res.json({error:'Login dulu'});
-      let data=await db('idch?newsletter=ilike.*'+encodeURIComponent(q||'')+'*&select=*&order=created_at.desc&limit=50');
-      return res.json({data});
+async function syncGithub() {
+  try {
+    const token = process.env.GITHUB_TOKEN;
+    const repo = process.env.GITHUB_REPO;
+    if (!token || !repo) {
+      console.log('sync skip: env belum ada');
+      return;
     }
-    if(!username||!valid(username,token)) return res.json({error:'Sesi habis, keluar lalu login lagi'});
-    let [me]=await db('users?username=eq.'+encodeURIComponent(username)+'&select=*');
-    if(!me) return res.json({error:'User tidak ditemukan'});
-    if(action==='list'){
-      let data=await db('idch?username=eq.'+encodeURIComponent(username)+'&select=*&order=created_at.desc');
-      let [settings]=await db('settings?id=eq.1&select=*');
-      return res.json({data,settings:settings||null});
+
+    const r = await fetch(
+      `${process.env.SUPABASE_URL}/rest/v1/data?select=newsletter`,
+      { headers: {
+          apikey: process.env.SUPABASE_KEY,
+          Authorization: `Bearer ${process.env.SUPABASE_KEY}`
+      } }
+    );
+    const rows = await r.json();
+    if (!Array.isArray(rows)) {
+      console.log('sync gagal ambil data:', rows);
+      return;
     }
-    if(action==='add'){
-      newsletter=(newsletter||'').trim();
-      if(!/^\d+@newsletter$/.test(newsletter)) return res.json({error:'Format harus angka@newsletter'});
-      let [settings]=await db('settings?id=eq.1&select=*');
-      if(settings&&!settings.add_open&&me.role!=='Owner') return res.json({error:'Add ID ditutup admin'});
-      let mine=await db('idch?username=eq.'+encodeURIComponent(username)+'&select=id');
-      if(mine.length>=me.kuota) return res.json({error:'Kuota habis'});
-      let cek=await db('idch?newsletter=eq.'+encodeURIComponent(newsletter)+'&select=id');
-      if(cek.length) return res.json({error:'ID sudah ada di database'});
-      await db('idch',{method:'POST',body:JSON.stringify({username,newsletter})});
-      return res.json({ok:true});
-    }
-    if(action==='delete'){
-      let path='idch?newsletter=eq.'+encodeURIComponent(newsletter||'');
-      if(me.role!=='Owner') path+='&username=eq.'+encodeURIComponent(username);
-      await db(path,{method:'DELETE'});
-      return res.json({ok:true});
-    }
-    return res.json({error:'Action salah'});
-  }catch(e){return res.status(500).json({error:String(e.message||e)})}
+    const isi = rows.map(x => x.newsletter).join('\n') + (rows.length ? '\n' : '');
+
+    const api = `https://api.github.com/repos/${repo}/contents/id.txt`;
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'marga-xavryth'
+    };
+
+    let sha;
+    const cek = await fetch(api, { headers });
+    if (cek.ok) sha = (await cek.json()).sha;
+
+    const put = await fetch(api, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: 'sync id.txt',
+        content: Buffer.from(isi).toString('base64'),
+        ...(sha ? { sha } : {})
+      })
+    });
+    console.log('sync github status:', put.status);
+    if (!put.ok) console.log(await put.text());
+  } catch (e) {
+    console.log('sync gagal', e);
+  }
 }
