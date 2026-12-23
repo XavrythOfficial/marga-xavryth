@@ -63,7 +63,7 @@ export default async function handler(req,res){
       }catch{return true}
     };
     async function ringkasan(tgl){
-      const users=await db('users?select=username,role,sp&order=username.asc');
+      const users=await db('users?select=username,role&order=username.asc');
       const hari=await db(`absen?tanggal=eq.${tgl}&select=*&order=id.asc`);
       const approved=await db('absen?status=eq.disetujui&select=username,tanggal');
       const perUser={};
@@ -75,7 +75,7 @@ export default async function handler(req,res){
       accHari.forEach(x=>{hitung[x.username]=(hitung[x.username]||0)+1;terakhir[x.username]=jamDari(x.created_at)});
       const sudah=Object.keys(hitung).map(n=>({username:n,jumlah:hitung[n],jam:terakhir[n],streak:streak[n]||0,
         role:(users.find(x=>x.username===n)||{}).role||'Member'})).sort((a,b)=>b.jumlah-a.jumlah);
-      const belum=users.filter(x=>!hitung[x.username]).map(x=>({username:x.username,role:x.role||'Member',sp:x.sp||0,streak:streak[x.username]||0}));
+      const belum=users.filter(x=>!hitung[x.username]).map(x=>({username:x.username,role:x.role||'Member',streak:streak[x.username]||0}));
       return {users,hari,sudah,belum,streak,
         pending:hari.filter(x=>x.status==='pending'),
         slotTerkunci:sudah.filter(x=>x.jumlah>=MAKS).length};
@@ -121,11 +121,6 @@ export default async function handler(req,res){
       if(!await isOwner()) return res.json({error:'Khusus Owner/Admin'});
       await db('settings?id=eq.1',{method:'PATCH',body:JSON.stringify({teks_share:String(teks||'')})});
       return res.json({ok:true,pesan:'Teks share tersimpan'});
-    }
-    if(action==='set_sp'){
-      if(!await isOwner()) return res.json({error:'Khusus Owner/Admin'});
-      await db(`users?username=eq.${encodeURIComponent(req.body.target||'')}`,{method:'PATCH',body:JSON.stringify({sp:Number(req.body.sp)||0})});
-      return res.json({ok:true});
     }
     return res.json({error:'Action salah'});
   }catch(e){return res.status(500).json({error:String(e.message||e)})}
