@@ -4,65 +4,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:#f4f4f0;padding:18px 16px 118px;font-size:15px;line-height:1.55;min-height:100vh;background:radial-gradient(600px 300px at 85% -80px,#c8ff3d26,transparent 65%),#050505}
-.topbar{display:flex;align-items:center;gap:10px;padding:4px 2px 16px}
-.avatar{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:#c8ff3d;color:#000;position:relative}
-.avatar:after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;background:#22c55e;border:2px solid #050505;border-radius:50%}
-.topbar b{font-family:'Space Grotesk';font-size:17px;letter-spacing:4px}
+body{margin:0;color:#eaf6ff;padding:18px 16px 118px;font-size:15px;line-height:1.55;min-height:100vh;background:radial-gradient(700px 340px at 50% -100px,#0057ff55,transparent 65%),radial-gradient(500px 300px at 110% 40%,#00cfff22,transparent),linear-gradient(180deg,#020617,#00040f 60%,#020a1f);background-attachment:fixed}
+.topbar{display:flex;align-items:center;gap:10px;padding:4px 2px 14px}
+.avatar{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;position:relative;box-shadow:0 0 18px #0057ff88}
+.avatar:after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;background:#22c55e;border:2px solid #020617;border-radius:50%}
+.topbar b{font-family:'Space Grotesk';font-size:17px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px #00cfff}
 .topbar .sp{flex:1}
-.pill{border:1px solid #c8ff3d66;color:#c8ff3d;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:1px}
-.livebar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:0 2px 16px;font-size:13px;color:#8a8a82}
-.dot{color:#22c55e}.live{color:#c8ff3d;font-weight:700;letter-spacing:2px;font-size:11px}
-.card{background:#0d0d0c;border:1px solid #ffffff14;border-radius:22px;margin:0 0 14px;padding:20px 18px}
-h2{font-family:'Space Grotesk';font-size:20px;font-weight:700;letter-spacing:.5px;margin:0 0 6px}
-.sub{color:#8a8a82;font-size:13.5px;margin:4px 0 12px}
-.btn{width:100%;padding:14px;border:0;border-radius:14px;background:#c8ff3d;color:#000;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+.pill{border:1px solid #00cfff88;color:#38e1ff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:1px}
+.livebar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:0 2px 14px;font-size:13px;color:#7d9bbd}
+.dot{color:#22c55e}.live{color:#38e1ff;font-weight:700;letter-spacing:2px;font-size:11px}
+.banner{width:100%;border-radius:22px;border:1px solid #00cfff66;box-shadow:0 0 32px #0057ff66,0 18px 40px #000c;margin:0 0 14px;display:block}
+.card{background:#04122bee;border:1px solid #00cfff2e;border-radius:22px;box-shadow:0 0 24px #0057ff1f;margin:0 0 14px;padding:20px 18px}
+h2{font-family:'Space Grotesk';font-size:20px;font-weight:700;letter-spacing:.5px;margin:0 0 6px;color:#fff}
+.sub{color:#7d9bbd;font-size:13.5px;margin:4px 0 12px}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 8px 24px #0057ff66}
 .btn:active{transform:scale(.98)}
-.btn.white{background:#ffffff0d;color:#f4f4f0;border:1px solid #ffffff1f}
-.btn.red{background:#1a0d0d;color:#ff6b6b;border:1px solid #ff6b6b44}
-textarea,input{width:100%;padding:13px 14px;border:1px solid #ffffff1a;border-radius:14px;margin:7px 0;font-size:15px;background:#080808;color:#f4f4f0;outline:none}
+.btn.white{background:#00cfff14;color:#eaf6ff;border:1px solid #00cfff40;box-shadow:none}
+.btn.red{background:#1a0d14;color:#ff6b8a;border:1px solid #ff6b8a44;box-shadow:none}
+textarea,input{width:100%;padding:13px 14px;border:1px solid #00cfff2e;border-radius:14px;margin:7px 0;font-size:15px;background:#010a1f;color:#eaf6ff;outline:none}
 textarea{font-family:ui-monospace,monospace;font-size:12.5px;min-height:66px}
-textarea:focus,input:focus{border-color:#c8ff3d}
-::placeholder{color:#55554e}
-.tabs{display:flex;background:#080808;border:1px solid #ffffff14;border-radius:14px;padding:4px;gap:4px;margin:12px 0}
-.tabs button{flex:1;border:0;background:none;font-size:13.5px;font-weight:600;padding:9px 2px;border-radius:10px;cursor:pointer;color:#8a8a82}
-.tabs button.on{background:#c8ff3d;color:#000;font-weight:700}
-.info{background:#c8ff3d0d;border:1px solid #c8ff3d2e;border-radius:12px;padding:10px 13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;margin:10px 0;color:#d8d8d0}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff0f}
-.row span{color:#8a8a82;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+textarea:focus,input:focus{border-color:#00cfff;box-shadow:0 0 0 3px #00cfff26}
+::placeholder{color:#49617f}
+.tabs{display:flex;background:#010a1f;border:1px solid #00cfff26;border-radius:14px;padding:4px;gap:4px;margin:12px 0}
+.tabs button{flex:1;border:0;background:none;font-size:13.5px;font-weight:600;padding:9px 2px;border-radius:10px;cursor:pointer;color:#7d9bbd}
+.tabs button.on{background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font-weight:700}
+.info{background:#00cfff14;border:1px solid #00cfff40;border-radius:12px;padding:10px 13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;margin:10px 0;color:#cfeaff}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #00cfff14}
+.row span{color:#7d9bbd;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
 .row b{text-align:right;word-break:break-all;font-weight:600}
 .stats{display:flex;gap:8px;margin-top:16px}
-.stats div{flex:1;text-align:center;border:1px solid #ffffff14;border-radius:16px;padding:14px 4px;background:#080808;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8a8a82}
-.stats b{font-family:'Space Grotesk';font-size:28px;display:block;color:#c8ff3d;line-height:1.2}
-nav{position:fixed;bottom:14px;left:14px;right:14px;display:flex;padding:6px;z-index:10;border-radius:20px;background:#0d0d0ce6;border:1px solid #ffffff1a;backdrop-filter:blur(14px)}
-nav button{flex:1;border:0;background:none;font-size:11.5px;font-weight:600;padding:8px 1px;border-radius:14px;cursor:pointer;line-height:1.4;color:#8a8a82}
-nav button.on{background:#c8ff3d;color:#000;font-weight:700}
+.stats div{flex:1;text-align:center;border:1px solid #00cfff26;border-radius:16px;padding:14px 4px;background:#010a1f;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7d9bbd}
+.stats b{font-family:'Space Grotesk';font-size:28px;display:block;color:#38e1ff;line-height:1.2;text-shadow:0 0 12px #00cfff88}
+nav{position:fixed;bottom:14px;left:14px;right:14px;display:flex;padding:6px;z-index:10;border-radius:20px;background:#020d24e6;border:1px solid #00cfff40;box-shadow:0 0 28px #0057ff44;backdrop-filter:blur(14px)}
+nav button{flex:1;border:0;background:none;font-size:11.5px;font-weight:600;padding:8px 1px;border-radius:14px;cursor:pointer;line-height:1.4;color:#7d9bbd}
+nav button.on{background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font-weight:700}
 .page{display:none}.page.on{display:block}
-.item{border:1px solid #ffffff12;border-radius:16px;padding:13px 15px;margin:10px 0;background:#080808;font-size:14px;word-break:break-all}
-.item small{color:#8a8a82;font-size:12.5px}
-.item button{margin-top:8px;padding:6px 16px;border:1px solid #ff6b6b44;border-radius:999px;background:#1a0d0d;color:#ff6b6b;font-size:13.5px;font-weight:600;cursor:pointer}
-.item input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:middle;accent-color:#c8ff3d}
+.item{border:1px solid #00cfff1f;border-radius:16px;padding:13px 15px;margin:10px 0;background:#010a1f;font-size:14px;word-break:break-all}
+.item small{color:#7d9bbd;font-size:12.5px}
+.item button{margin-top:8px;padding:6px 16px;border:1px solid #ff6b8a44;border-radius:999px;background:#1a0d14;color:#ff6b8a;font-size:13.5px;font-weight:600;cursor:pointer}
+.item input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:middle;accent-color:#00cfff}
 .pilih{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
-.pilih input{width:18px;height:18px;margin:0;accent-color:#c8ff3d}
-.grup{font-family:'Space Grotesk';font-size:16px;font-weight:700;margin:18px 0 2px;color:#c8ff3d}
-.badge{display:inline-block;border:1px solid #ffffff26;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:600;margin:2px 3px 2px 0;color:#d8d8d0}
+.pilih input{width:18px;height:18px;margin:0;accent-color:#00cfff}
+.grup{font-family:'Space Grotesk';font-size:16px;font-weight:700;margin:18px 0 2px;color:#38e1ff}
+.badge{display:inline-block;border:1px solid #00cfff40;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:600;margin:2px 3px 2px 0;color:#cfeaff}
 .badge.api{border-color:#fb923c55;color:#fdba74}
-.badge.no{border-color:#ff6b6b55;color:#ff9c9c}
+.badge.no{border-color:#ff6b8a55;color:#ff9cb4}
 .badge.sp{border-color:#facc1555;color:#fde047}
-.badge.ok{border-color:#c8ff3d55;color:#c8ff3d}
+.badge.ok{border-color:#00cfff66;color:#38e1ff}
 .slots{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:10px 0}
-.slots div{text-align:center;border:1px solid #ffffff14;border-radius:12px;padding:9px 0;background:#080808;color:#55554e;font-size:15px;font-weight:700}
-.slots div.acc{background:#c8ff3d1f;border-color:#c8ff3d66;color:#c8ff3d}
+.slots div{text-align:center;border:1px solid #00cfff26;border-radius:12px;padding:9px 0;background:#010a1f;color:#49617f;font-size:15px;font-weight:700}
+.slots div.acc{background:#00cfff26;border-color:#00cfff88;color:#38e1ff}
 .slots div.wait{background:#eab3081f;border-color:#facc1555;color:#fde047}
-.slots div.no{background:#ff6b6b1a;border-color:#ff6b6b55;color:#ff9c9c}
-#preview,.buktiImg{width:100%;border:1px solid #ffffff1f;border-radius:14px;margin-top:8px}
+.slots div.no{background:#ff6b8a1a;border-color:#ff6b8a55;color:#ff9cb4}
+#preview,.buktiImg{width:100%;border:1px solid #00cfff40;border-radius:14px;margin-top:8px}
 #preview{display:none}
 .duo{display:flex;gap:8px}.duo .btn{flex:1}
 .bigstreak{font-family:'Space Grotesk';font-size:28px;font-weight:700;line-height:1.15}
-.kosong{text-align:center;color:#8a8a82;padding:18px 6px}
+.kosong{text-align:center;color:#7d9bbd;padding:18px 6px}
 </style></head><body>
 <div class="topbar"><div class="avatar">♛</div><b>XAVRYTH</b><div class="sp"></div><span class="pill">● LIVE</span></div>
 <div class="livebar"><span><span class="dot">●</span> <b id="clock">--:--:--</b> WIB · <span id="salam">Halo</span></span><span><span class="live">SYNC</span> <span id="sync">--:--:--</span></span></div>
+<img class="banner" src="xavryth.jpg" alt="MARGA XAVRYTH">
 
 <div id="auth"><div class="card"><h2>Masuk</h2>
 <p class="sub">Database IDCH & absen share MARGA XAVRYTH.</p>
@@ -91,7 +93,6 @@ nav button.on{background:#c8ff3d;color:#000;font-weight:700}
 <textarea id="teksShare" readonly style="min-height:170px">Memuat...</textarea>
 <button class="btn" onclick="salin(teksShare.value,'Teks share ke-copy, tinggal paste')">Salin Teks Share</button>
 <button class="btn white" id="btnEditTeks" style="display:none" onclick="editTeks()">Edit Teks</button></div>
-
 <div class="card">
 <div style="display:flex;gap:14px;align-items:center">
 <div style="font-size:38px" id="api">🔥</div>
@@ -100,7 +101,6 @@ nav button.on{background:#c8ff3d;color:#000;font-weight:700}
 <div class="info"><span>Hari ini: <b id="hariIni">0/7</b></span><span class="badge ok" id="slotLabel">Slot Terbuka</span></div>
 <div class="slots" id="slots"></div>
 <p class="sub"><span class="badge api">🔥 3–6 Orange</span><span class="badge no">🔥 7–13 Jingga</span><span class="badge">🔥 14–30 Merah</span><span class="badge">💙 31–100 Biru</span><span class="badge">💜 101–364 Ungu</span><span class="badge sp">👑 365+ Emas</span></p></div>
-
 <div class="card"><h2>Absen Hari Ini</h2>
 <p class="sub" id="tglAbsen"></p>
 <div class="info"><span>Buka 07.00–22.00 WIB</span><span>Min. 1x share/hari</span></div>
@@ -111,7 +111,6 @@ nav button.on{background:#c8ff3d;color:#000;font-weight:700}
 <label>Catatan (opsional)</label>
 <input id="catatan" placeholder="Contoh: sudah share ke 3 grup WA">
 <button class="btn" id="btnAbsen" onclick="kirimAbsen()">Kirim Bukti → Bot Owner</button></div>
-
 <div class="card"><h2>Sudah Share</h2>
 <p class="sub" id="tglList"></p>
 <div class="duo"><input type="date" id="tglListInput" style="flex:1"><button class="btn white" style="flex:0 0 120px" onclick="salinList()">Salin List</button></div>
@@ -312,8 +311,8 @@ async function loadPanel(){
  dataPanel=d;synced();
  pSudah.innerText=d.sudah.length;pBelum.innerText=d.belum.length;pSlot.innerText=d.slotTerkunci;
  judulBelum.innerText='Belum Absen ('+d.tanggal+')';
- listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span> <small>${esc(x.jam||'')} WIB</small>${x.catatan?'<br><small>Catatan: '+esc(x.catatan)+'</small>':''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:#c8ff3d;color:#000;border:0" onclick="verif(${x.id},'disetujui')">✅ Setujui</button> <button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'<div class="kosong">Tidak ada bukti menunggu ACC pada '+d.tanggal+'.</div>';
- listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span>${x.sp?' <span class="badge sp">⚠️ SP '+x.sp+'/3</span>':''}<br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span> <button style="background:#ffffff0d;color:#f4f4f0;border-color:#ffffff33" onclick="setSP('${esc(x.username)}',${x.sp})">Ubah SP</button></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
+ listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span> <small>${esc(x.jam||'')} WIB</small>${x.catatan?'<br><small>Catatan: '+esc(x.catatan)+'</small>':''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;border:0" onclick="verif(${x.id},'disetujui')">✅ Setujui</button> <button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'<div class="kosong">Tidak ada bukti menunggu ACC pada '+d.tanggal+'.</div>';
+ listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span>${x.sp?' <span class="badge sp">⚠️ SP '+x.sp+'/3</span>':''}<br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span> <button style="background:#00cfff14;color:#eaf6ff;border-color:#00cfff40" onclick="setSP('${esc(x.username)}',${x.sp})">Ubah SP</button></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
 }
 async function verif(id,status){
  let d=await api('/api/absen',{action:'verif',username:user.username,id,status});
