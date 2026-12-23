@@ -4,7 +4,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:#eaf6ff;padding:18px 16px 118px;font-size:15px;line-height:1.55;min-height:100vh;background:radial-gradient(700px 340px at 50% -100px,#0057ff55,transparent 65%),radial-gradient(500px 300px at 110% 40%,#00cfff22,transparent),linear-gradient(180deg,#020617,#00040f 60%,#020a1f);background-attachment:fixed}
+body{margin:0;color:#eaf6ff;padding:18px 16px 118px;font-size:15px;line-height:1.55;min-height:100vh;background:radial-gradient(700px 340px at 50% -100px,#0057ff55,transparent 65%),linear-gradient(180deg,#020617,#00040f 60%,#020a1f);background-attachment:fixed}
+body:before{content:'';position:fixed;inset:0;background:url('xavryth.jpg') center/cover;opacity:.14;filter:blur(6px) saturate(1.4);z-index:-1}
 .topbar{display:flex;align-items:center;gap:10px;padding:4px 2px 14px}
 .avatar{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;position:relative;box-shadow:0 0 18px #0057ff88}
 .avatar:after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;background:#22c55e;border:2px solid #020617;border-radius:50%}
@@ -13,14 +14,15 @@ body{margin:0;color:#eaf6ff;padding:18px 16px 118px;font-size:15px;line-height:1
 .pill{border:1px solid #00cfff88;color:#38e1ff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:1px}
 .livebar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:0 2px 14px;font-size:13px;color:#7d9bbd}
 .dot{color:#22c55e}.live{color:#38e1ff;font-weight:700;letter-spacing:2px;font-size:11px}
-.hero{text-align:center;padding:34px 16px 28px;margin:0 0 14px;border-radius:22px;border:1px solid #00cfff66;background:radial-gradient(420px 200px at 50% 0%,#0057ff66,transparent 70%),radial-gradient(300px 160px at 85% 100%,#00cfff33,transparent),linear-gradient(180deg,#031a45,#010a1f);box-shadow:0 0 36px #0057ff66,inset 0 0 60px #0057ff33;overflow:hidden;position:relative}
-.hero-crown{font-size:34px;color:#38e1ff;text-shadow:0 0 18px #00cfff,0 0 42px #0057ff;line-height:1}
-.hero-title{font-family:'Space Grotesk';font-size:52px;font-weight:700;letter-spacing:6px;line-height:1.05;color:#fff;text-shadow:0 0 8px #fff,0 0 22px #38e1ff,0 0 48px #0057ff,0 0 80px #0057ff;margin:8px 0 4px}
-.hero-sub{font-size:12px;letter-spacing:3px;color:#9fd8ff;text-shadow:0 0 12px #00cfff}
-.hero-line{height:2px;margin:16px 30px;background:linear-gradient(90deg,transparent,#38e1ff,#fff,#38e1ff,transparent);box-shadow:0 0 14px #00cfff}
-.hero-tag{font-size:12px;font-weight:700;letter-spacing:2px;color:#38e1ff}
-.card{background:#04122bee;border:1px solid #00cfff2e;border-radius:22px;box-shadow:0 0 24px #0057ff1f;margin:0 0 14px;padding:20px 18px}
-h2{font-family:'Space Grotesk';font-size:20px;font-weight:700;letter-spacing:.5px;margin:0 0 6px;color:#fff}
+.banner{width:100%;border-radius:22px;border:2px solid #00cfff;box-shadow:0 0 36px #0057ff,0 0 80px #0057ff66;margin:0 0 14px;display:block}
+.fitur{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.panel-neon{background:linear-gradient(165deg,#031a45ee,#010a1fee);border:1.5px solid #00cfff;border-radius:6px 22px 6px 22px;box-shadow:0 0 24px #0057ff88,inset 0 0 30px #0057ff33;padding:14px;font-size:13px;font-weight:700;letter-spacing:.5px}
+.panel-neon div{padding:7px 0;border-bottom:1px solid #00cfff26}
+.panel-neon div:last-child{border-bottom:0}
+.panel-neon small{color:#7d9bbd;font-weight:600;font-size:10.5px;letter-spacing:1px}
+.pn-judul{font-family:'Space Grotesk';font-size:15px;color:#fff;text-shadow:0 0 12px #00cfff}
+.card{background:#04122bee;border:1.5px solid #00cfff55;border-radius:6px 22px 6px 22px;box-shadow:0 0 24px #0057ff33;margin:0 0 14px;padding:20px 18px}
+h2{font-family:'Space Grotesk';font-size:20px;font-weight:700;letter-spacing:.5px;margin:0 0 6px;color:#fff;text-shadow:0 0 10px #00cfff66}
 .sub{color:#7d9bbd;font-size:13.5px;margin:4px 0 12px}
 .btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 8px 24px #0057ff66}
 .btn:active{transform:scale(.98)}
@@ -69,12 +71,23 @@ nav button.on{background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font
 </style></head><body>
 <div class="topbar"><div class="avatar">♛</div><b>XAVRYTH</b><div class="sp"></div><span class="pill">● LIVE</span></div>
 <div class="livebar"><span><span class="dot">●</span> <b id="clock">--:--:--</b> WIB · <span id="salam">Halo</span></span><span><span class="live">SYNC</span> <span id="sync">--:--:--</span></span></div>
-<div class="hero">
-<div class="hero-crown">♛</div>
-<div class="hero-title">MARGA<br>XAVRYTH</div>
-<div class="hero-sub">— DATABASE IDCH · ABSEN SHARE —</div>
-<div class="hero-line"></div>
-<div class="hero-tag">👑 OWNER PANEL · LIVE SYSTEM</div>
+<img class="banner" src="xavryth.jpg" alt="XAVRYTH">
+<div class="fitur">
+<div class="panel-neon">
+<div class="pn-judul">⚡ XAVRYTH SYSTEM</div>
+<div>🗂 DATABASE IDCH<br><small>SYNC GITHUB OTOMATIS</small></div>
+<div>🛡 ABSEN SHARE<br><small>MIN. 1X SEHARI, AUTO-BL</small></div>
+<div>🤖 BOT TELEGRAM<br><small>ACC BUKTI DARI BOT</small></div>
+<div>🎧 24/7 ONLINE<br><small>SERVER SELALU AKTIF</small></div>
+</div>
+<div class="panel-neon">
+<div class="pn-judul">👑 XAVRYTH PANEL</div>
+<div>✓ MANAGE ID MUDAH</div>
+<div>✓ RINGAN & POWERFUL</div>
+<div>✓ DESAIN MODERN</div>
+<div>✓ STREAK API & SP</div>
+<div>✓ SAKLAR ABSEN / ADD ID</div>
+</div>
 </div>
 
 <div id="auth"><div class="card"><h2>Masuk</h2>
