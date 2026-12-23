@@ -110,7 +110,7 @@ nav button.on{background:#ffd400;color:#111;border:2.5px solid #111;box-shadow:3
 <button id="tabBuat" onclick="panelTab('buat')">Buat Akun</button>
 <button id="tabBukti" class="on" onclick="panelTab('bukti')">Bukti & Kunci</button></div>
 <div id="secBukti">
-<div class="info"><span>Jadwal Owner: 07:00 – 22:00 WIB</span><span>Auto-BL Aktif</span></div>
+<div class="info"><span>Jadwal Owner: 07:00 – 22:00 WIB</span><span>Manual</span></div>
 <div class="duo"><input type="date" id="tglAdmin" style="flex:1">
 <button class="btn" style="flex:0 0 130px" onclick="salinRekap()">Salin Rekap</button>
 <button class="btn white" style="flex:0 0 110px" onclick="loadPanel()">Refresh</button></div>
@@ -179,7 +179,7 @@ nav button.on{background:#ffd400;color:#111;border:2.5px solid #111;box-shadow:3
 <button onclick="tab('profile',this)">○<br>Profile</button>
 </nav></div>
 <script>
-let user=JSON.parse(localStorage.getItem('user')||'null'),token=localStorage.getItem('token')||'',buktiData='',dataAbsen=null,dataPanel=null,semuaData=[];
+let user=JSON.parse(localStorage.getItem('user')||'null'),token=localStorage.getItem('token')||'',buktiData='',dataAbsen=null,dataPanel=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const owner=()=>user&&(user.username.toLowerCase()==='xavryth'||/owner|admin/i.test(user.role||''));
 async function api(url,body){
@@ -236,6 +236,7 @@ async function load(){
  if(d.error)return alert(d.error);
  let my=d.data||[];
  total.innerText=my.length;sisa.innerText=user.kuota-my.length;
+ pKuota.innerText=(user.kuota-my.length)+' / '+user.kuota;
  statusAdd.innerText=d.settings&&d.settings.add_open?'Add ID: DIBUKA':'Add ID: DITUTUP ADMIN';
  list.innerHTML=my.length?my.map(x=>`<div class="item"><input type="checkbox" class="chk" value="${esc(x.newsletter)}">${esc(x.newsletter)} · ${esc(user.username)}<br><button class="edit" onclick="editId('${esc(x.newsletter)}')">EDIT</button><button onclick="del('${esc(x.newsletter)}')">HAPUS</button></div>`).join(''):'<div class="kosong">Belum ada data.</div>';
  loadManage();
@@ -243,8 +244,8 @@ async function load(){
 async function loadManage(){
  let d=await api('/api/data',{action:owner()?'admin_list':'search',username:user.username,q:''});
  if(d.error)return mlist.innerHTML=esc(d.error);
- semuaData=d.data||[];
- mlist.innerHTML=semuaData.length?semuaData.map(x=>itemHtml(x,owner()?'delAdmin':'del')).join(''):'<div class="kosong">Database kosong.</div>';
+ let data=d.data||[];
+ mlist.innerHTML=data.length?data.map(x=>itemHtml(x,owner()?'delAdmin':'del')).join(''):'<div class="kosong">Database kosong.</div>';
  dblist.innerHTML=mlist.innerHTML;
 }
 function manageTab(el){
@@ -278,8 +279,7 @@ async function loadAbsen(){
  jadwalAbsen.innerText='Jadwal hari ini: '+String(d.buka).padStart(2,'0')+'.00-'+String(d.tutup).padStart(2,'0')+'.00 WIB';
  let tutup=d.absenOpen===false||d.jam<d.buka||d.jam>=d.tutup;
  statusJadwal.innerText=d.absenOpen===false?'Ditutup admin':tutup?'Di luar jadwal':'Dibuka';
- let st=d.hariIni.map((x,i)=>'Absen ke-'+(i+1)+(x.jam?' ('+x.jam+' WIB)':'')+': '+(x.status==='disetujui'?'✅ disetujui':x.status==='pending'?'⏳ nunggu ACC Owner':'❌ ditolak')).join('<br>');
- statusAbsen.innerHTML=st;
+ statusAbsen.innerHTML=d.hariIni.map((x,i)=>'Absen ke-'+(i+1)+(x.jam?' ('+x.jam+' WIB)':'')+': '+(x.status==='disetujui'?'✅ disetujui':x.status==='pending'?'⏳ nunggu ACC Owner':'❌ ditolak')).join('<br>');
  formAbsen.style.display=tutup?'none':'block';
  btnAbsen.disabled=tutup||d.jumlahHariIni>=d.maks;
  btnAbsen.innerText=d.absenOpen===false?'Absen Ditutup Oleh Admin':tutup?'Absen Di Luar Jadwal':d.jumlahHariIni>=d.maks?'Kuota Hari Ini Habis':'Upload Bukti ke-'+(d.jumlahHariIni+1)+'/'+d.maks+' (+1 Poin)';
