@@ -53,7 +53,7 @@ nav button.on{background:#ffd400;color:#111;border:2.5px solid #111;box-shadow:3
 .pilih input{width:18px;height:18px;margin:0;accent-color:#ffd400}
 .grup{font-family:'Barlow Condensed';font-size:20px;font-weight:700;font-style:italic;margin:18px 0 2px}
 .badge{display:inline-block;border:2px solid #111;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:700;margin:2px 3px 2px 0;background:#bfe3ff}
-.badge.api{background:#ffd9a8}.badge.no{background:#ffc9d1}.badge.sp{background:#fff3a8}.badge.ok{background:#c9f5d8}
+.badge.api{background:#ffd9a8}.badge.no{background:#ffc9d1}.badge.ok{background:#c9f5d8}
 .slots{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:10px 0}
 .slots div{text-align:center;border:2.5px solid #111;border-radius:12px;padding:9px 0;background:#fff;color:#999;font-size:15px;font-weight:800}
 .slots div.acc{background:#c9f5d8;color:#111}.slots div.wait{background:#fff3a8;color:#111}.slots div.no{background:#ffc9d1;color:#111}
@@ -148,7 +148,7 @@ nav button.on{background:#ffd400;color:#111;border:2.5px solid #111;box-shadow:3
 <div class="sub" style="margin:0">Poin: <span id="poin">0</span></div></div></div>
 <div class="info"><span>Kuota Share Hari Ini: <b id="hariIni">0/7</b></span><span class="badge ok" id="slotLabel">Slot Terbuka</span></div>
 <div class="slots" id="slots"></div>
-<p class="sub"><span class="badge api">🔥 3–6 Orange</span><span class="badge no">🔥 7–13 Jingga</span><span class="badge">🔥 14–30 Merah</span><span class="badge">💙 31–100 Biru</span><span class="badge">💜 101–364 Ungu</span><span class="badge sp">👑 365+ Emas</span></p></div>
+<p class="sub"><span class="badge api">🔥 3–6 Orange</span><span class="badge no">🔥 7–13 Jingga</span><span class="badge">🔥 14–30 Merah</span><span class="badge">💙 31–100 Biru</span><span class="badge">💜 101–364 Ungu</span><span class="badge">👑 365+ Emas</span></p></div>
 <div class="card"><h2>List User Sudah Share</h2>
 <p class="sub" id="tglList" style="margin-top:12px"></p>
 <div class="duo"><input type="date" id="tglListInput" style="flex:1"><button class="btn white" style="flex:0 0 130px" onclick="salinList()">Salin List</button></div>
@@ -335,22 +335,16 @@ async function loadPanel(){
  pSudah.innerText=d.sudah.length;pBelum.innerText=d.belum.length;pSlot.innerText=d.slotTerkunci;
  judulBelum.innerText='Terdeteksi Belum Absen ('+d.tanggal+')';
  listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span> <small>${esc(x.jam||'')} WIB</small>${x.catatan?'<br><small>Catatan: '+esc(x.catatan)+'</small>':''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:#22c55e" onclick="verif(${x.id},'disetujui')">✅ Setujui</button><button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'<div class="kosong">Tidak ada bukti menunggu verifikasi pada '+d.tanggal+'.</div>';
- listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span>${x.sp?' <span class="badge sp">⚠️ SP '+x.sp+'/3</span>':''}<br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span><br><button class="edit" onclick="setSP('${esc(x.username)}',${x.sp})">UBAH SP</button></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
+ listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span><br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
 }
 async function verif(id,status){
  let d=await api('/api/absen',{action:'verif',username:user.username,id,status});
  if(d.error)return alert(d.error);loadPanel();
 }
-async function setSP(target,spLama){
- let sp=prompt('SP buat '+target+' (0-3):',spLama);
- if(sp===null)return;
- let d=await api('/api/absen',{action:'set_sp',username:user.username,target,sp:Number(sp)});
- if(d.error)return alert(d.error);loadPanel();
-}
 function salinRekap(){
  if(!dataPanel)return alert('Pencet Refresh dulu');
  let d=dataPanel;
- salin('📋 REKAP ABSEN — '+d.tanggal+'\n\n✅ SUDAH ('+d.sudah.length+')\n'+(d.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+')').join('\n')||'-')+'\n\n⏳ BELUM ('+d.belum.length+')\n'+(d.belum.map((x,i)=>(i+1)+'. '+x.username+' (streak '+x.streak+', SP '+x.sp+')').join('\n')||'-'),'Rekap ke-copy, tinggal paste');
+ salin('📋 REKAP ABSEN — '+d.tanggal+'\n\n✅ SUDAH ('+d.sudah.length+')\n'+(d.sudah.map((x,i)=>(i+1)+'. '+x.username+' ('+x.jumlah+'x, streak '+x.streak+')').join('\n')||'-')+'\n\n⏳ BELUM ('+d.belum.length+')\n'+(d.belum.map((x,i)=>(i+1)+'. '+x.username+' (streak '+x.streak+')').join('\n')||'-'),'Rekap ke-copy, tinggal paste');
 }
 async function add(){
  let ids=inp.value.match(/\d+@newsletter/g)||[];
