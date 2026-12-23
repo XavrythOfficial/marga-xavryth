@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
 const KEY=process.env.SUPABASE_SECRET;
 async function db(path,opt={}){
@@ -22,6 +23,7 @@ async function syncGithub(){
     if(!put.ok) console.log(await put.text());
   }catch(e){console.log('sync gagal',e)}
 }
+const valid=(u,t)=>t===u+'.'+crypto.createHmac('sha256',KEY).update(u).digest('hex');
 async function isOwner(username){
   if(username==='xavryth') return true;
   let [u]=await db('users?username=ilike.'+encodeURIComponent(username)+'&select=*');
@@ -30,9 +32,10 @@ async function isOwner(username){
 export default async function handler(req,res){
   try{
     if(req.method!=='POST') return res.status(405).json({error:'Method'});
-    let {action,username,newsletter,q,target}=req.body||{};
+    let {action,username,newsletter,q,target,token}=req.body||{};
     username=(username||'').trim().toLowerCase();
     target=(target||'').trim().toLowerCase();
+    if(!username||!valid(username,token)) return res.json({error:'Sesi habis, keluar lalu login lagi'});
     if(action==='search'){
       let data=await db('idch?newsletter=ilike.*'+encodeURIComponent(q||'')+'*&select=*&limit=50');
       return res.json({data});
@@ -58,9 +61,10 @@ export default async function handler(req,res){
       return res.json({ok:true});
     }
     if(action==='delete'){
-      await db('idch?username=ilike.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
+      let rows=await db('idch?username=ilike.'+encodeURIComponent(username)+'&newsletter=eq.'+encodeURIComponent(newsletter),{method:'DELETE'});
+      if(!rows.length) return res.json({error:'ID itu bukan punya kamu, gak bisa dihapus'});
       await syncGithub();
-      return res.json({ok:true});
+      return res.json({ok:true,deleted:rows.length});
     }
     if(action.startsWith('admin_')){
       if(!await isOwner(username)) return res.json({error:'Khusus Owner'});
