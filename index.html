@@ -4,91 +4,62 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:#eaf6ff;padding:18px 16px 118px;font-size:15px;line-height:1.55;min-height:100vh;background:radial-gradient(700px 340px at 50% -100px,#0057ff55,transparent 65%),linear-gradient(180deg,#020617,#00040f 60%,#020a1f);background-attachment:fixed}
-body:before{content:'';position:fixed;inset:0;background:url('xavryth.jpg') center/cover;opacity:.14;filter:blur(6px) saturate(1.4);z-index:-1}
-.topbar{display:flex;align-items:center;gap:10px;padding:4px 2px 14px}
-.avatar{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;position:relative;box-shadow:0 0 18px #0057ff88}
-.avatar:after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;background:#22c55e;border:2px solid #020617;border-radius:50%}
-.topbar b{font-family:'Space Grotesk';font-size:17px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px #00cfff}
-.topbar .sp{flex:1}
-.pill{border:1px solid #00cfff88;color:#38e1ff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:1px}
-.livebar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:0 2px 14px;font-size:13px;color:#7d9bbd}
-.dot{color:#22c55e}.live{color:#38e1ff;font-weight:700;letter-spacing:2px;font-size:11px}
-.banner{width:100%;border-radius:22px;border:2px solid #00cfff;box-shadow:0 0 36px #0057ff,0 0 80px #0057ff66;margin:0 0 14px;display:block}
-.fitur{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
-.panel-neon{background:linear-gradient(165deg,#031a45ee,#010a1fee);border:1.5px solid #00cfff;border-radius:6px 22px 6px 22px;box-shadow:0 0 24px #0057ff88,inset 0 0 30px #0057ff33;padding:14px;font-size:13px;font-weight:700;letter-spacing:.5px}
-.panel-neon div{padding:7px 0;border-bottom:1px solid #00cfff26}
-.panel-neon div:last-child{border-bottom:0}
-.panel-neon small{color:#7d9bbd;font-weight:600;font-size:10.5px;letter-spacing:1px}
-.pn-judul{font-family:'Space Grotesk';font-size:15px;color:#fff;text-shadow:0 0 12px #00cfff}
-.card{background:#04122bee;border:1.5px solid #00cfff55;border-radius:6px 22px 6px 22px;box-shadow:0 0 24px #0057ff33;margin:0 0 14px;padding:20px 18px}
-h2{font-family:'Space Grotesk';font-size:20px;font-weight:700;letter-spacing:.5px;margin:0 0 6px;color:#fff;text-shadow:0 0 10px #00cfff66}
-.sub{color:#7d9bbd;font-size:13.5px;margin:4px 0 12px}
-.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 8px 24px #0057ff66}
-.btn:active{transform:scale(.98)}
-.btn.white{background:#00cfff14;color:#eaf6ff;border:1px solid #00cfff40;box-shadow:none}
-.btn.red{background:#1a0d14;color:#ff6b8a;border:1px solid #ff6b8a44;box-shadow:none}
-textarea,input{width:100%;padding:13px 14px;border:1px solid #00cfff2e;border-radius:14px;margin:7px 0;font-size:15px;background:#010a1f;color:#eaf6ff;outline:none}
-textarea{font-family:ui-monospace,monospace;font-size:12.5px;min-height:66px}
-textarea:focus,input:focus{border-color:#00cfff;box-shadow:0 0 0 3px #00cfff26}
-::placeholder{color:#49617f}
-.tabs{display:flex;background:#010a1f;border:1px solid #00cfff26;border-radius:14px;padding:4px;gap:4px;margin:12px 0}
-.tabs button{flex:1;border:0;background:none;font-size:13.5px;font-weight:600;padding:9px 2px;border-radius:10px;cursor:pointer;color:#7d9bbd}
-.tabs button.on{background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font-weight:700}
-.info{background:#00cfff14;border:1px solid #00cfff40;border-radius:12px;padding:10px 13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;margin:10px 0;color:#cfeaff}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #00cfff14}
-.row span{color:#7d9bbd;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-.row b{text-align:right;word-break:break-all;font-weight:600}
-.stats{display:flex;gap:8px;margin-top:16px}
-.stats div{flex:1;text-align:center;border:1px solid #00cfff26;border-radius:16px;padding:14px 4px;background:#010a1f;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7d9bbd}
-.stats b{font-family:'Space Grotesk';font-size:28px;display:block;color:#38e1ff;line-height:1.2;text-shadow:0 0 12px #00cfff88}
-nav{position:fixed;bottom:14px;left:14px;right:14px;display:flex;padding:6px;z-index:10;border-radius:20px;background:#020d24e6;border:1px solid #00cfff40;box-shadow:0 0 28px #0057ff44;backdrop-filter:blur(14px)}
-nav button{flex:1;border:0;background:none;font-size:11.5px;font-weight:600;padding:8px 1px;border-radius:14px;cursor:pointer;line-height:1.4;color:#7d9bbd}
-nav button.on{background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font-weight:700}
+body{margin:0;color:#111;padding:0 14px 118px;font-size:15px;line-height:1.55;min-height:100vh;background:radial-gradient(circle,#ffffff55 1.5px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,#7dd3fc,#38bdf8 45%,#0ea5e9);background-attachment:fixed}
+.topbar{margin:0 -14px 16px;padding:18px 16px 14px;background:#ef2b3a;border-bottom:4px solid #111;text-align:center;position:relative}
+.topbar b{font-family:'Space Grotesk';font-size:30px;font-weight:700;font-style:italic;letter-spacing:1px;color:#ffd400;text-shadow:2px 2px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111}
+.topbar small{display:block;color:#fff;font-size:11px;letter-spacing:4px;font-weight:600;margin-top:2px}
+.pill{position:absolute;right:16px;top:22px;width:46px;height:46px;border-radius:50%;background:#ffd400;border:3px solid #111;box-shadow:3px 3px 0 #111;color:#111;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.card{background:#fff;border:3px solid #111;border-radius:18px;box-shadow:6px 6px 0 #111;margin:26px 0 22px;padding:24px 18px 18px;position:relative}
+h2{font-family:'Space Grotesk';font-size:19px;font-weight:700;font-style:italic;letter-spacing:.5px;text-transform:uppercase;margin:0;color:#111;background:#ffd400;border:3px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111;padding:4px 14px;display:inline-block;transform:rotate(-1.2deg);position:absolute;top:-18px;left:14px}
+.sub{color:#444;font-size:13.5px;margin:8px 0 12px}
+.btn{width:100%;padding:14px;border:3px solid #111;border-radius:14px;background:#ffd400;color:#111;font-family:'Space Grotesk';font-size:17px;font-weight:700;font-style:italic;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:12px;box-shadow:4px 4px 0 #111}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.btn.white{background:#fff}
+.btn.red{background:#ef2b3a;color:#fff}
+textarea,input{width:100%;padding:13px 14px;border:2.5px solid #111;border-radius:14px;margin:7px 0;font-size:15px;background:#fff;color:#111;outline:none}
+textarea{font-family:ui-monospace,monospace;font-size:12.5px;min-height:66px;background:#fff8db;border-style:dashed}
+textarea:focus,input:focus{box-shadow:3px 3px 0 #111}
+::placeholder{color:#999}
+.tabs{display:flex;background:#fff8db;border:2.5px solid #111;border-radius:14px;padding:4px;gap:4px;margin:14px 0}
+.tabs button{flex:1;border:0;background:none;font-size:13.5px;font-weight:700;font-style:italic;text-transform:uppercase;padding:9px 2px;border-radius:10px;cursor:pointer;color:#777}
+.tabs button.on{background:#ef2b3a;color:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+.info{background:#bfe3ff;border:2.5px solid #111;border-radius:14px;padding:10px 13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;margin:10px 0;color:#111}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0}
+.row span{color:#555;font-size:14px}
+.row b{text-align:right;word-break:break-all;font-weight:600;color:#111}
+.stats{display:flex;gap:10px;margin-top:16px}
+.stats div{flex:1;text-align:center;border:3px solid #111;border-radius:16px;padding:14px 4px;background:#ffe9a8;box-shadow:4px 4px 0 #111;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#555}
+.stats div:nth-child(2){background:#bfe3ff}
+.stats div:nth-child(3){background:#c9f5d8}
+.stats b{font-family:'Space Grotesk';font-size:30px;font-style:italic;display:block;color:#111;line-height:1.15}
+nav{position:fixed;bottom:14px;left:14px;right:14px;display:flex;padding:7px;z-index:10;border-radius:20px;background:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111}
+nav button{flex:1;border:0;background:none;font-size:11px;font-weight:700;font-style:italic;text-transform:uppercase;padding:8px 1px;border-radius:14px;cursor:pointer;line-height:1.4;color:#777}
+nav button.on{background:#ffd400;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
 .page{display:none}.page.on{display:block}
-.item{border:1px solid #00cfff1f;border-radius:16px;padding:13px 15px;margin:10px 0;background:#010a1f;font-size:14px;word-break:break-all}
-.item small{color:#7d9bbd;font-size:12.5px}
-.item button{margin-top:8px;padding:6px 16px;border:1px solid #ff6b8a44;border-radius:999px;background:#1a0d14;color:#ff6b8a;font-size:13.5px;font-weight:600;cursor:pointer}
-.item input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:middle;accent-color:#00cfff}
-.pilih{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
-.pilih input{width:18px;height:18px;margin:0;accent-color:#00cfff}
-.grup{font-family:'Space Grotesk';font-size:16px;font-weight:700;margin:18px 0 2px;color:#38e1ff}
-.badge{display:inline-block;border:1px solid #00cfff40;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:600;margin:2px 3px 2px 0;color:#cfeaff}
-.badge.api{border-color:#fb923c55;color:#fdba74}
-.badge.no{border-color:#ff6b8a55;color:#ff9cb4}
-.badge.sp{border-color:#facc1555;color:#fde047}
-.badge.ok{border-color:#00cfff66;color:#38e1ff}
+.item{border:2.5px solid #111;border-radius:14px;padding:13px 15px;margin:10px 0;background:#fff8db;font-size:14px;word-break:break-all;color:#111}
+.item small{color:#666;font-size:12.5px}
+.item button{margin-top:8px;padding:6px 16px;border:2.5px solid #111;border-radius:999px;background:#ef2b3a;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:2px 2px 0 #111}
+.item input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:middle;accent-color:#ffd400}
+.pilih{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:14px}
+.pilih input{width:18px;height:18px;margin:0;accent-color:#ffd400}
+.grup{font-family:'Space Grotesk';font-size:16px;font-weight:700;font-style:italic;margin:18px 0 2px;color:#111}
+.badge{display:inline-block;border:2px solid #111;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:700;margin:2px 3px 2px 0;background:#bfe3ff;color:#111}
+.badge.api{background:#ffd9a8}
+.badge.no{background:#ffc9d1}
+.badge.sp{background:#fff3a8}
+.badge.ok{background:#c9f5d8}
 .slots{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:10px 0}
-.slots div{text-align:center;border:1px solid #00cfff26;border-radius:12px;padding:9px 0;background:#010a1f;color:#49617f;font-size:15px;font-weight:700}
-.slots div.acc{background:#00cfff26;border-color:#00cfff88;color:#38e1ff}
-.slots div.wait{background:#eab3081f;border-color:#facc1555;color:#fde047}
-.slots div.no{background:#ff6b8a1a;border-color:#ff6b8a55;color:#ff9cb4}
-#preview,.buktiImg{width:100%;border:1px solid #00cfff40;border-radius:14px;margin-top:8px}
+.slots div{text-align:center;border:2.5px solid #111;border-radius:12px;padding:9px 0;background:#fff;color:#999;font-size:15px;font-weight:800}
+.slots div.acc{background:#c9f5d8;color:#111}
+.slots div.wait{background:#fff3a8;color:#111}
+.slots div.no{background:#ffc9d1;color:#111}
+#preview,.buktiImg{width:100%;border:2.5px solid #111;border-radius:14px;margin-top:8px}
 #preview{display:none}
 .duo{display:flex;gap:8px}.duo .btn{flex:1}
-.bigstreak{font-family:'Space Grotesk';font-size:28px;font-weight:700;line-height:1.15}
-.kosong{text-align:center;color:#7d9bbd;padding:18px 6px}
+.bigstreak{font-family:'Space Grotesk';font-size:28px;font-weight:700;font-style:italic;line-height:1.15;color:#111}
+.kosong{text-align:center;color:#666;padding:18px 6px}
 </style></head><body>
-<div class="topbar"><div class="avatar">♛</div><b>XAVRYTH</b><div class="sp"></div><span class="pill">● LIVE</span></div>
-<div class="livebar"><span><span class="dot">●</span> <b id="clock">--:--:--</b> WIB · <span id="salam">Halo</span></span><span><span class="live">SYNC</span> <span id="sync">--:--:--</span></span></div>
-<img class="banner" src="xavryth.jpg" alt="XAVRYTH">
-<div class="fitur">
-<div class="panel-neon">
-<div class="pn-judul">⚡ XAVRYTH SYSTEM</div>
-<div>🗂 DATABASE IDCH<br><small>SYNC GITHUB OTOMATIS</small></div>
-<div>🛡 ABSEN SHARE<br><small>MIN. 1X SEHARI, AUTO-BL</small></div>
-<div>🤖 BOT TELEGRAM<br><small>ACC BUKTI DARI BOT</small></div>
-<div>🎧 24/7 ONLINE<br><small>SERVER SELALU AKTIF</small></div>
-</div>
-<div class="panel-neon">
-<div class="pn-judul">👑 XAVRYTH PANEL</div>
-<div>✓ MANAGE ID MUDAH</div>
-<div>✓ RINGAN & POWERFUL</div>
-<div>✓ DESAIN MODERN</div>
-<div>✓ STREAK API & SP</div>
-<div>✓ SAKLAR ABSEN / ADD ID</div>
-</div>
-</div>
+<div class="topbar"><b>MARGA ACCESS</b><small>SYSTEM ACCESS GATEWAY</small><span class="pill">➜</span></div>
 
 <div id="auth"><div class="card"><h2>Masuk</h2>
 <p class="sub">Database IDCH & absen share MARGA XAVRYTH.</p>
@@ -103,111 +74,105 @@ nav button.on{background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;font
 <div class="row"><span>UID</span><b id="uid"></b></div>
 <div class="row"><span>Hak Akses</span><b>Add IDCH</b></div>
 <div class="stats"><div><b id="total">0</b>Total</div><div><b id="kuota">15</b>Kuota</div><div><b id="sisa">15</b>Sisa Slot</div></div></div>
-<div class="card"><h2>Tambah ID</h2><p class="sub" id="statusAdd"></p>
+<div class="card"><h2>Tambah Data</h2><p class="sub" id="statusAdd"></p>
 <textarea id="inp" placeholder="120363xxxxxxxxxx@newsletter&#10;Satu ID per baris, bisa banyak sekaligus"></textarea>
 <button class="btn" onclick="add()">Tambahkan</button></div>
-<div class="card"><h2>ID Saya</h2>
+<div class="card"><h2>Daftar Data Saya</h2>
 <label class="pilih"><input type="checkbox" onchange="document.querySelectorAll('#list .chk').forEach(c=>c.checked=this.checked)">Pilih Semua</label>
 <div id="list"></div>
 <button class="btn red" onclick="delMany()">Hapus Terpilih</button></div></div>
 
 <div id="absen" class="page">
-<div class="card"><h2>Teks Share</h2>
-<p class="sub">Salin, share, lalu upload bukti screenshot-nya. Bukti otomatis masuk bot Telegram Owner.</p>
+<div class="card"><h2>Teks Share SC</h2>
+<p class="sub">Salin teks promosi SC di bawah ini, lalu kirim bukti screenshot setelah share.</p>
 <textarea id="teksShare" readonly style="min-height:170px">Memuat...</textarea>
 <button class="btn" onclick="salin(teksShare.value,'Teks share ke-copy, tinggal paste')">Salin Teks Share</button>
 <button class="btn white" id="btnEditTeks" style="display:none" onclick="editTeks()">Edit Teks</button></div>
-<div class="card">
-<div style="display:flex;gap:14px;align-items:center">
+<div class="card"><h2>Streak Api</h2>
+<div style="display:flex;gap:14px;align-items:center;margin-top:8px">
 <div style="font-size:38px" id="api">🔥</div>
 <div><span class="bigstreak"><span id="streak">0</span> Hari</span> <span class="badge api" id="apiLabel">Api Orange</span>
-<div class="sub" style="margin:0">Streak share lu. Poin: <span id="poin">0</span></div></div></div>
-<div class="info"><span>Hari ini: <b id="hariIni">0/7</b></span><span class="badge ok" id="slotLabel">Slot Terbuka</span></div>
+<div class="sub" style="margin:0">Api streak hari ini sudah menyala! Poin: <span id="poin">0</span></div></div></div>
+<div class="info"><span>Kuota Share Hari Ini: <b id="hariIni">0/7</b></span><span class="badge ok" id="slotLabel">Slot Terbuka</span></div>
 <div class="slots" id="slots"></div>
 <p class="sub"><span class="badge api">🔥 3–6 Orange</span><span class="badge no">🔥 7–13 Jingga</span><span class="badge">🔥 14–30 Merah</span><span class="badge">💙 31–100 Biru</span><span class="badge">💜 101–364 Ungu</span><span class="badge sp">👑 365+ Emas</span></p></div>
-<div class="card"><h2>Absen Hari Ini</h2>
+<div class="card"><h2>Absen Share Hari Ini</h2>
 <p class="sub" id="tglAbsen"></p>
-<div class="info"><span>Buka 07.00–22.00 WIB</span><span>Min. 1x share/hari</span></div>
+<div class="info"><span>Buka: 07:00 – 22:00 WIB</span><span>Min. 1x share/hari</span></div>
 <p id="statusAbsen" style="font-weight:600"></p>
-<label>Upload Bukti Screenshot</label>
+<label>Upload Bukti Screenshot Share (JPG/PNG)</label>
 <input type="file" id="fileBukti" accept="image/*" onchange="pilihBukti(this)">
 <img id="preview">
-<label>Catatan (opsional)</label>
+<label>Catatan (Opsional)</label>
 <input id="catatan" placeholder="Contoh: sudah share ke 3 grup WA">
-<button class="btn" id="btnAbsen" onclick="kirimAbsen()">Kirim Bukti → Bot Owner</button></div>
-<div class="card"><h2>Sudah Share</h2>
+<button class="btn" id="btnAbsen" onclick="kirimAbsen()">Upload Bukti (+1 Poin)</button></div>
+<div class="card"><h2>List User Sudah Share</h2>
 <p class="sub" id="tglList"></p>
 <div class="duo"><input type="date" id="tglListInput" style="flex:1"><button class="btn white" style="flex:0 0 120px" onclick="salinList()">Salin List</button></div>
 <div id="listSudah">Memuat...</div></div>
 <div class="card"><h2>Belum Share</h2><div id="listBelum">Memuat...</div></div>
 </div>
 
-<div id="search" class="page"><div class="card"><h2>Cari ID</h2>
+<div id="search" class="page"><div class="card"><h2>Cari Database</h2>
 <input id="q" placeholder="Ketik ID newsletter" oninput="cari()"><div id="slist">Ketik buat cari.</div></div></div>
 
 <div id="manage" class="page">
 <div id="panelAdmin" style="display:none">
 <div class="card"><h2>Panel Admin</h2>
+<p class="sub">Kelola akun Member, pantau daftar user & Streak Api, serta verifikasi bukti absen.</p>
 <div class="tabs">
 <button id="tabDb" onclick="panelTab('db')">DB Akun</button>
 <button id="tabBuat" onclick="panelTab('buat')">Buat Akun</button>
-<button id="tabBukti" class="on" onclick="panelTab('bukti')">Bukti</button>
+<button id="tabBukti" class="on" onclick="panelTab('bukti')">Bukti & Kunci</button>
 </div>
 <div id="secBukti">
+<div class="info"><span>Jadwal Owner: 07:00 – 22:00 WIB</span><span>Auto-BL Aktif</span></div>
 <div class="duo"><input type="date" id="tglAdmin" style="flex:1">
 <button class="btn" style="flex:0 0 120px" onclick="salinRekap()">Salin Rekap</button>
 <button class="btn white" style="flex:0 0 100px" onclick="loadPanel()">Refresh</button></div>
 <div class="stats">
-<div><b id="pSudah">0</b>Sudah</div>
-<div><b id="pBelum">0</b>Belum</div>
-<div><b id="pSlot">0</b>Terkunci</div></div>
-<h2 style="font-size:16px;margin-top:20px">Menunggu ACC</h2>
+<div><b id="pSudah">0</b>Sudah Share</div>
+<div><b id="pBelum">0</b>Belum Share</div>
+<div><b id="pSlot">0</b>Slot Terkunci</div></div>
+<p class="sub" style="font-weight:700;margin-top:18px">Bukti Masuk (Menunggu ACC)</p>
 <div id="listPending">Memuat...</div>
-<h2 style="font-size:16px;margin-top:20px" id="judulBelum">Belum Absen</h2>
+<p class="sub" style="font-weight:700;margin-top:18px" id="judulBelum">Terdeteksi Belum Absen</p>
 <div id="listBelumAdmin">Memuat...</div>
 </div>
 <div id="secBuat" style="display:none">
 <input id="newUn" placeholder="Username baru"><input id="newPw" placeholder="Password baru">
 <button class="btn" onclick="buatAkun()">Buat Akun Member</button>
-<p class="sub">Hasilnya otomatis ke-copy.</p>
+<p class="sub">Hasilnya otomatis ke-copy, tinggal kirim ke membernya.</p>
 </div>
 <div id="secDb" style="display:none"><div id="mlist">Memuat...</div></div>
 </div></div>
 <div class="card" id="cardDbBiasa"><h2>Kelola Database</h2><div id="mlist2">Khusus Owner.</div></div>
 </div>
 
-<div id="profile" class="page"><div class="card"><h2>Akun</h2>
+<div id="profile" class="page"><div class="card"><h2>Informasi Akun</h2>
 <div class="row"><span>Username</span><b id="pUn"></b></div>
 <div class="row"><span>UID</span><b id="pUid"></b></div>
 <div class="row"><span>Role</span><b id="pRole"></b></div>
 <div class="row"><span>Titel</span><b id="pTitel"></b></div>
 <div class="row"><span>Sisa Kuota</span><b id="pKuota"></b></div>
-<h2 style="font-size:16px;margin-top:20px">Ganti Password</h2>
+<p class="sub" style="font-weight:700;margin-top:16px">Ganti Password</p>
 <input id="pwLama" type="password" placeholder="Password lama">
 <input id="pwBaru" type="password" placeholder="Password baru">
 <input id="pwBaru2" type="password" placeholder="Ulangi password baru">
 <button class="btn" onclick="gantiPw()">Simpan Password Baru</button>
-<button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">Keluar</button></div></div>
+<button class="btn red" onclick="localStorage.removeItem('user');localStorage.removeItem('token');location.reload()">Keluar Dari Akun</button></div></div>
 
 <nav>
 <button class="on" onclick="tab('home',this)">⌂<br>Home</button>
-<button onclick="tab('absen',this)">✓<br>Absen</button>
-<button onclick="tab('search',this)">⌕<br>Cari</button>
+<button onclick="tab('search',this)">⌕<br>Search</button>
 <button onclick="tab('manage',this)">▦<br>Manage</button>
-<button onclick="tab('profile',this)">○<br>Profil</button>
+<button onclick="tab('absen',this)">✓<br>Absen</button>
+<button onclick="tab('profile',this)">○<br>Profile</button>
 </nav></div>
 <script>
 let user=JSON.parse(localStorage.getItem('user')||'null'), myData=[], token=localStorage.getItem('token')||'', buktiData='', dataAbsen=null, dataPanel=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const owner=()=>user&&(user.username.toLowerCase()==='xavryth'||/owner|admin/i.test(user.role||''));
-function tick(){
- let j=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
- clock.innerText=j.toTimeString().slice(0,8);
- let h=j.getHours();
- salam.innerText=(h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam');
-}
-setInterval(tick,1000);tick();
-const synced=()=>sync.innerText=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'})).toTimeString().slice(0,8);
 async function api(url,body){
  try{
   let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token})});
@@ -261,12 +226,12 @@ async function load(){
  pKuota.innerText=(user.kuota-myData.length)+' / '+user.kuota;
  statusAdd.innerText=d.settings&&d.settings.add_open?'🟢 Add ID dibuka':'🔴 Add ID ditutup admin';
  list.innerHTML=myData.length?myData.map(x=>`<div class="item"><input type="checkbox" class="chk" value="${esc(x.newsletter)}">${esc(x.newsletter)}<br><button onclick="del('${esc(x.newsletter)}')">Hapus</button></div>`).join(''):'<div class="kosong">Belum ada data.</div>';
- synced();loadManage();
+ loadManage();
 }
 async function loadAbsen(){
  let d=await api('/api/absen',{action:'cek',username:user.username});
  if(d.error)return statusAbsen.innerText=d.error;
- dataAbsen=d;synced();
+ dataAbsen=d;
  if(teksShare.readOnly)teksShare.value=d.teks;
  streak.innerText=d.streak;poin.innerText=d.poin;
  api.innerText=d.streak>=365?'👑':d.streak>=101?'💜':d.streak>=31?'💙':'🔥';
@@ -281,7 +246,7 @@ async function loadAbsen(){
  }).join('');
  let st=d.hariIni.map((x,i)=>'Absen ke-'+(i+1)+(x.jam?' ('+x.jam+' WIB)':'')+': '+(x.status==='disetujui'?'✅ disetujui':x.status==='pending'?'⏳ nunggu ACC Owner di Telegram':'❌ ditolak')).join('<br>');
  statusAbsen.innerHTML=(d.absenOpen===false?'🔴 Absen lagi dimatiin Owner':d.jam>=d.buka&&d.jam<d.tutup?'🟢 Bisa absen hari ini ('+d.tanggal+') — '+d.jumlahHariIni+'/'+d.maks+'x':'🔴 Absen tutup, buka 07.00–22.00 WIB')+(st?'<br>'+st:'');
- btnAbsen.innerText=d.jumlahHariIni>=d.maks?'Kuota Hari Ini Habis':'Kirim Bukti ke-'+(d.jumlahHariIni+1)+'/'+d.maks+' → Bot Owner';
+ btnAbsen.innerText=d.jumlahHariIni>=d.maks?'Kuota Hari Ini Habis':'Upload Bukti ke-'+(d.jumlahHariIni+1)+'/'+d.maks+' (+1 Poin)';
  tglAbsen.innerText='Tanggal: '+d.tanggal+' WIB. Gak share 1 hari, besok ID otomatis dihapus.';
  tglList.innerText='Bukti diterima pada '+d.tanggal+' ('+d.sudah.length+' user).';
  listSudah.innerHTML=d.sudah.length?d.sudah.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span><br><span class="badge ok">Terdaftar</span><small>${esc(x.jam||'-')} WIB · ${x.jumlah}x share · ${esc(x.role)}</small></div>`).join(''):'<div class="kosong">Belum ada yang share hari ini.</div>';
@@ -332,11 +297,11 @@ async function loadPanel(){
  if(!owner())return;
  let d=await api('/api/absen',{action:'admin_cek',username:user.username,tanggal:tglAdmin.value});
  if(d.error)return listPending.innerHTML=esc(d.error);
- dataPanel=d;synced();
+ dataPanel=d;
  pSudah.innerText=d.sudah.length;pBelum.innerText=d.belum.length;pSlot.innerText=d.slotTerkunci;
- judulBelum.innerText='Belum Absen ('+d.tanggal+')';
- listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span> <small>${esc(x.jam||'')} WIB</small>${x.catatan?'<br><small>Catatan: '+esc(x.catatan)+'</small>':''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:linear-gradient(180deg,#38e1ff,#0057ff);color:#fff;border:0" onclick="verif(${x.id},'disetujui')">✅ Setujui</button> <button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'<div class="kosong">Tidak ada bukti menunggu ACC pada '+d.tanggal+'.</div>';
- listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span>${x.sp?' <span class="badge sp">⚠️ SP '+x.sp+'/3</span>':''}<br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span> <button style="background:#00cfff14;color:#eaf6ff;border-color:#00cfff40" onclick="setSP('${esc(x.username)}',${x.sp})">Ubah SP</button></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
+ judulBelum.innerText='Terdeteksi Belum Absen ('+d.tanggal+')';
+ listPending.innerHTML=d.pending.length?d.pending.map(x=>`<div class="item"><b>${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span> <small>${esc(x.jam||'')} WIB</small>${x.catatan?'<br><small>Catatan: '+esc(x.catatan)+'</small>':''}<img class="buktiImg" src="${x.bukti}"><br><button style="background:#c9f5d8;color:#111" onclick="verif(${x.id},'disetujui')">✅ Setujui</button> <button onclick="verif(${x.id},'ditolak')">❌ Tolak</button></div>`).join(''):'<div class="kosong">Tidak ada bukti menunggu ACC pada '+d.tanggal+'.</div>';
+ listBelumAdmin.innerHTML=d.belum.length?d.belum.map((x,i)=>`<div class="item"><b>${i+1}. ${esc(x.username)}</b> <span class="badge api">🔥 ${x.streak}d</span>${x.sp?' <span class="badge sp">⚠️ SP '+x.sp+'/3</span>':''}<br><span class="badge">${esc(String(x.role).toUpperCase())}</span><span class="badge no">Belum kirim</span> <button style="background:#ffd400;color:#111" onclick="setSP('${esc(x.username)}',${x.sp})">Ubah SP</button></div>`).join(''):'<div class="kosong">Semua udah absen 🎉</div>';
 }
 async function verif(id,status){
  let d=await api('/api/absen',{action:'verif',username:user.username,id,status});
