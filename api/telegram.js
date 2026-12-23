@@ -12,6 +12,32 @@ async function db(path,opt={}){
 async function tg(method,body){
   await fetch(`https://api.telegram.org/bot${BOT}/${method}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 }
+async function kirimPanjang(chat,teks){
+  for(let i=0;i<teks.length;i+=3500){
+    await tg('sendMessage',{chat_id:chat,text:teks.slice(i,i+3500)});
+  }
+}
+async function ambilIdch(){
+  for(const tabel of ['newsletters','data','database','idch','data_idch','channels']){
+    try{
+      const rows=await db(tabel+'?select=*&limit=10000');
+      return {tabel,rows};
+    }catch(e){
+      if(!/404|42P01|does not exist|Could not find/i.test(String(e.message))) throw e;
+    }
+  }
+  throw new Error('Tabel IDCH tidak ditemukan');
+}
+const kolomId=r=>['idch','id_channel','channel_id','channel','link','url'].find(k=>r[k])||'id';
+const idDari=r=>r[colomId(r)]||r.id||'-';
+const userDari=r=>r.username||r.owner||r.pemilik||'-';
+async function hapusBaris(tabel,r){
+  if(r.id!==undefined&&r.id!==null){
+    return db(`${tabel}?id=eq.${encodeURIComponent(r.id)}`,{method:'DELETE'});
+  }
+  const k=kolomId(r);
+  return db(`${tabel}?${k}=eq.${encodeURIComponent(r[k])}`,{method:'DELETE'});
+}
 const hash=p=>crypto.createHash('sha256').update(KEY+':'+p).digest('hex');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const HELP=`👑 <b>MARGA XAVRYTH</b>
@@ -26,6 +52,14 @@ Panel kendali akun, absen & database IDCH.
 /hapus username
 /kuota username 500
 /role username admin
+
+🗂 <b>DATABASE IDCH</b>
+/listidch — total & jumlah per member
+/listidch username — IDCH punya member
+/cekidch 120363xxx@newsletter
+/delidch 120363xxx@newsletter
+/hapusidch username — hapus IDCH member
+/hapusidch semua — hapus semua IDCH
 
 ⚙️ <b>SAKLAR SISTEM</b>
 /absen_on — 🟢 nyalain absen
@@ -61,6 +95,53 @@ export default async function handler(req,res){
     let cmd=p[0].toLowerCase().split('@')[0];
     if(cmd==='/start'||cmd==='/help'){
       await tg('sendMessage',{chat_id:chat,text:HELP,parse_mode:'HTML',disable_web_page_preview:true});
+    }else if(cmd==='/listidch'){
+      let {rows}=await ambilIdch();
+      let target=(p[1]||'').toLowerCase();
+      if(target){
+        let punya=rows.filter(r=>String(userDari(r)).toLowerCase()===target);
+        await kirimPanjang(chat,`🗂 IDCH ${target} (${punya.length})\n\n`+(punya.map((r,i)=>`${i+1}. ${idDari(r)}`).join('\n')||'Belum ada IDCH kedaftar'));
+      }else{
+        let hitung={};
+        rows.forEach(r=>{let n=userDari(r);hitung[n]=(hitung[n]||0)+1});
+        let daftar=Object.entries(hitung).sort((a,b)=>b[1]-a[1]);
+        await kirimPanjang(chat,`🗂 DATABASE IDCH\nTotal: ${rows.length} ID dari ${daftar.length} member\n\n`+(daftar.map(([n,j],i)=>`${i+1}. ${n} — ${j} ID`).join('\n')||'Masih kosong')+'\n\nDetail per member: /listidch username');
+      }
+    }else if(cmd==='/cekidch'){
+      let cari=(p[1]||'').trim().toLowerCase();
+      if(!cari){await tg('sendMessage',{chat_id:chat,text:'Format: /cekidch 120363xxx@newsletter'});return res.json({ok:true});}
+      let {rows}=await ambilIdch();
+      let ketemu=rows.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(cari)));
+      await kirimPanjang(chat,ketemu.length
+        ?`✅ KEDAFTAR (${ketemu.length})\n\n`+ketemu.map((r,i)=>`${i+1}. ${idDari(r)}\n   Pemilik: ${userDari(r)}`).join('\n')
+        :`❌ ${p[1]}\nBelum kedaftar di database IDCH`);
+    }else if(cmd==='/delidch'){
+      let cari=(p[1]||'').trim().toLowerCase();
+      if(!cari){await tg('sendMessage',{chat_id:chat,text:'Format: /delidch 120363xxx@newsletter'});return res.json({ok:true});}
+      let {tabel,rows}=await ambilIdch();
+      let ketemu=rows.filter(r=>String(idDari(r)).toLowerCase()===cari);
+      if(!ketemu.length){await tg('sendMessage',{chat_id:chat,text:`❌ ${p[1]} gak kedaftar, gak ada yang dihapus`});return res.json({ok:true});}
+      for(const r of ketemu) await hapusBaris(tabel,r);
+      await tg('sendMessage',{chat_id:chat,text:`🗑 ${ketemu.length} ID dihapus:\n`+ketemu.map(r=>`${idDari(r)} (punya ${userDari(r)})`).join('\n')});
+    }else if(cmd==='/hapusidch'){
+      let target=(p[1]||'').toLowerCase();
+      if(!target){await tg('sendMessage',{chat_id:chat,text:'Format:\n/hapusidch username\n/hapusidch semua'});return res.json({ok:true});}
+      let {tabel,rows}=await ambilIdch();
+      if(target==='semua'){
+        if((p[2]||'').toLowerCase()!=='yakin'){
+          await tg('sendMessage',{chat_id:chat,text:`⚠️ Yakin hapus SEMUA ${rows.length} IDCH?\nGak bisa dibalikin bos.\n\nKetik: /hapusidch semua yakin`});
+          return res.json({ok:true});
+        }
+        let hasil=await db(tabel+'?id=gte.0',{method:'DELETE'}).catch(async()=>{
+          let n=0; for(const r of rows){await hapusBaris(tabel,r);n++} return {length:n};
+        });
+        await tg('sendMessage',{chat_id:chat,text:`🗑 Semua IDCH dihapus (${Array.isArray(hasil)?hasil.length:rows.length} ID). Database kosong.`});
+      }else{
+        let punya=rows.filter(r=>String(userDari(r)).toLowerCase()===target);
+        if(!punya.length){await tg('sendMessage',{chat_id:chat,text:`${target} gak punya IDCH kedaftar`});return res.json({ok:true});}
+        for(const r of punya) await hapusBaris(tabel,r);
+        await tg('sendMessage',{chat_id:chat,text:`🗑 ${punya.length} IDCH punya ${target} dihapus semua`});
+      }
     }else if(['/absen_on','/absen_off','/add_on','/add_off'].includes(cmd)){
       let kolom=cmd.startsWith('/absen')?'absen_open':'add_open';
       let nilai=cmd.endsWith('_on');
@@ -69,9 +150,12 @@ export default async function handler(req,res){
       await tg('sendMessage',{chat_id:chat,text:(nilai?'🟢 ':'🔴 ')+nama+(nilai?' DINYALAIN, member bisa '+(kolom==='absen_open'?'upload bukti lagi.':'add ID lagi.'):' DIMATIIN, member gak bisa '+(kolom==='absen_open'?'upload bukti. Auto-hapus ID juga ikut berhenti.':'add ID.'))});
     }else if(cmd==='/status'){
       let [set]=await db('settings?id=eq.1&select=add_open,absen_open');
+      let total='?';
+      try{total=(await ambilIdch()).rows.length}catch{}
       await tg('sendMessage',{chat_id:chat,text:'📊 STATUS MARGA XAVRYTH\n\n'+
         ((set&&set.absen_open===false)?'🔴 Absen: MATI':'🟢 Absen: NYALA')+'\n'+
-        ((set&&set.add_open)?'🟢 Add ID: NYALA':'🔴 Add ID: MATI')});
+        ((set&&set.add_open)?'🟢 Add ID: NYALA':'🔴 Add ID: MATI')+'\n'+
+        '🗂 Total IDCH: '+total});
     }else if(cmd==='/buat'){
       let username=(p[1]||'').toLowerCase(), password=p[2]||'', role=(p[3]||'member').toLowerCase();
       if(!/^[a-z0-9_.]{3,20}$/.test(username)||password.length<4||!['member','admin','owner'].includes(role)){
