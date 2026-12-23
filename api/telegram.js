@@ -18,18 +18,11 @@ async function kirimPanjang(chat,teks){
   }
 }
 async function ambilIdch(){
-  for(const tabel of ['newsletters','data','database','idch','data_idch','channels']){
-    try{
-      const rows=await db(tabel+'?select=*&limit=10000');
-      return {tabel,rows};
-    }catch(e){
-      if(!/404|42P01|does not exist|Could not find/i.test(String(e.message))) throw e;
-    }
-  }
-  throw new Error('Tabel IDCH tidak ditemukan');
+  const rows=await db('idch?select=*&limit=10000');
+  return {tabel:'idch',rows};
 }
-const kolomId=r=>['idch','id_channel','channel_id','channel','link','url'].find(k=>r[k])||'id';
-const idDari=r=>r[colomId(r)]||r.id||'-';
+const kolomId=r=>['newsletter','idch','id_channel','channel_id','channel','link','url'].find(k=>r[k])||'id';
+const idDari=r=>r[kolomId(r)]||r.id||'-';
 const userDari=r=>r.username||r.owner||r.pemilik||'-';
 async function hapusBaris(tabel,r){
   if(r.id!==undefined&&r.id!==null){
