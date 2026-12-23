@@ -264,7 +264,7 @@ function manageTab(el){
  el.classList.add('on');loadManage();
 }
 async function cari(){
- let d=await api('/api/data',{action:'search',q:q.value});
+ let d=await api('/api/data',{action:'search',username:user.username,q:q.value});
  if(d.error)return slist.innerHTML=esc(d.error);
  let data=d.data||[];
  slist.innerHTML=data.length?data.map(x=>itemHtml(x,owner()?'delAdmin':'del')).join(''):'<div class="kosong">Tidak ditemukan.</div>';
