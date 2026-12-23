@@ -3,7 +3,7 @@ const URL_=(process.env.SUPABASE_URL||'').replace(/\/rest\/v1\/?$/,'').replace(/
 const KEY=process.env.SUPABASE_SECRET;
 const BOT=process.env.TELEGRAM_BOT_TOKEN;
 const OWNER=process.env.OWNER_CHAT_ID;
-const MAKS=7, BUKA=7, TUTUP=22, MINIMAL=2;
+const MAKS=7, BUKA=7, TUTUP=22, MINIMAL=1;
 async function db(path,opt={}){
   const r=await fetch(`${URL_}/rest/v1/${path}`,{...opt,headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
   const t=await r.text();
@@ -81,7 +81,7 @@ export default async function handler(req,res){
     async function autoHapus(){
       if(!await absenNyala()) return {tanggal,kena:[],mati:true};
       const target=new Date(tanggal+'T00:00:00Z');
-      if(jam<TUTUP) target.setUTCDate(target.getUTCDate()-1);
+      target.setUTCDate(target.getUTCDate()-1);
       const tgl=target.toISOString().slice(0,10);
       const users=await db('users?select=username,role,sp');
       const hari=await db(`absen?tanggal=eq.${tgl}&status=neq.ditolak&select=username`);
@@ -98,7 +98,7 @@ export default async function handler(req,res){
         if(hasil.jumlah>0) kena.push({username:x.username,absen:hitung[x.username]||0,terhapus:hasil.jumlah});
       }
       if(kena.length){
-        await teleTeks(`🚫 AUTO-BL ${tgl}\nAbsen kurang dari ${MINIMAL}x, ID dihapus:\n`+
+        await teleTeks(`🚫 AUTO-BL ${tgl}\nGak share ${MINIMAL}x dalam 1 hari, ID dihapus:\n`+
           kena.map((x,i)=>`${i+1}. ${x.username} (absen ${x.absen}x, ${x.terhapus} ID terhapus)`).join('\n'));
       }
       return {tanggal:tgl,kena};
