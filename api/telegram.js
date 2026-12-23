@@ -31,6 +31,20 @@ async function hapusBaris(tabel,r){
   const k=kolomId(r);
   return db(`${tabel}?${k}=eq.${encodeURIComponent(r[k])}`,{method:'DELETE'});
 }
+async function syncGithub(){
+  const token=process.env.GITHUB_TOKEN, repo=process.env.GITHUB_REPO;
+  if(!token||!repo) throw new Error('GITHUB_TOKEN / GITHUB_REPO belum diisi di Vercel');
+  const {rows}=await ambilIdch();
+  const isi=JSON.stringify(rows.map(r=>idDari(r)),null,2);
+  const api=`https://api.github.com/repos/${repo}/contents/Channel.json`;
+  const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'marga-xavryth'};
+  let sha;
+  const cek=await fetch(api,{headers});
+  if(cek.ok) sha=(await cek.json()).sha;
+  const put=await fetch(api,{method:'PUT',headers,body:JSON.stringify({message:'sync Channel.json',content:Buffer.from(isi).toString('base64'),...(sha?{sha}:{})})});
+  if(!put.ok) throw new Error('Sync gagal '+put.status+' '+(await put.text()));
+  return rows.length;
+}
 const hash=p=>crypto.createHash('sha256').update(KEY+':'+p).digest('hex');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const HELP=`👑 <b>MARGA XAVRYTH</b>
@@ -53,6 +67,7 @@ Panel kendali akun, absen & database IDCH.
 /delidch 120363xxx@newsletter
 /hapusidch username — hapus IDCH member
 /hapusidch semua — hapus semua IDCH
+/syncidch — samain Channel.json GitHub sama database
 
 ⚙️ <b>SAKLAR SISTEM</b>
 /absen_on — 🟢 nyalain absen
@@ -88,6 +103,9 @@ export default async function handler(req,res){
     let cmd=p[0].toLowerCase().split('@')[0];
     if(cmd==='/start'||cmd==='/help'){
       await tg('sendMessage',{chat_id:chat,text:HELP,parse_mode:'HTML',disable_web_page_preview:true});
+    }else if(cmd==='/syncidch'){
+      let total=await syncGithub();
+      await tg('sendMessage',{chat_id:chat,text:`✅ GitHub ke-sync ulang\nChannel.json sekarang ${total} ID, sama kayak database`});
     }else if(cmd==='/listidch'){
       let {rows}=await ambilIdch();
       let target=(p[1]||'').toLowerCase();
@@ -115,6 +133,7 @@ export default async function handler(req,res){
       let ketemu=rows.filter(r=>String(idDari(r)).toLowerCase()===cari);
       if(!ketemu.length){await tg('sendMessage',{chat_id:chat,text:`❌ ${p[1]} gak kedaftar, gak ada yang dihapus`});return res.json({ok:true});}
       for(const r of ketemu) await hapusBaris(tabel,r);
+      await syncGithub().catch(()=>{});
       await tg('sendMessage',{chat_id:chat,text:`🗑 ${ketemu.length} ID dihapus:\n`+ketemu.map(r=>`${idDari(r)} (punya ${userDari(r)})`).join('\n')});
     }else if(cmd==='/hapusidch'){
       let target=(p[1]||'').toLowerCase();
@@ -128,11 +147,13 @@ export default async function handler(req,res){
         let hasil=await db(tabel+'?id=gte.0',{method:'DELETE'}).catch(async()=>{
           let n=0; for(const r of rows){await hapusBaris(tabel,r);n++} return {length:n};
         });
+        await syncGithub().catch(()=>{});
         await tg('sendMessage',{chat_id:chat,text:`🗑 Semua IDCH dihapus (${Array.isArray(hasil)?hasil.length:rows.length} ID). Database kosong.`});
       }else{
         let punya=rows.filter(r=>String(userDari(r)).toLowerCase()===target);
         if(!punya.length){await tg('sendMessage',{chat_id:chat,text:`${target} gak punya IDCH kedaftar`});return res.json({ok:true});}
         for(const r of punya) await hapusBaris(tabel,r);
+        await syncGithub().catch(()=>{});
         await tg('sendMessage',{chat_id:chat,text:`🗑 ${punya.length} IDCH punya ${target} dihapus semua`});
       }
     }else if(['/absen_on','/absen_off','/add_on','/add_off'].includes(cmd)){
@@ -140,7 +161,7 @@ export default async function handler(req,res){
       let nilai=cmd.endsWith('_on');
       await db('settings?id=eq.1',{method:'PATCH',body:JSON.stringify({[kolom]:nilai})});
       let nama=kolom==='absen_open'?'Absen':'Add ID';
-      await tg('sendMessage',{chat_id:chat,text:(nilai?'🟢 ':'🔴 ')+nama+(nilai?' DINYALAIN, member bisa '+(kolom==='absen_open'?'upload bukti lagi.':'add ID lagi.'):' DIMATIIN, member gak bisa '+(kolom==='absen_open'?'upload bukti. Auto-hapus ID juga ikut berhenti.':'add ID.'))});
+      await tg('sendMessage',{chat_id:chat,text:(nilai?'🟢 ':'🔴 ')+nama+(nilai?' DINYALAIN, member bisa '+(kolom==='absen_open'?'upload bukti lagi.':'add ID lagi.'):' DIMATIIN, member gak bisa '+(kolom==='absen_open'?'upload bukti.':'add ID.'))});
     }else if(cmd==='/status'){
       let [set]=await db('settings?id=eq.1&select=add_open,absen_open');
       let total='?';
